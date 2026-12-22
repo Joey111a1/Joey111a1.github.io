@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily News and Science Report - 2026-12-22</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d252c;
+      --muted: #60717f;
+      --line: #d9e2e8;
+      --surface: #f7f9fb;
+      --accent: #245c73;
+      --badge: #e8f2f4;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.5;
+    }
+    header {
+      padding: 24px clamp(16px, 5vw, 56px);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 40px);
+      letter-spacing: 0;
+    }
+    main {
+      padding: 20px clamp(16px, 5vw, 56px) 48px;
+    }
+    section.report-section {
+      margin: 24px 0 34px;
+    }
+    section.report-section h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .story-group {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+    .related-stories {
+      margin-left: 16px;
+    }
+    .related-stories > h3 {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    select, input {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 10px;
+      background: white;
+    }
+    details.story {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    details.story:last-of-type {
+      border-bottom: 1px solid var(--line);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--badge);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .source-list a {
+      display: inline-block;
+      margin: 0 10px 6px 0;
+      color: var(--accent);
+    }
+    .field-label {
+      margin-top: 12px;
+      font-weight: 700;
+    }
+    .story-body {
+      max-width: 78ch;
+    }
+    .story-body .standfirst {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .story-body h3 {
+      margin: 20px 0 6px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .story-body p {
+      margin: 0 0 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-top: 1px solid var(--line);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily News and Science Report - 2026-12-22</h1>
+  </header>
+  <main>
+    <div class="toolbar" aria-label="Report filters">
+      <label>Section <select id="sectionFilter"><option value="">All sections</option><option value="global_front_page">Global Front Page</option><option value="global_south_and_exploited">Global South And Exploited</option><option value="china_domestic">China Domestic</option><option value="politics_and_power">Politics And Power</option><option value="economy_and_business">Economy And Business</option><option value="technology_and_ai_society">Technology And Ai Society</option><option value="undercovered_watchlist">Undercovered Watchlist</option><option value="science_cs_ai">Science Cs Ai</option><option value="science_general">Science General</option></select></label>
+      <label>Source <select id="sourceFilter"><option value="">All sources</option><option value="guardian">The Guardian</option><option value="reuters">Reuters</option><option value="afp">Agence France-Presse</option><option value="nyt">The New York Times</option><option value="bbc">BBC News</option><option value="xinhua_en">Xinhua News Agency</option><option value="scmp">South China Morning Post</option><option value="cnn">CNN</option><option value="politico">POLITICO</option><option value="axios">Axios</option><option value="atlantic">The Atlantic</option><option value="el_pais">El País</option><option value="economist">The Economist</option><option value="al_jazeera_en">Al Jazeera English</option><option value="le_monde">Le Monde</option><option value="indian_express">The Indian Express</option><option value="dawn">Dawn</option><option value="daily_star_bangladesh">The Daily Star Bangladesh</option><option value="cna">CNA</option><option value="straits_times">The Straits Times</option><option value="nikkei_asia">Nikkei Asia</option><option value="yonhap">Yonhap News Agency</option><option value="korea_herald">The Korea Herald</option><option value="bangkok_post">Bangkok Post</option><option value="rappler">Rappler</option><option value="jakarta_post">The Jakarta Post</option><option value="kompas">Kompas</option><option value="tempo">Tempo English</option><option value="peoples_daily_en">People&#x27;s Daily English</option><option value="daily_maverick">Daily Maverick</option><option value="mail_guardian">Mail &amp; Guardian</option><option value="nation_africa">Nation Africa</option><option value="premium_times">Premium Times</option><option value="vanguard_ng">Vanguard Nigeria</option><option value="middle_east_eye">Middle East Eye</option><option value="al_monitor">Al-Monitor</option><option value="haaretz_news">Haaretz news sections</option><option value="agencia_brasil">Agencia Brasil</option><option value="folha">Folha de S.Paulo</option><option value="la_jornada">La Jornada</option><option value="pagina_12">Pagina/12</option><option value="el_universal_mx">El Universal Mexico</option><option value="telesur_en">Telesur English</option><option value="project_syndicate">Project Syndicate</option><option value="global_voices">Global Voices</option><option value="reliefweb">ReliefWeb</option><option value="ocha">UN OCHA updates</option><option value="arxiv">arXiv</option><option value="semantic_scholar">Semantic Scholar</option><option value="openalex">OpenAlex</option><option value="nature">Nature</option><option value="science_aaas">Science/AAAS</option><option value="sciencedaily">ScienceDaily</option></select></label>
+      <label>Text <input id="textFilter" type="search" placeholder="Filter stories"></label>
+    </div>
+    <section id="stories">
+      
+<section class="report-section" data-section="global_front_page">
+  <h2>Global Front Page</h2>
+  
+<details class="story" data-cluster-id="cluster-0204" data-section="global_front_page" data-original-section="global_front_page" data-sources="ocha">
+  <summary>Sudan’s people “cannot afford another year of war”, UN deputy relief chief tells Security Council</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Sudan’s humanitarian crisis is worsening, Mohamed Yahya warned the Security Council on 21 December 2026, as drone attacks, displacement and hunger compound risks to civilians and aid workers while humanitarian funding remains far below requirements.</p>
+<p>Yahya, the UN Assistant Secretary-General for Humanitarian Affairs, delivered the briefing on behalf of Tom Fletcher, the Under-Secretary-General for Humanitarian Affairs and Emergency Relief Coordinator. He said the conflict, already more than three and a half years old, was spreading into new areas. Fighting across Darfur, Kordofan and Blue Nile is driving displacement and leaving some communities cut off from assistance, he told the Council.</p>
+<p>Yahya cited UN Human Rights Office figures showing that drones caused almost three quarters of 2,230 civilian deaths recorded from January through the end of October; he said the actual toll for that period was likely higher. He also reported receiving accounts of strikes in Nyala, South Darfur, on 19 December that killed dozens and injured hundreds. One strike hit a market in a displacement camp; another killed several young people playing football. Repeated attacks on power stations, he said, have cut electricity to hospitals and water-treatment facilities.</p>
+<p>Aid workers are also being exposed to danger. Yahya said reports indicated that suspected drone incidents had killed at least 14 aid workers and injured 11 this year. On 3 December, a suspected drone strike caused extensive damage to the UN humanitarian office and guesthouse in Nyala, both visibly marked as UN facilities. Four UN personnel and four international NGO staff were inside but were not physically harmed.</p>
+<p>The International Organization for Migration puts the number of people uprooted in Blue Nile and Sennar states since the year began at over 250,000, and says that figure has climbed sharply since mid-October. Yahya said more than 19 million people in Sudan were estimated to be severely food insecure, and the risk of famine persisted in several areas.</p>
+<p>With only half the funding required for Sudan’s prioritized humanitarian response plan received, Yahya urged the Council to press for respect for international humanitarian law, fund relief efforts and intensify diplomacy to end the fighting. Less than a third of the money sought for refugee-response operations in seven neighbouring countries was available, he said.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/sudans-people-cannot-afford-another-year-war-un-deputy-relief-chief-tells-security-council" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / Sudan’s people “cannot afford another year of war”, UN deputy relief chief tells Security Council">UN OCHA updates #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0266" data-section="global_front_page" data-original-section="global_front_page" data-sources="telesur_en">
+  <summary>Ecuador Flood Death Toll Climbs to 85 as Rains Persist</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A Sunday update from the National Secretariat for Risk Management (SNGR) put Ecuador’s toll from El Niño-related heavy rains at 85 dead and four unaccounted for. The figures span the emergency that began with Ecuador’s red alert declaration on Aug. 29. In an earlier update Sunday, the agency counted 75 deaths and 10 people unaccounted for. The rainfall has affected over 307,000 people across the country, including 150,009 officially designated as disaster victims. Los Ríos, Guayas, Manabí and Esmeraldas have the largest reported numbers of people affected.</p>
+<p>The rains have damaged 79,315 homes and destroyed 311, while roads, bridges, schools, health facilities and farmland have also sustained damage. President Daniel Noboa went to Santa Elena on Sunday to oversee aid distribution as relief operations continued. Schools continue to suspend face-to-face instruction in Santa Elena and Manabí, as well as designated areas of Bolívar, Guayas and Los Ríos; the Education Ministry said students in those places would study remotely in a format suited to local conditions.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/ecuador-flood-death-toll-climbs-to-85" target="_blank" rel="noopener noreferrer" title="Telesur English / Ecuador Flood Death Toll Climbs to 85 as Rains Persist">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0203" data-section="global_front_page" data-original-section="global_front_page" data-sources="ocha">
+  <summary>As famine is projected in parts of South Sudan, drought pushes Lafon communities to the brink</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A prolonged dry spell has destroyed crops and weakened livestock livelihoods in Lafon County, South Sudan, cutting into families’ food and income as famine is projected in three areas of Jonglei State by March 2027; hunger is also keeping some children from school.</p>
+<p>Josephine Amoli, a resident of Lafon, said the lack of rain had dried her sorghum, lentils and pumpkins before harvest. El Niño-related dry conditions have left eastern and southeastern South Sudan with rainfall as much as 60 per cent below average; parts of Equatoria have also experienced their driest conditions in 46 years.</p>
+<p>The committee said famine is expected in three parts of South Sudan before March 2027 ends. In Equatoria, failed crops leave households short of both food and the income they would earn selling surplus produce. As water sources dry and pasture becomes scarce, livestock are dying, removing sources of food, income and financial security. Lafon farmer Rwoth Ukoth said cattle and ducks in her household had died from the dry conditions and lack of water and food.</p>
+<p>At Lafon Primary School, teacher Naomi Nyaba said hunger is keeping many children away from classes as families struggle to meet basic needs; some have sold household belongings to feed children or cover school costs. Residents also reported that some older people had died as conditions worsened.</p>
+<p>Recent allocations include US$6 million from the UN’s Central Emergency Response Fund and $9 million from the South Sudan Humanitarian Fund, intended to assist particularly vulnerable counties in Eastern Equatoria and Northern Bahr el Ghazal. Carden said the shortfall between available resources and rising needs persists, urging the government and local authorities to provide greater support. Humanitarian Coordinator Toily Kurbanov urged action to secure access and deliver life-saving assistance, warning that the opportunity to avert famine is narrowing.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/famine-projected-parts-south-sudan-drought-pushes-lafon-communities-brink" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / As famine is projected in parts of South Sudan, drought pushes Lafon communities to the brink">UN OCHA updates #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0004" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_jazeera_en,axios,bbc,guardian,scmp">
+  <summary>US House votes to tighten AI chip exports to China amid Nvidia scandal</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">technology_and_ai_society</span><span class="badge">economy_and_business</span><span class="badge">anchor</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The US Congress has approved legislation proposing tighter controls on advanced chip exports to China and greater oversight of semiconductor sales, sending it to President Donald Trump for his signature after allegations that restricted Nvidia chips reached China.</p>
+<p>The House passed the Export Controls Modernization Act 331-0 on Monday, following unanimous Senate approval early Sunday. The measure would give Congress a larger part in setting export policy and curb shipments of high-end AI processors to China and other nations considered a concern.</p>
+<p>Its Chip Security Act would require companies to make certain chips trackable and report to authorities when they cannot verify that chips were not diverted illegally. The AI Overwatch Act would require exporters to obtain licences before selling advanced AI chips to China or other designated countries, among them Iran, North Korea and Russia; before granting any licence, the Commerce Department would need to notify Congress at least 15 days in advance.</p>
+<p>Under the MATCH Act, sales of chipmaking machinery and related servicing for firms in countries of concern would be restricted, and Washington would be required to seek comparable limits from its allies. The package also targets China’s ability to manufacture advanced chips.</p>
+<p>The legislation follows weeks of scrutiny over allegations that Nvidia’s advanced chips reached China despite US export restrictions, alongside lawmakers’ concerns about the Trump administration’s enforcement of controls. China has accused the United States of abusing export controls and warned it would take measures to protect its interests. The European Commission and European Council also criticized the bill, objecting particularly to the MATCH Act’s push for aligned restrictions; the BBC reported that the measure would affect Dutch chip-equipment maker ASML, including restrictions on older machines and their servicing.</p>
+<p>Trump’s decision remains uncertain: the BBC reported that he had not indicated whether he would sign the bill, while the Guardian said it was unclear whether he would do so.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / US Senate passes chip export controls amid Nvidia scandal">AJ #1</a><a href="https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / US House votes to tighten AI chip exports to China amid Nvidia scandal">AJ #2</a><a href="https://www.axios.com/2026/12/21/house-passes-chip-export-controls-ai-nvidia" target="_blank" rel="noopener noreferrer" title="Axios / House sends China chip sales crackdown to Trump&#x27;s desk">Axios #1</a><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / US Congress passes AI chip export restrictions in wake of Nvidia scandal">BBC #1</a><a href="https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips" target="_blank" rel="noopener noreferrer" title="The Guardian / US House unanimously passes export-control bill in emphatic rebuke to Trump">Guardian #1</a><a href="https://www.scmp.com/news/china/diplomacy/article/3378908/us-congress-passes-sweeping-chip-export-controls-targeting-china-pending-trumps-signature" target="_blank" rel="noopener noreferrer" title="South China Morning Post / US Congress passes sweeping chip export controls targeting China, pending Trump’s signature">SCMP #1</a></div>
+  
+</details>
+
+<div class="story-group">
+<details class="story" data-cluster-id="cluster-0072" data-section="global_front_page" data-original-section="global_front_page" data-sources="bbc">
+  <summary>Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Israeli strikes in Gaza killed at least seven Palestinians on Monday, according to first responders and health officials, including three people sheltering in a closed UN office building in Gaza City; the attacks followed talks between Prime Minister Gadi Eisenkot and US-led Board of Peace representatives.</p>
+<p>Civil Defence personnel retrieved three bodies after Israeli artillery struck a building in Gaza City’s Tuffah neighbourhood, where displaced people had been taking shelter. The dead were named in Palestinian media as Imran Sbeih, 22, Salsabil Daghmash, 25, and five-year-old Mohammed Daghmash. According to a UNRWA spokesperson, the agency’s Gaza East Relief and Social Services office was closed and inactive, with no staff assigned there, when shells hit its second floor.</p>
+<p>In Zeitoun, hospital officials and Civil Defence reported that a drone attack beside a mosque killed three men. A separate attack beside a mosque in Nuseirat killed another man. The Israeli military said the strikes targeted Hamas fighters and that it knew of reports of civilian casualties in Tuffah. A military official said the forces targeted two people who had crossed the nearby Yellow Line and posed a threat to troops, while acknowledging reports that others were harmed.</p>
+<h3>Talks continue as strikes persist</h3>
+<p>The attacks came a day after Eisenkot met Board of Peace representatives in Jerusalem to discuss US President Donald Trump’s stalled plan to end the war. During the 11 days since Eisenkot assumed office, Israeli forces have continued attacking people and infrastructure they say are connected to Hamas; Gaza’s Hamas-run health ministry puts the toll from these attacks at at least 53.</p>
+<p>A central sticking point is Hamas’s disarmament and the proposed Israeli withdrawal. Israel says Hamas must first disarm completely before any withdrawal can begin. Hamas, by contrast, has agreed to surrender its weapons as part of a phased Israeli pullout from the more than 60% of Gaza that Israeli forces currently occupy. The Board of Peace said diplomacy could achieve Gaza’s demilitarisation only within a limited timeframe, and that officials would develop plans for carrying it out in the coming weeks.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace">BBC #1</a></div>
+  
+</details>
+<div class="related-stories"><h3>Related coverage</h3>
+<details class="story" data-cluster-id="cluster-0165" data-section="global_front_page" data-original-section="global_front_page" data-sources="middle_east_eye">
+  <summary>Fourth infant dies from severe cold in Gaza, as 4,700 homes at risk of collapse</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A fourth infant has died from cold in Gaza this winter. The Palestinian health ministry said an infant girl was taken to al-Rantisi Hospital with hypothermia. Middle East Eye identified the latest reported death as 33-day-old Rajaa Abu Hatab, who died Friday after a severe fall in body temperature. The first two infant hypothermia deaths reported this winter were nine-month-old Kenan Ahmed Arqiq, on 13 November, and 11-day-old Al-Yamama al-Zamli, on 10 December.</p>
+<p>Since November, severe winter weather, heavy rain and strong winds have affected more than 120,000 families—around half a million people—and flooded or damaged over 1,600 shelters and displacement sites. Hassan al-Najjar, a spokesperson for Gaza’s Winter Emergency Committee, said more than 4,700 homes are close to collapse, threatening thousands of displaced Palestinians living in or around them. He called for heavy machinery, equipment and engineering resources to enter Gaza so structures can be demolished.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/fourth-infant-dies-severe-cold-gaza-4700-homes-risk-collapse" target="_blank" rel="noopener noreferrer" title="Middle East Eye / Fourth infant dies from severe cold in Gaza, as 4,700 homes at risk of collapse">MEE #1</a></div>
+  
+</details>
+</div></div>
+
+<details class="story" data-cluster-id="cluster-0275" data-section="global_front_page" data-original-section="global_front_page" data-sources="telesur_en">
+  <summary>UNICEF Warns Funding Crisis Threatens Afghan Children’s Lives</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">UNICEF warned Monday that a humanitarian funding shortfall is putting Afghan children at immediate risk. The agency estimates that 19 million people—40% of Afghanistan’s population—will experience malnutrition during the coming winter, and expects 3.7 million children to face acute malnutrition in 2027. By the end of October, UNICEF had secured barely 30% of the $180 million needed for its nutrition programs. Without new funding, more than 150,000 children could miss treatment for severe acute malnutrition next year.</p>
+<p>The shortfall is also disrupting healthcare. More than 300 health facilities in Afghanistan have suspended operations over the past eight months after funds ran out, while thousands of health workers remain on the job without basic supplies for pediatric emergencies. UNICEF spokesperson James Elder said the lack of resources prevents the agency from sustaining even a minimum response. He warned that further facility closures next year could leave children, especially those in hard-to-reach areas, without care.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/unicef-warns-funding-crisis-afghan" target="_blank" rel="noopener noreferrer" title="Telesur English / UNICEF Warns Funding Crisis Threatens Afghan Children’s Lives">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0130" data-section="global_front_page" data-original-section="global_front_page" data-sources="guardian">
+  <summary>Catastrophic bushfire conditions for parts of Australia with temperatures set to climb past 40C</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A third major summer heatwave was bringing extreme heat and catastrophic bushfire conditions to southern Australia, with millions in Victoria, South Australia and Tasmania facing Tuesday’s temperatures as fire authorities imposed bans and prepared for severe fire danger.</p>
+<p>Forecasts for Tuesday put temperatures across Victoria, South Australia and Tasmania as much as 18C above average; Melbourne was expected to reach 41C, Adelaide 40C and Hobart 38C.</p>
+<p>On Monday, Melbourne recorded 37.1C and Adelaide 39.8C, both their hottest days of the summer so far. The heat persisted overnight: parts of South Australia recorded their warmest night, including 31C in Whyalla and 30C in Port Pirie, while Adelaide did not fall below 29.7C. In Melbourne, the city centre remained above 24C, while Moorabbin recorded 26C and Laverton 27C.</p>
+<p>South Australian authorities mobilised 40 firefighting aircraft and set the highest fire warning for eastern and northern Eyre Peninsula and Yorke Peninsula; extreme fire danger applied elsewhere apart from Adelaide. Acting emergency services minister Joe Szakacs said the forecast of gusty winds, extreme temperatures and possible lightning meant conditions were likely to be the state’s worst since the 2019 Black Summer bushfires.</p>
+<p>Victoria had total fire bans across the Mallee, Wimmera, south-west, northern country, north central and central districts. Much of Tasmania was also under fire bans, with extreme danger forecast for its midlands and east coast.</p>
+<p>Bureau of Meteorology senior meteorologist Jonathan How said dry lightning could ignite fires in South Australia, Victoria and Tasmania, with gusty storms and winds also possible in parts of South Australia and Victoria. South Australian Country Fire Service chief officer Brett Loughlin urged residents to avoid starting fires, report any they saw promptly and prepare a bushfire response plan.</p></div>
+  <div class="source-list"><a href="https://www.theguardian.com/australia-news/2026/dec/21/pre-christmas-heatwave-warnings-for-five-australian-states-with-temperatures-set-to-climb-past-40c" target="_blank" rel="noopener noreferrer" title="The Guardian / Catastrophic bushfire conditions for parts of Australia with temperatures set to climb past 40C">Guardian #1</a><a href="https://www.theguardian.com/australia-news/2026/dec/22/australia-weather-fire-ban-summer-heatwave-bushfires" target="_blank" rel="noopener noreferrer" title="The Guardian / Australia’s third major summer heatwave brings catastrophic bushfire conditions not seen since black summer of 2019-20">Guardian #2</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0166" data-section="global_front_page" data-original-section="global_front_page" data-sources="middle_east_eye">
+  <summary>US to remove thousands of Somalis who have &#x27;not integrated into American society&#x27;</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">More than 4,400 Somali refugees in the United States may face removal after the Trump administration designated some Somali nationals without permanent-resident status as a foreign-policy concern, affecting people who may have lived in the country for decades and have U.S.-citizen family members.</p>
+<p>Assistant Secretary of State Dylan Johnson said the determination would allow the Department of Homeland Security to begin removal operations against thousands of Somali nationals. It is a basis for possible enforcement, not evidence that removals have already begun. Refugees admitted to the United States are typically required to apply for permanent residency after one year, but educational and language barriers, as well as the cost of legal assistance, can make that process difficult.</p>
+<p>In a Saturday statement, the administration cited terrorist groups operating in Somalia and difficulties verifying identities and issuing reliable documents as security-screening concerns. The State Department rates Somalia at its highest travel-advisory level and advises Americans not to travel there. Congresswoman Ilhan Omar, the only Somali-American in Congress, condemned the decision as a racist and xenophobic campaign against the community.</p>
+<p>A federal court ruled on 4 December that Immigration and Customs Enforcement cannot arrest and detain refugees anywhere in the United States simply because they lack a green card. The Council on American-Islamic Relations’ Minnesota chapter urged Somali nationals to carry a copy of that order and know their rights. The International Refugee Assistance Project, which brought the earlier case, plans another lawsuit, while Democracy Forward said it would join the effort.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/us-remove-thousands-somalis-who-have-not-integrated-american-society" target="_blank" rel="noopener noreferrer" title="Middle East Eye / US to remove thousands of Somalis who have &#x27;not integrated into American society&#x27;">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0005" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_jazeera_en">
+  <summary>Sudan gold mine collapse kills at least 30 people</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A shaft collapsed Monday at the Al-Karkara gold mine in Nahr Atbara district, Kassala state, eastern Sudan, killing dozens of people. Reuters, citing two government officials, reported more than 30 deaths; AFP reported at least 43. The Sudanese Mineral Resources Company attributed the collapse to a broken ladder inside the shaft. It said every trapped miner had been rescued and that it had sent a team to investigate. The incident was reported on December 21, 2026.</p>
+<p>A separate mine collapse in West Kordofan state had claimed at least 70 lives three months before. Gold production places Sudan among Africa’s leading producers, while revenue from the trade is crucial to the country’s economy, further weakened in recent years by the civil war that started in April 2023.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/21/sudan-gold-mine-collapse-kills-at-least-30-people?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Sudan gold mine collapse kills at least 30 people">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0048" data-section="global_front_page" data-original-section="global_front_page" data-sources="axios">
+  <summary>Netanyahu claims ordered iran strike eisenkot</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In Israel, former Prime Minister Benjamin Netanyahu says he ordered preparations for a unilateral strike on Iran days before Gadi Eisenkot’s government took office, but Eisenkot’s party denies preparations were canceled and U.S. officials say no American order for an imminent strike was issued.</p>
+<p>At a Monday meeting of lawmakers from his Likud party, Netanyahu said he had instructed security agencies in October to develop a broad strike plan against Iran’s regime and its weapons-of-mass-destruction capabilities, with regime change as its ultimate goal.</p>
+<p>Netanyahu said he preferred a joint operation with the United States, but that it was postponed repeatedly for reasons he did not specify. According to his account, he instructed the Israel Defense Forces on Dec. 9, while still caretaker prime minister and one day before the swearing-in, to prepare for action within days; he said he had set a mid-December date and was prepared to proceed without the United States.</p>
+<p>He said the incoming government’s first decision was to cancel the preparations, but a spokesperson for Eisenkot’s Yashar party said no preparations for an attack had been called off and Eisenkot had canceled no attack.</p>
+<p>U.S. officials also disputed key elements: a White House official said they knew of no mid-December Israeli strike plan and that President Donald Trump had no intention of striking Iran in the two weeks before the government was sworn in. A U.S. defense official said U.S. Central Command received no presidential directive to prepare for an imminent strike, although it independently raised readiness under existing authority; the official also said Israel would face significant difficulties operating without U.S. support, including refueling and defense against retaliatory missiles.</p>
+<p>A senior Eisenkot adviser said Netanyahu had tried to win Trump’s support for a strike but failed. Netanyahu’s remarks came hours before Eisenkot was scheduled to leave for his first meeting with Trump, where the Iran war was expected to be a main topic; Eisenkot’s advisers were concerned the remarks were intended to sabotage the meeting.</p></div>
+  <div class="source-list"><a href="https://www.axios.com/2026/12/21/netanyahu-claims-ordered-iran-strike-eisenkot" target="_blank" rel="noopener noreferrer" title="Axios / Netanyahu claims ordered iran strike eisenkot">Axios #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0198" data-section="global_front_page" data-original-section="global_front_page" data-sources="ocha">
+  <summary>Renewed attacks hamper Ebola response as WHO chief concludes DRC visit</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Renewed attacks on civilians in Ituri Province, Democratic Republic of the Congo, are hampering efforts to contain Ebola, OCHA says. Local humanitarian partners say attacks across several villages in Djugu Territory have reportedly left at least 12 civilians dead since 18 December; one person was killed in Largu that morning.</p>
+<p>WHO Director-General Tedros Adhanom Ghebreyesus has finished his DRC trip, during which he met with people affected by Ebola in Ituri and North Kivu, as well as authorities, health workers and humanitarian partners. The WHO reports that healthcare has come under attack 138 times since the outbreak started in May; seven people were killed and 42 injured. In Mabalako, North Kivu, Tedros and Julien Harneis, the UN Senior Ebola Coordinator, met with people impacted by armed assaults in November. Tedros said insecurity significantly impedes efforts to contain Ebola and welcomed the Tumaini vaccine trial&#x27;s expansion into Ituri and North Kivu. After the DRC visit, he traveled to Uganda for talks with senior officials on regional cooperation against Ebola and violence in eastern DRC. OCHA called for humanitarian truces and safe, sustained access for health workers.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/todays-top-news-south-sudan-sudan-democratic-republic-congo-occupied-palestinian-territory" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / Violence constrains Ebola response as WHO chief concludes visit OCHA reports that renewed attacks on civilians in Ituri Province, in the Democratic Republic of the Congo (DRC), continue to hamper efforts to contain the Ebola outbreak.">UN OCHA updates #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0199" data-section="global_front_page" data-original-section="global_front_page" data-sources="ocha">
+  <summary>Sudan — humanitarian update</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Mohamed Yahya, the UN official overseeing humanitarian affairs and serving as deputy emergency relief coordinator, called on the Security Council to act decisively to stop the fighting and back relief efforts in Sudan. Yahya said drone warfare is harming civilians beyond front lines, while hunger and malnutrition affect millions and aid workers face attacks and dwindling resources. The UN and humanitarian and development partners sought US$1.35 billion for assistance and livelihoods, including the 2027 response plan and longer-term support for food systems; they warned that conflict and an El Niño-induced drought could deepen hunger in 2027 without urgent action.</p>
+<p>OCHA said Saturday’s drone attacks in Nyala, the capital of South Darfur, reportedly left dozens dead and hundreds injured; one struck a market at Derig displacement camp, and another reportedly killed several young people during a football game. Humanitarian partners reported that this year more than 1.1 million people in South and East Darfur still lacked water, sanitation and hygiene support. Funding shortfalls led community kitchens for displaced families in North Darfur and Northern State to halt service during the past month. Sudan had received $1.54 billion for its 2026 humanitarian response plan, which OCHA said was funded at roughly 54 per cent.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/todays-top-news-south-sudan-sudan-democratic-republic-congo-occupied-palestinian-territory" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / Sudan — humanitarian update">UN OCHA updates #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0157" data-section="global_front_page" data-original-section="global_front_page" data-sources="la_jornada">
+  <summary>Climate tragedy in Ecuador due to government inability</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">El Niño’s effects last week left Ecuador in what the government of Daniel Noboa described as a humanitarian, social and economic crisis. By Sunday, the reported toll was 85 dead, 86 seriously injured and 10 missing. Roads in major coastal cities were blocked, 22,000 hectares were unusable and 15,000 hectares of farmland were affected. Around 5,000 pets and livestock had drowned or been swept away by overflowing rivers.</p></div>
+  <div class="source-list"><a href="https://www.jornada.com.mx/2026/12/21/mundo/022n2mun?partner=rss" target="_blank" rel="noopener noreferrer" title="La Jornada / Climate tragedy in Ecuador due to government inability">LJ #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="global_south_and_exploited">
+  <h2>Global South And Exploited</h2>
+  
+<details class="story" data-cluster-id="cluster-0016" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_jazeera_en">
+  <summary>Survivors return to Sudan town amid allegations of RSF water poisoning</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Huweida Mohamed has returned to al-Hilaliya, in Sudan’s Gezira state, two years after fleeing an RSF siege. Her family home is still standing but has been looted; her parents and other relatives died amid violence, hunger and a diarrhoeal illness that a human rights group says was caused by deliberate water contamination.</p>
+<p>War reached the town, 125km southeast of Khartoum, in October 2024, during a wider escalation across eastern Gezira. Mohamed said residents were trapped amid food shortages and collapsing services, then sheltered for 12 days in Sheikh al-Tayeb Mosque. With no way to take her mother to hospital, she tried to care for her as severe diarrhoea developed; her mother died the next morning. Her father died days later after also suffering diarrhoea. Beyond her parents, Mohamed said the violence also took the lives of an aunt and three cousins on her mother’s side.</p>
+<p>The Sudanese Human Rights Observatory (SHRO) later attributed the watery-diarrhoea cases to contaminated water. Its investigation, conducted over about 18 months, alleged RSF fighters deliberately used highly toxic pesticides to contaminate water sources in al-Hilaliya and nearby villages. According to the observatory, its tally exceeded 1,900 deaths, which it linked to food poisoning and worsening health. Its representative said laboratory analyses of water from the local well found high concentrations of ammonium and arsenic; Al Jazeera said it had seen the lab reports. The observatory also cited satellite imagery showing RSF forces around local wells from October 29 to November 12, 2024.</p>
+<p>The RSF denied responsibility. In a statement dated November 14, 2024, the RSF said a suspected cholera outbreak explained the diarrhoea cases. Residents interviewed by Al Jazeera also described beatings, shootings, looting and shortages of medical supplies; another survivor said 13 members of his family died. The United Nations also recorded violence against civilians, looting and displacement from al-Hilaliya and other villages.</p>
+<p>Mohamed eventually left with about 50 people on November 20, 2024, after, she said, fighters demanded money from those seeking to leave. Survivors have begun returning, but belongings are gone and, one survivor said, people have not fully recovered.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/features/2026/12/21/survivors-return-to-sudan-town-amid-allegations-of-rsf-water-poisoning?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Survivors return to Sudan town amid allegations of RSF water poisoning">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0008" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_jazeera_en,middle_east_eye">
+  <summary>Iraq orders probe after ‘flagrant violation’ drone strike kills four</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Iraq has ordered an immediate investigation after a drone strike in the country’s southern Dhi Qar province killed four people and injured a vehicle’s driver. Baghdad condemned the attack as a breach of Iraqi sovereignty, while Iran sought an official explanation.</p>
+<p>The strike hit a vehicle on Monday evening in the al-Batha district, on the highway between Baghdad and Basra, setting it on fire. Four bodies, burned beyond recognition, were found in the vehicle, according to Iraq’s security information service; the driver was transported to hospital. A security source said a senior Kataib Hezbollah commander was among the dead. Kataib Hezbollah subsequently announced that four fighters had died, listing them as Abu al-Mujtaba, Mojtaba Azimi, Youssef Bourseh and Mustafa Siraj.</p>
+<p>Mustafa al-Tarafi, Iran’s consul general in Basra, reported that three of the dead were Iranian nationals. Al-Tarafi gave no names and did not clarify if the victims were members of Iran’s Islamic Revolutionary Guard Corps. Iraqi Prime Minister Ali al-Zaidi ordered an immediate inquiry to establish what happened and determine responsibility; a specialised task force was formed to examine the strike. Tehran asked Baghdad to account for the incident and voiced displeasure, saying Iranian citizens had not been adequately protected.</p>
+<p>No party has publicly claimed responsibility. Axios attributed the attack to the United States; US Central Command and the Pentagon declined to respond to Al Jazeera’s questions. Middle East Eye, citing Arabic media outlets, reported that Abu Saleh al-Halfi, a senior Kataib Hezbollah commander, was killed alongside members of Iran’s Revolutionary Guard Corps. The accounts identify victims differently, and responsibility for the strike remains undetermined in the evidence.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/21/iraq-orders-probe-after-flagrant-violation-drone-strike-kills-four?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Iraq orders probe after ‘flagrant violation’ drone strike kills four">AJ #1</a><a href="https://www.middleeasteye.net/news/least-three-iranian-officials-killed-iraq-drone-strike-baghdad-slams-flagrant-violation" target="_blank" rel="noopener noreferrer" title="Middle East Eye / At least three Iranians killed in Iraq drone strike Baghdad calls &#x27;flagrant violation&#x27;">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0121" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="guardian,telesur_en">
+  <summary>Anglo American mine’s toxic spill into Chilean river creates environmental crisis</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The Los Bronces copper mine’s discharges have contaminated tributaries of Chile’s Mapocho River, prompting a 10-day suspension of mine operations and a health alert in metropolitan Santiago. The river is used for irrigation and supplies drinking water after treatment, though Chile’s deputy health minister said household water remained safe.</p>
+<p>Anglo American said its engineers had stopped the discharges on Monday but was still working to prevent further pollution; it had not yet found a permanent solution. The company blamed heavy Andes snowmelt for overwhelming its reservoirs and water-discharge systems. Chile’s National Disaster Prevention and Response Service first reported the spill on Saturday. Telesur reported that incidents began on November 25, with a discharge continuing from Saturday into Sunday.</p>
+<p>The governor of the Santiago metropolitan region, Claudio Orrego, attributed green discoloration in river tributaries to manganese contamination and called for sanctions and remediation. He said the region’s 7.8 million people depend on the river for water used in consumption, agriculture and irrigation. Aguas Andinas, the regional water supplier, shut six drinking-water treatment plants; the deputy health minister said water reaching households did not contain residues from the spill.</p>
+<p>There is a difference in accounts over who ordered the shutdown: The Guardian described it as a government order, while Telesur said the Chilean judicial system ordered the 10-day suspension, which could be extended. Mining Minister Daniel Mas called the situation serious and said the company’s chief executive, Duncan Wanblad, had been asked to travel to Chile after authorities received information they considered late and incomplete.</p>
+<p>Chilean lawmakers are seeking answers about the discharges and the government’s response. Congress was considering a special session, while a lawmaker requested an Environment Commission session to investigate causes and accountability. Anglo American said it would cooperate with authorities and conduct a full investigation.</p></div>
+  <div class="source-list"><a href="https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile" target="_blank" rel="noopener noreferrer" title="The Guardian / Anglo American mine’s toxic spill into Chilean river creates environmental crisis">Guardian #1</a><a href="https://www.telesurenglish.net/chilean-congress-examines-crisis-over-mapocho-river-contamination" target="_blank" rel="noopener noreferrer" title="Telesur English / Chilean Congress Examines Crisis Over Mapocho River Contamination">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0091" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="daily_star_bangladesh">
+  <summary>Bigger search panel likely to pick caretaker chief</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In Bangladesh, a special parliamentary committee is considering an unfinished draft that would increase the panel choosing a caretaker-government chief adviser from five members to seven and replace the July charter’s ranked-choice process. The proposed members are the prime minister, opposition leader, Speaker, both deputy speakers, a representative of the second-largest opposition party and a former caretaker-government chief adviser or adviser selected by the president. Committee member Joynul Abedin said members hoped to complete the draft within the month and submit it to parliament as a bill in January.</p>
+<p>The draft retains the right of parliamentary parties, Election Commission-registered parties and independent MPs to nominate one candidate each, but would require nominees to pledge not to contest the next parliamentary election. If the committee cannot agree on a candidate from the shortlist, it would seek consensus, then choose a candidate backed by a majority; if that fails, the president could select from the four candidates within 24 hours. Unlike the July charter, the draft would not add judges to the panel or use ranked-choice voting.</p></div>
+  <div class="source-list"><a href="https://www.thedailystar.net/news/bangladesh/news/bigger-search-panel-likely-pick-caretaker-chief-4366681" target="_blank" rel="noopener noreferrer" title="The Daily Star Bangladesh / Bigger search panel likely to pick caretaker chief">TDSB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0278" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="vanguard_ng">
+  <summary>Tinubu orders closure of Nigeria-Niger border corridors over migrant influx</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">President Bola Tinubu has ordered selected border corridors between Nigeria and Niger closed after more than 20,000 Mahamid Arab migrants arrived in Borno and Yobe states. Interior Minister Olubunmi Tunji-Ojo said Monday in Abuja that the government had profiled and documented approximately 20,000 people in the two states. He said Niger&#x27;s authorities had directed the affected communities to depart its territory by December 31, 2026, and that this order preceded the movement. The announcement describes the corridor closures as ordered; it does not say they had already taken effect.</p>
+<p>Tinubu also approved a multi-agency task force to strengthen border surveillance. Tunji-Ojo said the Nigeria Immigration Service would head the task force, under the coordination of the Office of the National Security Adviser; security personnel were also being sent to Damaturu, Yobe State. He said newly arrived migrants would be moved to designated centres for monitoring, while those already documented were being processed in secured centres. The minister warned that criminal and terrorist groups near the Lake Chad area could exploit the movement, and said Nigeria was discussing the situation with Niger, Chad and regional and international partners.</p></div>
+  <div class="source-list"><a href="https://www.vanguardngr.com/2026/12/tinubu-orders-closure-of-nigeria-niger-border-corridors-over-migrant-influx" target="_blank" rel="noopener noreferrer" title="Vanguard Nigeria / Tinubu orders closure of Nigeria-Niger border corridors over migrant influx">VN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0276" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="telesur_en">
+  <summary>Lebanon: Indictments Issued in Beirut Port Explosion Case After Six Years</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Lebanese judge Tarek Bitar issued indictments on Monday in the investigation into the August 2020 Beirut port explosion and ordered arrest warrants for several former senior officials, more than six years after the disaster. The explosion killed at least 220 people and injured 6,500, the account says. It names former General Security director Abbas Ibrahim and former army commander Jean Kahwaji among those targeted. Its passages give different names for the former military-intelligence chief: Edmond Fadel in one and Camille Daher in another.</p>
+<p>The case is to go before a court of last resort for exceptional crimes. Prime Minister Nawaf Salam welcomed the decision, saying victims’ families and survivors had waited for it and calling it a step toward truth and justice. Bitar’s investigation was suspended from late 2021 until early 2025; the account attributes the pauses to obstruction by former senior officials suspected of negligence. It also says further questioning took place after Bitar had closed the investigative phase and referred the case to the Prosecutor General’s Office.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/indictments-issued-in-beirut-port-explosion-case-after-six-years" target="_blank" rel="noopener noreferrer" title="Telesur English / Indictments Issued in Beirut Port Explosion Case After Six Years">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0001" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="agencia_brasil">
+  <summary>Police officers charged with torture in Operation Containment in Rio de Janeiro</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The Rio de Janeiro State Public Prosecutor’s Office says five Shock Battalion military police officers face charges over the torture of a man during the October 28, 2025, Operation Containment in the Penha and Alemão complexes. The indictment, filed by the office’s Specialized Public Security Action Group (Gaesp), alleges the officers beat and kicked the man, threatened him and covered his head with a bloodied cloth while he said he was suffocating. The indictment says the officers wanted him to admit to allegedly shooting at police and to provide details about a rifle. The indictment says body-camera footage recorded the episode in the vicinity of the Deputy José Carlos Brandão Monteiro Integrated Public Education Center. The man was released after officers confirmed there was no arrest warrant; the rifle was not found.</p>
+<p>The operation was considered the deadliest in Rio de Janeiro state’s history, with 122 people killed, including five military and civil police officers. Gaesp says this is its 16th indictment related to the operation; it has charged 37 military police officers with offenses including torture, robbery, unlawful coercion and irregularities involving body cameras.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/policiais-sao-denunciados-por-tortura-na-operacao-contencao-no-rj" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / Police officers charged with torture in Operation Containment in Rio de Janeiro">AB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0002" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="agencia_brasil">
+  <summary>Brazil: Women obtained 163% more protective orders from the TJ-RJ in 10 years</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In Rio de Janeiro, women received 90,429 protective orders from the state judiciary in 2026, up from 34,413 in 2016—a 163% rise, according to the Court of Justice’s Observatory on Domestic and Family Violence Against Women. Judge Luciana Fiala attributed the increase to greater awareness of women’s rights and more women seeking court protection. In 2026, physical and psychological violence together accounted for 72% of recorded orders; Fiala said reports of psychological violence had risen significantly over the previous two years.</p>
+<p>The Maria da Penha Law allows protective orders for six forms of violence against women. In August, Brazil’s Supreme Federal Court ruled that emergency orders under the law must cover every form of gender-based violence, including violence outside domestic or intimate relationships. The Rio court says efforts by its leadership and its State Coordination Office for Women in Situations of Domestic and Family Violence brought the average review time for requests to one day, compared with the law’s deadline of up to 48 hours.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/mulheres-obtiveram-163-mais-medidas-protetivas-no-tj-rj-em-10-anos" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / Women obtained 163% more protective orders from the TJ-RJ in 10 years">AB #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="china_domestic">
+  <h2>China Domestic</h2>
+  
+<details class="story" data-cluster-id="cluster-0222" data-section="china_domestic" data-original-section="china_domestic" data-sources="peoples_daily_en">
+  <summary>China: Technology “reduces noise,” restoring peace and quiet to everyday life</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">technology_and_ai_society</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China’s Ministry of Ecology and Environment issued a national noise-control plan on December 21, setting out measures for prevention, monitoring and enforcement. The ministry’s 2026 noise-pollution report says noise accounted for 54% of complaints and reports about ecological and environmental pollution in 2025, more than any other pollution category.</p>
+<p>A construction site on Zhengfu Street in Chengdu, Sichuan, has installed an enclosed foundation-pit structure designed to reduce noise and contain dust. On-site monitoring calculations put construction noise in the covered area 25 decibels below the previous year’s level; reported complaints from nearby residents about the project’s noise and dust fell by 94%. The plan targets industrial, construction, transport and social-activity noise, and calls for measures including low-noise construction methods, improved monitoring and technology-assisted enforcement. It proposes that nighttime compliance in national acoustic-environment zones reach 89.2% and completion of comprehensive noise-control lists reach 85% by the end of 2028; both targets are set at 90% by the end of 2030.</p></div>
+  <div class="source-list"><a href="http://finance.people.com.cn/n1/2026/1222/c1004-40855338.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Technology “reduces noise,” restoring peace and quiet to everyday life">PDE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0220" data-section="china_domestic" data-original-section="china_domestic" data-sources="peoples_daily_en">
+  <summary>China: Encouraging Innovation: New Rules for the Initial Pricing of Newly Listed Medicines</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China’s National Healthcare Security Administration issued a notice on December 21 establishing new initial-pricing and online-listing rules for newly listed medicines, including innovative drugs. The system is intended to distinguish medicines by their degree of innovation and clinical value.</p>
+<p>Companies must assess new medicines against a set scale, set prices independently with regard to clinical value, supply and demand, competition and society’s ability to pay, and accept public oversight and peer review. The notice supports prices reflecting investment and risk for highly innovative medicines; for improved drugs, it encourages prices aligned with patient benefits, while generic-name medicines should be priced with reference to comparable products.</p></div>
+  <div class="source-list"><a href="http://health.people.com.cn/n1/2026/1221/c14739-40855222.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Encouraging Innovation: New Rules for the Initial Pricing of Newly Listed Medicines">PDE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0226" data-section="china_domestic" data-original-section="china_domestic" data-sources="peoples_daily_en">
+  <summary>China: Head to the Plateau for a Wellness Journey</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Qinghai is developing plateau wellness services that combine Tibetan medicine, moderate-altitude stays and tourism. The Golden Altitude Plateau Wellness Demonstration Base in Xining, jointly established by the Chengdong District Government and Qinghai Provincial Tibetan Hospital, has attracted more than 3,000 visitors for treatments since it began operating over a year ago. Ma Xiaofeng, president of Qinghai Provincial Hospital of Cardiovascular and Cerebrovascular Diseases, says intermittent exposure to low oxygen can stimulate respiratory function and the blood’s oxygen-carrying capacity. He recommends health assessments before visitors come for wellness stays.</p>
+<p>The industry also includes wellness products in 60 hotel suites in Chengdong District; a district health bureau staff member said the hotel’s occupancy rate was 7% higher than in the same period last year. Across Qinghai, 127 intangible cultural heritage workshops are integrated into the industry, helping 7,300 people achieve stable income growth. The province’s 15th Five-Year Plan proposes that by 2030 Qinghai will establish more than five demonstration bases, offer over 10 wellness tourism routes, operate dedicated wellness trains and train more than 1,000 professionals.</p></div>
+  <div class="source-list"><a href="http://society.people.com.cn/n1/2026/1222/c1008-40855293.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Head to the Plateau for a Wellness Journey">PDE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0216" data-section="china_domestic" data-original-section="china_domestic" data-sources="peoples_daily_en,xinhua_en">
+  <summary>China earmarks 3.66 bln yuan to help disaster-hit residents stay warm</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">anchor</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China’s Ministry of Finance and Ministry of Emergency Management have allocated 3.66 billion yuan in central relief funds for people facing hardship this winter and spring, with 21.52 million expected to benefit as authorities prioritize disaster-hit and very cold areas.</p>
+<p>Announced in Beijing on Dec. 21, the allocation is part of nationwide winter-spring disaster relief. The ministries said it is intended to help recipients meet basic living needs and stay warm; the beneficiary figure is an expectation, not a count of people already assisted.</p>
+<p>Funding is to be directed particularly to areas severely affected by disasters and places with high or cold climates. The ministries called on local authorities to prepare relief plans, refine tiered assistance standards and oversee the funds so aid reaches people promptly and in full.</p>
+<p>Separately, China’s National Meteorological Center issued a blue low-temperature alert on Monday, forecasting that daily minimum temperatures in multiple areas would fall more than 5 degrees Celsius below historical averages from Monday to Tuesday.</p></div>
+  <div class="source-list"><a href="http://society.people.com.cn/n1/2026/1222/c1008-40855306.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Two departments allocate 3.66 billion yuan to ensure disaster-affected people can get through winter safely and warmly">PDE #1</a><a href="https://english.news.cn/20261221/6fa8674875b4467c8cb2b93c29728a95/c.html" target="_blank" rel="noopener noreferrer" title="Xinhua News Agency / China earmarks 3.66 bln yuan to help disaster-hit residents stay warm">XNA #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="politics_and_power">
+  <h2>Politics And Power</h2>
+  
+<details class="story" data-cluster-id="cluster-0296" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="yonhap">
+  <summary>S. Korea repatriates 146 transnational crime suspects from 7 countries</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The foreign ministry said South Korea brought back 146 people sought in connection with drug trafficking, online scams and other cross-border offenses from China and six Southeast Asian nations, with the returns taking place from Nov. 23 through Monday. Cambodia accounted for 46 returnees; the totals were 29 from China, 25 from Vietnam, 18 from the Philippines and 10 from Laos, while Thailand and Malaysia each had nine. A governmentwide task force involving the foreign and justice ministries, police and other agencies coordinated with authorities in the countries concerned.</p>
+<p>The repatriated group included two prominent drug-trafficking suspects and a high-ranking figure in a criminal organization alleged to have swindled 433 victims out of 59.1 billion won (US$44.05 million) and sexually exploited women. Among those returned from Cambodia, 38 were transferred under formal extradition procedures, while authorities deported the other eight. Authorities pledged to investigate the suspects, follow illicit proceeds and pursue asset recovery to help victims.</p></div>
+  <div class="source-list"><a href="https://en.yna.co.kr/view/AEN20261218009500315" target="_blank" rel="noopener noreferrer" title="Yonhap News Agency / S. Korea repatriates 146 transnational crime suspects from 7 countries">YNA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0137" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="guardian">
+  <summary>Australia: The six bills Jess Wilson wants passed in Victoria before Christmas</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Victoria Premier Jess Wilson’s government introduced six bills on Monday evening and plans to seek their passage before Christmas, saying it will work through Christmas Eve. Five concern crime and one changes taxes; all remain proposals. The Coalition holds 74 of 88 lower-house seats but needs support from the Greens, Labor or One Nation in the upper house.</p>
+<p>The crime bills would expand existing laws allowing children as young as 14 to face adult courts for specified offences, adding five offences with maximum prison terms of 10 to 25 years. A separate bail bill would require bail to be refused for repeat offending on bail for those offences. Other measures would let police order protesters to leave public places or seek court-issued bans; increase penalties for attacks on people protecting others; and expand orders barring individuals from more customer-facing workplaces for up to 12 months. The tax bill would repeal payroll tax for non-government schools and GPs, replace the emergency-services and volunteers fund with the fire-services property levy, and gradually raise the payroll-tax threshold and lower the metropolitan rate. Opposition parties say there has been too little time for scrutiny and amendments. Legal and human-rights groups warn of unintended consequences; advocates also dispute that longer sentences would deter children from crime.</p></div>
+  <div class="source-list"><a href="https://www.theguardian.com/australia-news/2026/dec/22/jess-wilson-victoria-parliament-new-legislation-crime-law-order-tax" target="_blank" rel="noopener noreferrer" title="The Guardian / The six bills Jess Wilson wants passed in Victoria before Christmas">Guardian #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0284" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="xinhua_en">
+  <summary>Interview: Shutting out Chinese cars risks weakening U.S. auto industry: expert</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">technology_and_ai_society</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Approved by the U.S. Congress last week, the 2026 Connected Vehicle Security Act would prohibit connected vehicles, along with associated software and hardware tied to China and certain other countries, through at least 2042. The measure now awaits President Donald Trump&#x27;s signature. David Bailey, a business economics professor at the University of Birmingham, warned that excluding Chinese vehicles could weaken the U.S. auto industry rather than improve its competitiveness. He said data-security and cyber concerns should be addressed with proportionate, evidence-based rules, not nationality-based exclusion.</p>
+<p>Bailey argued that Chinese automakers, including BYD, have built advantages through investment in batteries, automation, product development and integrated supply chains. In his assessment, restrictions might give U.S. manufacturers short-term relief but would not resolve challenges such as production costs, battery performance, innovation and the shift to electric vehicles. He also warned that tighter restrictions could fragment global supply chains, raise costs and deter investment, with European, Japanese and South Korean automakers that have business ties in China potentially facing difficult choices. These are projected risks, not reported outcomes of the bill.</p></div>
+  <div class="source-list"><a href="https://english.news.cn/20261222/5c1ae4371c674c9cbeb16af4140b5858/c.html" target="_blank" rel="noopener noreferrer" title="Xinhua News Agency / Interview: Shutting out Chinese cars risks weakening U.S. auto industry: expert">XNA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0011" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="al_jazeera_en,cnn,guardian,nyt,scmp">
+  <summary>Philip young jailed drug rape joanne young</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Philip Young was sentenced in England to life imprisonment, with a minimum term of 24 years, for drugging and raping his then-wife, Joanne, and recruiting men online to abuse her; four other men also received prison terms, while Joanne called for stronger consent laws.</p>
+<p>Young admitted drugging and raping Joanne from 2010 to 2024 and pleaded guilty to 56 charges, including 11 rape counts against her.</p>
+<p>After drugging her, he invited men he had contacted online to have sex with her without her knowledge. He used Craigslist, Grindr and Fab Swingers to solicit men to abuse her at the couple’s home in Swindon.</p>
+<p>At sentencing, Judge Pushpinder Saini described the offenses as a deeply deceptive campaign of rape. Four other men received sentences ranging from nine to 14 years for raping or sexually assaulting Joanne.</p>
+<p>Joanne waived her right to anonymity, saying she hoped her case would encourage other victims to come forward. Speaking outside Winchester Crown Court after sentencing, she urged the government to strengthen consent laws. She said men involved had argued that they believed she had consented because of what her former husband told them.</p>
+<p>The case was compared with that of Gisèle Pelicot in France. Joanne said she did not know whether she could have spoken publicly without someone else having done so first.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/21/british-court-sentences-man-to-life-for-raping-ex-wife-in-pelicot-like-case?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / British court sentences man to life for raping ex-wife in Pelicot-like case">AJ #1</a><a href="https://www.cnn.com/2026/12/21/uk/philip-young-sentencing" target="_blank" rel="noopener noreferrer" title="CNN / UK judge gives life sentence to man in Pelicot-type rape case, hails ex-wife as a ‘hero of our time’">CNN #1</a><a href="https://www.theguardian.com/society/2026/dec/21/philip-young-jailed-drug-rape-joanne-young" target="_blank" rel="noopener noreferrer" title="The Guardian / Philip young jailed drug rape joanne young">Guardian #1</a><a href="https://www.nytimes.com/2026/12/21/world/europe/uk-drug-rape-sentencing-joanne-young.html" target="_blank" rel="noopener noreferrer" title="The New York Times / British Man Sent to Prison for Life for Drugging and Raping Wife With Other Men">NYT #1</a><a href="https://www.scmp.com/news/world/europe/article/3378897/uk-man-who-raped-wife-pelicot-case-gets-life-sentence" target="_blank" rel="noopener noreferrer" title="South China Morning Post / UK man jailed for life for drugging, raping wife and offering her for sex with strangers">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0046" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="atlantic">
+  <summary>Nearly Everything Trump Touched This Year Failed</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">President Donald Trump entered 2027 politically weakened, The Atlantic argues, after a year in which his party lost the midterms, voters faced higher prices and his Iran campaign stalled. The account contrasts that decline with the power he appeared to wield after the U.S. operation that captured Venezuela’s Nicolás Maduro.</p>
+<p>On January 3, Trump announced at Mar-a-Lago that he had authorized the mission in Caracas and that the United States would help run Venezuela and take a share of its oil profits. The Atlantic describes the operation as an early triumph of his return to office. In late February, the United States and Israel launched a campaign against Iran. Iran did not capitulate: after weeks of strikes, it retained control of the Strait of Hormuz, attacked neighboring countries and pushed oil prices higher. The account says Washington shifted to months of economic pressure, with no clear indication of when or whether Tehran would yield.</p>
+<p>The conflict and Trump’s tariffs contributed to high fuel and other prices, the article says, angering voters who had expected costs to fall. It also describes his deportation campaign as increasingly unpopular after violent incidents involving masked federal agents, including the killings of two U.S. citizens in Minneapolis. Meanwhile, Republicans lost both chambers of Congress in the midterms, giving Democrats subpoena power and leaving more Republicans willing to oppose Trump.</p>
+<p>The article links the political losses to Trump’s focus on vanity projects and his support for unchecked AI growth, despite public concern about its effects on jobs and safety. It also points to congressional votes overriding his veto of an Epstein-files transparency bill as evidence of weakening influence. Still, Trump retains broad executive authority, particularly in foreign policy, and the account says activity around Cuba could signal another possible target.</p></div>
+  <div class="source-list"><a href="https://www.theatlantic.com/politics/2026/12/trump-iran-failures/689865" target="_blank" rel="noopener noreferrer" title="The Atlantic / Nearly Everything Trump Touched This Year Failed">TA #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="economy_and_business">
+  <h2>Economy And Business</h2>
+  
+<details class="story" data-cluster-id="cluster-0230" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="politico">
+  <summary>UK and EU strike deal to dodge Brexit EV tariff cliff edge</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The United Kingdom and European Union have agreed a two-year deal to defer 10% tariffs on most electric vehicles crossing the Channel, which had been due to begin on Jan. 1, 2027. Industry estimates cited by the EU-U.K. Partnership Council put the share of two-way EV trade that would otherwise have faced the duties at about 70%. The post-Brexit rules require vehicles and batteries to contain more European than Chinese sourcing. Under the deal, automakers can use 2026 supplier declarations through the end of 2028, with accounting flexibilities. Through Dec. 31, 2029, exporters can also qualify for preferential trade treatment if they meet annual requirements for originating batteries or cathode active materials.</p>
+<p>The EU working party approved the provisions on Monday, after member-country diplomats gave the green light the previous week. Mike Hawes, chief executive of the UK’s SMMT auto lobby, called the fix complex and said manufacturers needed government support to meet a Dec. 31 paperwork deadline. He warned that a tariff cliff edge would remain in 2029, especially for heavy-duty vehicles and buses, whose manufacturers are progressing more slowly toward electrification. The UK and Turkey also announced a negotiated mirror pact replicating the EU deal.</p></div>
+  <div class="source-list"><a href="https://www.politico.eu/article/uk-eu-deal-brexit-ev-tariff" target="_blank" rel="noopener noreferrer" title="POLITICO / UK and EU strike deal to dodge Brexit EV tariff cliff edge">POLITICO #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0142" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="korea_herald">
+  <summary>KDIC recovers $160 million from tanked Cambodia project after 14 years</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The Korea Deposit Insurance Corp. (KDIC), South Korea’s deposit insurer, said proceeds from selling assets connected to the long-delayed Camko City project in Phnom Penh, Cambodia, amounted to 213.2 billion won ($160 million). KDIC and Cambodia’s Ministry of Land Management, Urban Planning and Construction formalized the asset sale, bringing a 14-year campaign to recover investments by five failed South Korean savings banks to a close. The funds are expected to finance further payouts for roughly 36,000 people harmed by the banks’ collapse; they include subordinated bondholders and depositors with balances above the 50 million won deposit-protection limit. Distribution is also to include other creditors, including KDIC.</p>
+<p>Camko City launched in 2005 and stalled after the 2008 global financial crisis. The five banks collapsed in 2012, and KDIC pursued recovery as their receiver. Legal disputes delayed the process, including an unsuccessful lawsuit to take control of the local developer. KDIC signed a memorandum of understanding with the Cambodian government in 2024 to resolve the dispute.</p></div>
+  <div class="source-list"><a href="https://www.koreaherald.com/article/10976512" target="_blank" rel="noopener noreferrer" title="The Korea Herald / KDIC recovers $160 million from tanked Cambodia project after 14 years">TKH #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0268" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="telesur_en">
+  <summary>Venezuela Returns to EU Preferential Tariff Program in January</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Venezuela is due to rejoin the European Union’s Generalized System of Preferences in January 2027, Foreign Minister Oliver Blanco announced on December 21. The scheme provides full or partial customs-duty exemptions for goods from beneficiary countries. The change is intended to give Venezuelan non-oil products access to the European market at reduced or zero tariff rates.</p>
+<p>Blanco said the return could encourage exports beyond hydrocarbons, attract investment and create jobs. He described the decision as the result of joint work during 2026 and part of the government’s effort to turn diplomatic relations into economic gains. Those are stated aims; the announcement gives no figures for expected exports, investment or employment.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/venezuela-returns-eu-preferential-tariff" target="_blank" rel="noopener noreferrer" title="Telesur English / Venezuela Returns to EU Preferential Tariff Program in January">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0251" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="scmp">
+  <summary>EU hits China with WTO challenge over ‘retaliatory’ duties on European dairy products</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The European Union on Monday launched a challenge against China at the World Trade Organization over duties on some European dairy products. The European Commission described the tariffs as unjustified and retaliatory, and said China applied duties of up to 11.7% in February. The Commission argues that the measures are inconsistent with international trade rules. The EU said its action reaffirms the importance of countries adhering to rules agreed internationally.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/world/europe/article/3378904/eu-hits-china-wto-challenge-over-retaliatory-duties-european-dairy-products" target="_blank" rel="noopener noreferrer" title="South China Morning Post / EU hits China with WTO challenge over ‘retaliatory’ duties on European dairy products">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0244" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="scmp">
+  <summary>Russia’s Putin praises giant Arctic gas field once intended for exports to China</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Russian President Vladimir Putin approved the start of natural gas production at the Kharasavey field in Russia’s Arctic at a Monday launch ceremony. The field had been expected to supply exports to China, but production is now intended to meet Russian consumers’ domestic needs. Moscow and Beijing have discussed the 2,600-kilometre Power of Siberia 2 pipeline for years, but have not reached a firm agreement, including on pricing.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/world/russia-central-asia/article/3378901/russias-putin-praises-giant-arctic-gas-field-once-intended-exports-china" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Russia’s Putin praises giant Arctic gas field once intended for exports to China">SCMP #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="technology_and_ai_society">
+  <h2>Technology And Ai Society</h2>
+  
+<details class="story" data-cluster-id="cluster-0140" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="jakarta_post,straits_times">
+  <summary>Australia warns second wave of cyberattacks could be coming</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Australia’s Home Affairs Minister Tony Burke warned on Dec. 22 that data taken in recent cyber incidents could enable another round of scams and attacks. He urged Australians to stay alert as breaches and service disruptions affect government agencies, banks, retailers and other organizations.</p>
+<p>Cyberattacks in Australia in recent weeks have disrupted banking services, exposed confidential records and breached government agencies. Home Affairs said on Dec. 20 that it was investigating a cyber incident, with limited disruption. A list compiled by cybersecurity company IronSights counted more than 90 Australian organizations hit by cyber incidents in December; named organizations that disclosed breaches included Monash IVF, National Australia Bank and Bunnings.</p>
+<p>Burke warned that criminals could use stolen data to make deceptive approaches more convincing. He described a possible tactic in which callers pose as help-desk staff, build trust over several weeks and then persuade people to upload information. He said such calls could use believable AI-generated voices. These are warnings about a possible next phase, not reports that this tactic has already occurred.</p>
+<p>The current attacks have also caused significant commercial disruption. Woolworths estimated its losses at more than US$100 million after hackers disrupted its online services, and warned that online shopping would not return until sometime in 2027. Prime Minister Anthony Albanese was due to chair an emergency meeting with state and territory leaders on Dec. 22 to discuss cybercrime.</p></div>
+  <div class="source-list"><a href="https://www.thejakartapost.com/business/2026/12/22/australia-warns-second-wave-of-cyberattacks-could-be-coming" target="_blank" rel="noopener noreferrer" title="The Jakarta Post / Australia warns second wave of cyberattacks could be coming">TJP #1</a><a href="https://www.straitstimes.com/asia/australianz/australia-warns-second-wave-of-cyberattacks-could-be-coming" target="_blank" rel="noopener noreferrer" title="The Straits Times / Australia warns second wave of cyberattacks could be coming">TST #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0042" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="atlantic">
+  <summary>The Scariest Thing About an AI Bank Hack</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The Atlantic reports that intruders apparently used AI to breach financial firms across Europe, Asia and Latin America, reportedly taking money exceeding $100 million and information tied to hundreds of thousands of customers. The wider danger is that fear of losing access to money could trigger withdrawals and disrupt payments.</p>
+<p>Group-IB said it had found indications of 54 attacks involving AI at financial firms from August through early December. Cybersecurity experts expect such incidents to become more common as open-weight AI models advance; these models can be used without safety guardrails. The concern is not that attackers could empty every bank, but that repeated attacks might shake confidence in the system.</p>
+<p>That risk is especially acute for smaller US institutions. The country has about 8,000 banks and credit unions, many of them small or mid-sized and less able to defend their systems than major banks such as Wells Fargo and JPMorgan Chase. Stanford economist Darrell Duffie warns that attacks on these banks might prompt depositors to flee in a digitally driven version of a bank run. Unlike deposit insurance—which now covers the first $250,000 in a savings account—insurance cannot restore access if a bank’s software is disabled.</p>
+<p>A Moody’s Analytics scenario, developed before the advent of advanced AI hacking tools, imagines attacks locking customers out of several smaller banks for days or weeks. Once access returns, depositors might withdraw their funds, while customers at unaffected banks could fear they are next. In that hypothetical, lending, business investment and consumer spending contract, pushing the economy into recession before confidence eventually recovers.</p>
+<p>A more severe possibility is an attack on a major bank. In a scenario Duffie and Joshua Younger explored in a 2019 paper, large businesses might move money out of the banking system altogether, leaving them unable to make routine payments. That could affect workers’ wages, rent payments and business supply chains. US deposit protections and the response to Silicon Valley Bank’s 2023 collapse were designed for financial failure, not hacked systems.</p>
+<p>Duffie and Younger have proposed an emergency payment network separate from the civilian internet, while cybersecurity stress tests and ready-to-use crisis plans are other possible safeguards. These measures would take time and money, and the evidence says political support is limited before a crisis occurs.</p></div>
+  <div class="source-list"><a href="https://www.theatlantic.com/economy/2026/12/ai-hacking-bank-run/689857" target="_blank" rel="noopener noreferrer" title="The Atlantic / The Scariest Thing About an AI Bank Hack">TA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0144" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="korea_herald">
+  <summary>Korea makes telemedicine permanent, but with limits</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">South Korea is set to make telemedicine permanent on Thursday, allowing remote medical consultations and prescriptions after years of temporary arrangements. The move follows a government pilot launched in June 2023, after telemedicine was temporarily introduced during the COVID-19 pandemic. The policy is intended to help address doctor shortages outside major cities. It is described as having limits, but the available account does not specify what they are.</p></div>
+  <div class="source-list"><a href="https://www.koreaherald.com/article/10976179" target="_blank" rel="noopener noreferrer" title="The Korea Herald / Korea makes telemedicine permanent, but with limits">TKH #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="undercovered_watchlist">
+  <h2>Undercovered Watchlist</h2>
+  
+<details class="story" data-cluster-id="cluster-0086" data-section="undercovered_watchlist" data-original-section="undercovered_watchlist" data-sources="daily_maverick">
+  <summary>South Africa: Trash talk — SA’s draft waste regulation revisions may leave informal reclaimers in lurch</summary>
+  <div class="meta"><span class="badge">undercovered_watchlist</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">South Africa’s proposed changes to its polluter-pays waste rules could replace one national register for informal reclaimers with separate systems run by producer groups. Waste experts warn this may make workers harder to count and service-fee payments harder to track, complicating efforts to integrate and protect people whose recycling work supports municipal services.</p>
+<p>The revisions concern the country’s Extended Producer Responsibility regulations, which require producers to help address the environmental harms of their products. The 2020 rules provide for reclaimers to receive a mandatory service fee as well as income from selling collected materials. A national registration system is intended to show how many reclaimers work, where they operate, and who receives payments. The proposed changes, sent out for comment in November, would instead require each producer responsibility organisation (PRO) to create its own register. Because reclaimers commonly collect several kinds of material, they could have to register with multiple PROs. The changes are proposed, not yet in force; the article says they could take effect in 2027 if adopted.</p>
+<p>University of Johannesburg waste expert Melanie Samson warns that separate registers could duplicate work, produce fragmented data and impose extra paperwork on people with little time to spare from earning a living. She says the approach could also make it difficult to determine how many distinct reclaimers receive service fees: the same person might appear in several PRO totals. Samson and Sustainable Seas Trust chief executive Janine Osborne argue that national data is needed to plan and monitor integration programmes.</p>
+<p>The stakes extend beyond payment. Reclaimers earn a living by sorting and selling recyclables, but many work in exposed conditions, facing heat, traffic and sharp or contaminated waste. The article cites estimates ranging from 60,000 to 215,000 reclaimers nationally. It also describes the proposed need for cooling and water points, shelter, washing facilities and secure storage—protections that depend on knowing where workers are. Figures for reclaimers’ share of recovered packaging vary: widely used estimates put it at 80% to 90%, while newer, more conservative calculations cited by CSIR scientist Linda Godfrey estimate 76% in 2012 and 52% in 2017.</p></div>
+  <div class="source-list"><a href="https://www.dailymaverick.co.za/article/2026-12-21-trash-talk-sas-draft-waste-regulation-revisions-may-leave-informal-reclaimers-in-lurch" target="_blank" rel="noopener noreferrer" title="Daily Maverick / Trash talk — SA’s draft waste regulation revisions may leave informal reclaimers in lurch">DM #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="science_cs_ai">
+  <h2>Science Cs Ai</h2>
+  
+<details class="story" data-cluster-id="cluster-0022" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Demystifying Thinking With Images</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers examined Thinking With Images (TWI), a multimodal method in which a model locates an image region, inspects a crop, and refers to that view in later reasoning. They tested changes at inference, during supervised fine-tuning and reinforcement learning, using Thyme SFT, DeepEyes and Chain-of-Focus across thirteen benchmarks, images at controlled resolutions, and HART’s reduced-input RL recipe.</p>
+<p>The findings qualify TWI’s benefits: on general benchmarks, trained models were at least as accurate on average without it. For high-resolution images, grounding alone retained most of the benefit, while TWI’s advantage grew as the gap widened between input resolution and the maximum pixels available in a crop. The researchers found that crop feedback during training was needed to improve grounding and retain an advantage on high-resolution benchmarks. Models also grounded when it was not needed, mostly on questions they answered correctly. Training them to ground only when the input lacked detail reduced grounding with little accuracy loss; the researchers characterize TWI as a way to fill resolution gaps rather than a general reasoning aid.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.12272" target="_blank" rel="noopener noreferrer" title="arXiv / Demystifying Thinking With Images">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0040" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A Dec. 7 preprint introduces Recursive Task Evolution (RTE), a way to build terminal-agent training tasks from the model’s performance on existing ones. The approach uses failed operations and intermediate states where the agent may need practice to guide what a new task requires and where it starts. “Skill grafting” modifies an existing task to exercise a weak skill; “state grafting” creates a task from an intermediate state the agent reached. Tasks from one round can feed the next.</p>
+<p>The researchers ran two evolution rounds and used 5,800 reviewed trajectories for supervised fine-tuning. On Terminal-Bench 2.1, Qwen3.5-27B’s pass@1 score rose from 42.70% to 62.64%, while its pass@4 score rose from 61.80% to 76.40%. An Environment Builder implements task changes, and a separate Verifier Author creates tests using the public instructions and resulting environment. The work is a preprint, not peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.10994" target="_blank" rel="noopener noreferrer" title="arXiv / Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0031" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Can Video Generation Models Really Learn to Reason?</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The researchers introduce VideoGym, a benchmark for training and evaluating video-generation models across seven levels of generalization, to test whether post-training enables reasoning beyond familiar task patterns. VideoGym checks videos frame by frame and tests transfer from trained tasks to combinations of rules, new tasks in the same categories, and another benchmark.</p>
+<p>Across these tests, the researchers say base models struggled to complete the reasoning tasks, scoring near zero; post-trained models improved on familiar patterns but fell near zero on unseen tasks and combined rules, even when they had mastered each rule separately. They report that this boundary held across model backbones, training sets, and SFT or RLVR post-training. The researchers conclude that post-training alone does not enable current video-generation models to reason generally, and suggest that large-scale pretraining on visual reasoning tasks may be needed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.19990" target="_blank" rel="noopener noreferrer" title="arXiv / Can Video Generation Models Really Learn to Reason?">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0021" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Web2LongTraj is a pipeline for building long-horizon training data for AI agents from natural web material, rather than relying mainly on manually constructed executable environments. In a preprint published on arXiv on Dec. 17, 2026, its authors say they screened 317 million web records to produce 1.15 million audited trajectories, with actions and outcomes grounded in their sources. Two methods expand the data: AnchorStretch inserts related episodes between dependent steps in a task, while ArtifactStitch links tasks through shared artifacts and compatible working contexts. The authors report that these methods expand a 1.90-billion-token pool into 10.6 billion tokens of long-horizon trajectories without building new task environments.</p>
+<p>The authors tested mid-training on Olmo-3-7B and Olmo-3-32B, reporting gains over equal-budget baselines on tool use, multi-step interaction, long-horizon memory and coding benchmarks, while general capabilities were preserved. For Olmo-3-7B, the full recipe raised the average across eight benchmarks by 4.7 points with Instruct SFT and 9.9 points with Think SFT. Its average across five general-capability benchmarks rose by 0.4 and 3.3 points, respectively. These findings are reported in a preprint that has not been peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.29491" target="_blank" rel="noopener noreferrer" title="arXiv / Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0028" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The researchers present WorldMirror 3, a feed-forward system for 3D reconstruction that they say can handle scenes with thousands of views while retaining accuracy and efficiency. They identify global attention as a weakness of VGGT on large scenes, where rising view counts increase computational cost and accompany losses in accuracy and efficiency. WorldMirror 3 varies its attention across network depth: it first exchanges broad context, then establishes links between views, and later uses camera and depth estimates to connect nearby image patches in a shared 3D representation. The authors say this makes patch-level attention grow linearly with the number of views and reduces memory and computation without sacrificing accuracy.</p>
+<p>On SpatialBench, the authors report 41.6% lower trajectory error on large scenes, 50.4% lower depth AbsRel on medium scenes, and a 17.9% improvement in pose AUC at 30° over VGGT. They also report that the model is 4.5 times as fast at 600 frames and scales to 2,000 or more frames on one GPU, where VGGT runs out of memory. They report state-of-the-art results on static and dynamic scenes, varied resolutions and zero-shot 360° panoramas, and say unlabeled internet videos support generalization through asymmetric-context self-distillation.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.30758" target="_blank" rel="noopener noreferrer" title="arXiv / WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0034" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Native-RUA: Learning to Use Robots Beyond Action Policies</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers introduce Native-RUA, an open-weight vision-language model designed to control robots through executable Python subgoals rather than only short action sequences. In a preprint posted on arXiv on Dec. 17, 2026, they describe a system that takes camera images and robot state, identifies targets in 2D, and uses calibrated camera geometry to place them in 3D for object-relative movement. Its guarded execution gathers new observations and records outcomes when a subgoal finishes or a motion anomaly occurs; state-versioned memory flags old spatial information for refresh when the scene changes.</p>
+<p>The team trained the model using curated robot trajectories, continual pre-training, supervised fine-tuning and iterative online reinforcement learning. Native-RUA-9B scored 51.3% on RoboDojo and 55.6% on randomized RoboTwin 2.0 scenes after training only on clean scenes. Its reported mean success was 84.4% across LIBERO, LIBERO-PRO and LIBERO-Plus. The researchers also show physical dual-arm demonstrations on calibrated hardware. These are results reported in a preprint, which has not been peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.28879" target="_blank" rel="noopener noreferrer" title="arXiv / Native-RUA: Learning to Use Robots Beyond Action Policies">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0029" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>PITA: Unified Multimodal Flow Modeling in Raw Pixel Space</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">PITA is a proposed multimodal model that handles images and text directly as pixels and text, rather than relying on external visual encoders and decoders during inference. The authors say existing latent-space approaches face a trade-off between preserving spatial detail and representing meaning, and add deployment overhead. PITA is trained with two complementary teacher signals aligned into an intermediate Transformer layer; it also uses a single-pass image-and-text flow and parallel text decoding. The preprint was published on arXiv on December 18, 2026, and has not been peer reviewed.</p>
+<p>In the authors’ controlled evaluations, PITA, trained from scratch without a pretrained language model, matched or exceeded several text-to-image baselines with half as many sampling evaluations and led non-LLM unified models on most visual-understanding benchmarks. They report that, compared with JUICE-2B on one GPU, PITA generated images 1.6 times faster and answered visual questions 6.5 times faster, with fewer deployed parameters. The authors also say pixel-space operation enables local edits that preserve untouched pixels exactly, joint spatial planning, and extrapolation to image sizes and aspect ratios not seen in training.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.30448" target="_blank" rel="noopener noreferrer" title="arXiv / PITA: Unified Multimodal Flow Modeling in Raw Pixel Space">arXiv #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="science_general">
+  <h2>Science General</h2>
+  
+<details class="story" data-cluster-id="cluster-0239" data-section="science_general" data-original-section="science_general" data-sources="sciencedaily">
+  <summary>Scientists found the missing nutrients bees need, boosting colonies up to 15-fold</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">attributed source material (republished)</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">An Oxford-led team found that adding six pollen-derived sterols to honeybee feed sharply increased brood survival in controlled trials, while separate commercial trials of a related diet reported fewer winter colony deaths. The findings point to nutrition as one tool for beekeepers facing colony losses, but the commercial feed’s precise formulation is not public.</p>
+<p>In the Oxford study, researchers used gene-edited <em>Yarrowia lipolytica</em> yeast to produce six sterols that bees need but cannot make themselves. They added the engineered yeast to feed and ran three-month trials in enclosed greenhouses, preventing bees from gathering pollen outside. By the trial’s end, colonies fed the enriched diet had produced as many as 15 times more larvae that reached the viable pupal stage than colonies given control diets. Brood production ceased in the control colonies before the 90-day trial concluded; colonies given the supplement were more likely to keep rearing young.</p>
+<p>The University of Oxford headed the research, joined by the Royal Botanic Gardens Kew, the University of Greenwich and the Technical University of Denmark; the work first appeared in <em>Nature</em> in August 2025. The six sterols identified were 24-methylenecholesterol, campesterol, isofucosterol, β-sitosterol, cholesterol and desmosterol. The researchers say conventional artificial feeds often lack the precise sterol mix bees obtain from pollen.</p>
+<h3>Field trials suggest a possible benefit beyond the greenhouse</h3>
+<p>Published in <em>Insects</em> in February 2026, a distinct study assessed a related pollen replacement at five commercial beekeeping businesses operating in California and Idaho. Across two winters from 2022 to 2024, 85% of colonies receiving the more complete feed were alive by the following March, compared with about 71% of colonies on conventional feeds. The researchers calculated this as roughly 48% lower colony mortality. Following almond pollination, colonies fed the improved diet had adult bee populations roughly 36% greater and brood levels about 40% higher.</p>
+<p>The researchers projected that, in its first year of using the feed, a hypothetical operation managing 100 colonies might bring in about $12,000 more in gross revenue. Two co-authors were directors and shareholders of APIX Biosciences, the company that collaborated with Washington State University on the trial.</p>
+<p>APIX announced plans to sell the tested pollen replacement in the United States as APIX Pollen, and the product is listed by US beekeeping suppliers. Its formulation is proprietary, and it has not been publicly confirmed whether it contains the Oxford team’s engineered yeast. The results concern different feeds and trials; they do not show that one product produced both sets of outcomes.</p></div>
+  <div class="source-list"><a href="https://www.sciencedaily.com/releases/2026/12/261220203223.htm" target="_blank" rel="noopener noreferrer" title="ScienceDaily / Scientists found the missing nutrients bees need, boosting colonies up to 15-fold">ScienceDaily #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0241" data-section="science_general" data-original-section="science_general" data-sources="sciencedaily">
+  <summary>Scientists discover a better way to make materials glow in the dark</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">institutional_press_release</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers at Okinawa Institute of Science and Technology have identified molecular design rules for organic materials that store absorbed energy and release it as light over time. The approach could support customizable glow-in-the-dark materials for safety signs, security markings and optical sensing, though the team is still testing how far their performance can be improved.</p>
+<p>The study, published in <em>Nature Communications</em>, addresses a drawback of conventional glow-in-the-dark signs: many use inorganic paints containing rare earth elements, whose extraction can be costly and environmentally damaging. Organic materials offer more flexibility in their chemistry, color and manufacture. The OIST team’s work focuses on making these materials glow for longer while emitting light efficiently.</p>
+<p>In these materials, light moves electrons from donor molecules to acceptor molecules, creating positive and negative charges. Those charges can spread through the material and be held by trap molecules. As they are gradually released and recombine, they can produce light, allowing a glow to continue after the original light source is removed. The researchers say efficiency depends on how well charges are created and stored, and how effectively their energy becomes light. Their design rules guide the selection of donor, acceptor and trap molecules to control these stages.</p>
+<p>The team also identified ways to address two obstacles. Materials that favor the movement of positive charges, or holes, can better tolerate oxygen in the air, the researchers found. And because charge-transfer states can lose energy as heat rather than light, the team used molecules with thermally activated delayed fluorescence to promote a shift toward locally excited states, which emit light more efficiently. Color can be adjusted by transferring energy to other light-emitting molecules.</p>
+<p>To demonstrate the approach, the researchers synthesized several organic compounds and studied their emissions using slow spectroscopy techniques developed by the OIST research unit in 2025. The release describes examples in different colors but gives no performance measurements. The team’s next research goal is to quantify how much light the materials absorb, how many charges they store and how much light they ultimately emit, then assess whether organic materials could surpass conventional inorganic ones. Safety, security and sensing uses remain potential applications, not reported deployments.</p></div>
+  <div class="source-list"><a href="https://www.sciencedaily.com/releases/2026/12/261218015834.htm" target="_blank" rel="noopener noreferrer" title="ScienceDaily / Scientists discover a better way to make materials glow in the dark">ScienceDaily #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0211" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Integrating metabolomics, clinical factors, and genetic risk for colorectal cancer risk prediction: Model development and internal-external cross-validation</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers evaluated whether plasma metabolite measurements could improve colorectal cancer risk prediction beyond clinical factors and genetic risk. The study included 468,095 UK Biobank participants, followed for a median of 14.7 years; 7,150 developed colorectal cancer. Of 325 baseline nuclear magnetic resonance-based metabolic markers examined, 115 were associated with cancer risk after adjustment for multiple testing. The researchers used machine-learning-based feature selection to develop a metabolomic risk score and compared models combining it with a clinical model adapted from QCancer and a polygenic risk score.</p>
+<p>In internal-external cross-validation, adding the metabolomic score to QCancer plus the genetic score raised Harrell’s C-index from 0.705 (95% confidence interval 0.696–0.714) to 0.711 (0.703–0.719). The integrated model also showed generally acceptable calibration, the greatest net benefit across most evaluated thresholds, and modestly better reclassification. The reported improvement in discrimination was modest.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.3748/wjg.124207" target="_blank" rel="noopener noreferrer" title="OpenAlex / Integrating metabolomics, clinical factors, and genetic risk for colorectal cancer risk prediction: Model development and internal-external cross-validation">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0129" data-section="science_general" data-original-section="science_general" data-sources="guardian">
+  <summary>Scientists make recyclable plastic from carbon dioxide in double advance</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">anchor</span><span class="badge">science_journalism</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Chemists from two Japanese institutions—the University of Tokyo and the Riken Centre for Emergent Matter Science, based in Saitama—have created recyclable plastic with diluted carbon dioxide. The study, published this week in <em>Science</em>, used supramolecular ionic polymerisation to produce the material at room temperature and atmospheric pressure, without a catalyst. Unlike conventional plastics formed by chemical bonds that are difficult to separate, this material’s connections are reversible. In a solution, it breaks down into its original building blocks; the carbon dioxide remains as calcium carbonate, which can be reused in products such as paint and building materials. The researchers also said the naturally occurring starting materials can be prepared within seconds under some conditions and degraded on demand.</p>
+<p>Over the next three to five years, the team intends to increase production and develop potential applications, such as shin guards and knee pads. Jia Li, a carbon-capture specialist at Lingnan University who was outside the research team, identified cost as a possible major barrier, saying the material could cost several times as much as existing options. Bert Meijer of Eindhoven University of Technology, also not involved, said replacing a significant share of conventional plastics with this material would be difficult.</p></div>
+  <div class="source-list"><a href="https://www.theguardian.com/science/2026/dec/21/japan-scientists-make-recyclable-plastic-from-carbon-dioxide" target="_blank" rel="noopener noreferrer" title="The Guardian / Scientists make recyclable plastic from carbon dioxide in double advance">Guardian #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0240" data-section="science_general" data-original-section="science_general" data-sources="sciencedaily">
+  <summary>One of the biggest ozone holes in nearly 50 years has formed over Antarctica</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">attributed source material (republished)</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Antarctica’s ozone hole reached 27.3 million square kilometers on September 20, 2026, exceeding the continent’s area. The European Space Agency says that was about 6.5 million square kilometers, or 31%, above the average for that date over the previous 20 years. Measurements from the Copernicus Sentinel-5P satellite place the hole among the largest observed in 48 years. An unusually strong, persistent polar vortex kept Antarctic stratospheric conditions favorable for ozone destruction, allowing the hole to spread farther than usual.</p>
+<p>The area was exceptionally large, but its depth—another measure of ozone loss—was close to average, the satellite measurements indicate. ESA says the 2026 development does not necessarily signal a setback: natural atmospheric variations affect the hole’s size from year to year, while the ozone layer’s long-term recovery remains on track. That followed a much smaller seasonal hole in 2025, the fifth-smallest recorded since 1992.</p></div>
+  <div class="source-list"><a href="https://www.sciencedaily.com/releases/2026/12/261220024128.htm" target="_blank" rel="noopener noreferrer" title="ScienceDaily / One of the biggest ozone holes in nearly 50 years has formed over Antarctica">ScienceDaily #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0210" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Prediction model based on D-SPECT phase analysis and cardiovascular risk factors for diagnosing obstructive coronary artery disease</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A prediction model combining cardiovascular risk factors with heart-muscle synchrony measures from D-SPECT imaging was developed for identifying obstructive coronary artery disease, defined as at least 50% narrowing. The study included 144 patients with suspected disease who underwent stress/rest imaging and coronary angiography; 77 (53.5%) were diagnosed with obstructive disease. The nomogram incorporated eight variables spanning patient characteristics and imaging measurements: sex; hypertension; diabetes; hyperlipidemia; summed stress score; stress phase standard deviation; stress entropy; and rest phase histogram bandwidth.</p>
+<p>The combined model had an area under the receiver operating characteristic curve of 0.838 (95% confidence interval, 0.773–0.838), reported as higher than that of a traditional model. For internal testing, researchers applied bootstrap resampling 500 times; the bias-adjusted AUC was 0.819 (95% CI, 0.787–0.837). The calibration plot showed that predicted risks tracked observed probabilities reasonably well; decision-curve findings also pointed to possible clinical usefulness. These results describe model development and internal validation in the study cohort.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.1186/s12872-026-07172-y" target="_blank" rel="noopener noreferrer" title="OpenAlex / Prediction model based on D-SPECT phase analysis and cardiovascular risk factors for diagnosing obstructive coronary artery disease">OpenAlex #1</a></div>
+  
+</details>
+
+</section>
+
+    </section>
+  </main>
+  <script>
+    const sectionFilter = document.getElementById('sectionFilter');
+    const sourceFilter = document.getElementById('sourceFilter');
+    const textFilter = document.getElementById('textFilter');
+    const stories = Array.from(document.querySelectorAll('details.story'));
+    const sections = Array.from(document.querySelectorAll('section.report-section'));
+    function applyFilters() {
+      const section = sectionFilter.value;
+      const source = sourceFilter.value;
+      const text = textFilter.value.toLowerCase();
+      for (const story of stories) {
+        const sectionMatch = !section || story.dataset.section === section;
+        const sourceMatch = !source || story.dataset.sources.split(',').includes(source);
+        const textMatch = !text || story.textContent.toLowerCase().includes(text);
+        story.hidden = !(sectionMatch && sourceMatch && textMatch);
+      }
+      for (const reportSection of sections) {
+        for (const group of reportSection.querySelectorAll('.related-stories, .story-group')) {
+          group.hidden = !Array.from(group.querySelectorAll('details.story')).some(story => !story.hidden);
+        }
+        const visibleStories = Array.from(reportSection.querySelectorAll('details.story')).some(story => !story.hidden);
+        reportSection.hidden = !visibleStories;
+      }
+    }
+    sectionFilter.addEventListener('change', applyFilters);
+    sourceFilter.addEventListener('change', applyFilters);
+    textFilter.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
