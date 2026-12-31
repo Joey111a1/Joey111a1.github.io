@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily News and Science Report - 2026-12-31</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d252c;
+      --muted: #60717f;
+      --line: #d9e2e8;
+      --surface: #f7f9fb;
+      --accent: #245c73;
+      --badge: #e8f2f4;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.5;
+    }
+    header {
+      padding: 24px clamp(16px, 5vw, 56px);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 40px);
+      letter-spacing: 0;
+    }
+    main {
+      padding: 20px clamp(16px, 5vw, 56px) 48px;
+    }
+    section.report-section {
+      margin: 24px 0 34px;
+    }
+    section.report-section h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .story-group {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+    .related-stories {
+      margin-left: 16px;
+    }
+    .related-stories > h3 {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    select, input {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 10px;
+      background: white;
+    }
+    details.story {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    details.story:last-of-type {
+      border-bottom: 1px solid var(--line);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--badge);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .source-list a {
+      display: inline-block;
+      margin: 0 10px 6px 0;
+      color: var(--accent);
+    }
+    .field-label {
+      margin-top: 12px;
+      font-weight: 700;
+    }
+    .story-body {
+      max-width: 78ch;
+    }
+    .story-body .standfirst {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .story-body h3 {
+      margin: 20px 0 6px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .story-body p {
+      margin: 0 0 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-top: 1px solid var(--line);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily News and Science Report - 2026-12-31</h1>
+  </header>
+  <main>
+    <div class="toolbar" aria-label="Report filters">
+      <label>Section <select id="sectionFilter"><option value="">All sections</option><option value="global_front_page">Global Front Page</option><option value="global_south_and_exploited">Global South And Exploited</option><option value="china_domestic">China Domestic</option><option value="politics_and_power">Politics And Power</option><option value="economy_and_business">Economy And Business</option><option value="technology_and_ai_society">Technology And Ai Society</option><option value="automotive">Automobiles and electric vehicles</option><option value="science_cs_ai">Science Cs Ai</option><option value="science_general">Science General</option></select></label>
+      <label>Source <select id="sourceFilter"><option value="">All sources</option><option value="guardian">The Guardian</option><option value="reuters">Reuters</option><option value="afp">Agence France-Presse</option><option value="nyt">The New York Times</option><option value="bbc">BBC News</option><option value="xinhua_en">Xinhua News Agency</option><option value="scmp">South China Morning Post</option><option value="cnn">CNN</option><option value="politico">POLITICO</option><option value="axios">Axios</option><option value="atlantic">The Atlantic</option><option value="el_pais">El País</option><option value="economist">The Economist</option><option value="al_jazeera_en">Al Jazeera English</option><option value="le_monde">Le Monde</option><option value="indian_express">The Indian Express</option><option value="dawn">Dawn</option><option value="daily_star_bangladesh">The Daily Star Bangladesh</option><option value="cna">CNA</option><option value="straits_times">The Straits Times</option><option value="nikkei_asia">Nikkei Asia</option><option value="yonhap">Yonhap News Agency</option><option value="korea_herald">The Korea Herald</option><option value="bangkok_post">Bangkok Post</option><option value="rappler">Rappler</option><option value="jakarta_post">The Jakarta Post</option><option value="kompas">Kompas</option><option value="tempo">Tempo English</option><option value="peoples_daily_en">People&#x27;s Daily English</option><option value="daily_maverick">Daily Maverick</option><option value="mail_guardian">Mail &amp; Guardian</option><option value="nation_africa">Nation Africa</option><option value="premium_times">Premium Times</option><option value="vanguard_ng">Vanguard Nigeria</option><option value="middle_east_eye">Middle East Eye</option><option value="al_monitor">Al-Monitor</option><option value="haaretz_news">Haaretz news sections</option><option value="agencia_brasil">Agencia Brasil</option><option value="folha">Folha de S.Paulo</option><option value="la_jornada">La Jornada</option><option value="pagina_12">Pagina/12</option><option value="el_universal_mx">El Universal Mexico</option><option value="telesur_en">Telesur English</option><option value="project_syndicate">Project Syndicate</option><option value="global_voices">Global Voices</option><option value="reliefweb">ReliefWeb</option><option value="ocha">UN OCHA updates</option><option value="arxiv">arXiv</option><option value="semantic_scholar">Semantic Scholar</option><option value="openalex">OpenAlex</option><option value="nature">Nature</option><option value="science_aaas">Science/AAAS</option><option value="sciencedaily">ScienceDaily</option><option value="carnewschina">CarNewsChina</option><option value="eletric_vehicles">EV (Eletric Vehicles)</option><option value="laborinfo">工劳网</option><option value="electrive">electrive</option><option value="nordic_labour_journal">Nordic Labour Journal</option><option value="indian_psu">Indian PSU</option><option value="opendemocracy">openDemocracy</option><option value="africanews">Africanews</option></select></label>
+      <label>Text <input id="textFilter" type="search" placeholder="Filter stories"></label>
+    </div>
+    <section id="stories">
+      
+<section class="report-section" data-section="global_front_page">
+  <h2>Global Front Page</h2>
+  
+<details class="story" data-cluster-id="cluster-0051" data-section="global_front_page" data-original-section="global_front_page" data-sources="atlantic">
+  <summary>Likely Illegal, Hard to Stop</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">U.S. missile strikes on Cuban territory have prompted international condemnation and claims that the attack violated the UN Charter, but the immediate response has imposed no constraint on President Donald Trump. The episode has renewed questions about how Congress or other governments could limit further military action.</p>
+<p>International-law experts cited in the account said the strikes breached the UN Charter, which bars the use of force against another state except with UN authorization or in self-defense against an ongoing or imminent attack. U.S. officials said the target was Cuba’s drones, but the administration had presented no evidence that Cuba planned to attack U.S. soil. Trump also acknowledged at a press conference that he had seen no statement indicating an attack was coming. Rebecca Hamilton, an international-law professor at American University, said possessing weapons does not by itself establish an imminent threat.</p>
+<h3>Condemnation has few immediate enforcement tools</h3>
+<p>At an emergency UN Security Council meeting, diplomats condemned the strikes, but the session ended without action. The United States can veto substantive Council resolutions. International-law expert Rachel VanLandingham said allies might restrict intelligence sharing, while diplomatic or economic pressure was also possible; these were potential consequences, not measures reported as taken. Many governments, the account noted, rely on the United States for economic or security support.</p>
+<p>In Congress, Representative Adam Smith said Democrats were considering war-powers resolutions and funding restrictions to prevent further operations. Either route would require a veto-proof majority, and Smith said there was no sure way to stop a surprise strike. He argued that congressional measures might be better at preventing a conflict from expanding than at halting an operation already ordered.</p>
+<p>Democrats are also preparing to lead committees able to investigate the administration, with officials scheduled to appear before Congress in the coming weeks. Smith has become more supportive of impeachment, but the account said securing the Republican votes needed for Senate conviction appeared unlikely. Some Republicans questioned the attack; others defended it. The strikes have therefore exposed a gap between the legal objections voiced by experts and diplomats and the limited mechanisms available to enforce them.</p></div>
+  <div class="source-list"><a href="https://www.theatlantic.com/national-security/2026/12/cuba-strikes-legality-trump-constraints/689992" target="_blank" rel="noopener noreferrer" title="The Atlantic / Likely Illegal, Hard to Stop">TA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0070" data-section="global_front_page" data-original-section="global_front_page" data-sources="bbc">
+  <summary>Bishop says more than 30 Christians beheaded in Mozambique</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A Catholic bishop says 34 people abducted by gunmen in northern Mozambique were found beheaded after an attack on churches in Niassa province. The violence also left two people shot dead, chapels burned and more than 1,800 people displaced, while the fate of other abducted men remained unknown.</p>
+<p>Bishop of Lichinga Atanásio Amosse Canira said the attack occurred during prayers on 20 December at a remote village. Archbishop-elect António Juliasse described gunmen closing a church’s doors, shooting two people in front of the community, then taking about 50 men and releasing the women. Juliasse said 34 of the men were later found beheaded; he did not know what had happened to the others. Canira said he feared the death toll could rise because more people had been seized.</p>
+<p>The reported violence involved three churches, and three chapels were burned. More than 1,800 people fled their homes, according to the account. Other church leaders could not immediately confirm details and were trying to obtain information from the remote area, the account reported, citing AFP.</p>
+<p>Mozambique’s government condemned the violence and what it called religious persecution. The defence ministry denounced the attacks but did not give a death toll, saying it would pursue the group responsible. The Islamic Council of Mozambique also expressed condolences, saying that terrorism does not represent Muslims.</p>
+<p>The attack comes amid a conflict that began in Cabo Delgado, where an insurgency linked to the Islamic State group has caused recurring violence since 2017 and spread into neighbouring provinces, including Niassa. The reported deaths and displacement add to the toll of violence in the north, but the account does not identify who carried out this attack.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Bishop says more than 30 Christians beheaded in Mozambique">BBC #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0003" data-section="global_front_page" data-original-section="global_front_page" data-sources="agencia_brasil,telesur_en">
+  <summary>Shield of the Americas Meets at Mar-a-Lago After U.S. Attack on Cuba</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A day after the United States struck Cuba, Donald Trump convened Shield of the Americas representatives at Mar-a-Lago in Florida; a subsequent declaration recorded participating governments’ recognition of Washington’s security concerns, while other countries condemned the attack.</p>
+<p>The meeting took place Tuesday (29), and the White House published the declaration Wednesday (30). Representatives of 14 countries attended, but only six Latin American presidents were present; several invited leaders sent delegates instead.</p>
+<p>Trump and the presidents of Trinidad and Tobago, Peru, Paraguay, Panama, Honduras, Guyana, El Salvador, Ecuador, the Dominican Republic, Costa Rica, Colombia, Bolivia and Argentina signed the declaration. The Trump administration said Chile did not sign because of time constraints.</p>
+<p>The signatories recognized U.S. concerns about the alleged development of drone and missile capabilities in Cuba, reaffirmed a commitment to addressing threats while considering regional stability, and expressed solidarity with Cubans while urging Havana not to escalate violence. Cuba’s government denies posing a threat to the United States.</p>
+<p>At the gathering, Trump described the bloc’s aims as removing communism from the hemisphere, countering shared threats and preventing foreign powers from gaining a foothold. He also called for reducing foreign influence over ports, energy networks and other critical infrastructure. Telesur reported that he defended the military operation and said the United States would not seek permission before using force.</p>
+<p>The declaration coverage named China, France, the United Kingdom, Canada, Mexico and Brazil among the countries condemning the attack as contrary to international law. Telesur also reported that Cuba responded with mobilization and rejected dialogue under coercion. The bloc is expected to meet again in Medellin, Colombia, on January 27 and 28, 2027.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/shield-of-the-americas-meets-mar-a-lago" target="_blank" rel="noopener noreferrer" title="Telesur English / Shield of the Americas Meets at Mar-a-Lago After U.S. Attack on Cuba">Lead · TE #1</a><a href="https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/apos-ataque-cuba-trump-reune-apoio-de-aliados-latino-americanos" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / After attack on Cuba, Trump wins support from Latin American allies">Supporting · AB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0063" data-section="global_front_page" data-original-section="global_front_page" data-sources="bbc">
+  <summary>Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">After the US attack on Cuba, Secretary of State Marco Rubio publicly defended the operation while Vice-President JD Vance was absent and has yet to say publicly whether he supported it. Their different roles leave two potential 2028 presidential contenders exposed to the uncertain outcome of the intervention and the possibility of further US action.</p>
+<p>At Monday’s Mar-a-Lago press conference, President Donald Trump stood with Rubio, Defence Secretary Pete Hegseth and two intelligence chiefs; Vance was absent. In the hours after the strike, Rubio echoed Trump’s justification, saying Cuba’s government should not possess weapons he said could threaten US interests and security, just 90 miles from Florida.</p>
+<p>Rubio’s prominence on Cuba is consistent with his long-standing calls for regime change on the island. He is from Miami, his parents were born in Cuba, and the issue has followed his rise from Florida lawmaker to the nation’s top diplomat.</p>
+<p>Trump said Rubio would lead talks with senior Cuban figures to try to reach a deal, while warning that the US was not finished if Cuba did not provide acceptable answers. Cuba’s government has said it will not yield to US pressure for political reforms that would end the ruling Communist Party’s hold on power. Rubio told reporters that change in Cuba would take time and patience.</p>
+<p>The political risks are already visible in polling: a Washington Post survey conducted on Monday after the strike found that 58% of American adults opposed it and 27% supported it. Trump initially declined to say whether Vance backed the operation, then said hours later that Vance did not oppose it; Vance has not stated his position publicly.</p>
+<p>Sources told the BBC’s US partner CBS News that Vance did not help plan the strike and raised no serious reservations about a limited attack. Keeping distance from the Cuba conflict could appeal to some Republican voters, but risks angering Trump, who has placed Rubio at the center of what comes next.</p>
+<p>For Rubio, toppling Cuba’s government could be a significant foreign-policy victory, but the outcome is uncertain. An ambiguous result or a conflict that drags on could weigh on his record as he considers a possible 2028 presidential run.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack">BBC #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0048" data-section="global_front_page" data-original-section="global_front_page" data-sources="atlantic">
+  <summary>The German Far Right Aren’t Actually Nazis</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The Alternative for Germany has taken power in Saxony-Anhalt for the first time since 1945, putting its record and proposed policies under sharper scrutiny in a state of about two million people. Its rise also raises questions about how Germany’s postwar constitutional commitments will be defended.</p>
+<p>The AfD took charge this month after winning the state election in September. The new head of the state chancellery, who also handles federal and European affairs, previously led a neo-Nazi youth group that was later banned and called for the preservation of white people. Two AfD members of the state parliament are under investigation over alleged ties to another outlawed group; one hosted a summer-solstice event that allegedly included a Hitler Youth marching song.</p>
+<p>Those cases are not the same as the party’s broader political program. Germany’s domestic intelligence service classifies the national AfD as a suspected right-wing extremist organization and its Saxony-Anhalt branch as a confirmed right-wing extremist endeavor—distinct administrative categories. The article argues that using “Nazi” as a catch-all obscures both those distinctions and the party’s electoral strength: it has about 75,000 active members, won more than 10 million votes in last year’s federal election, and became the Bundestag’s second-largest faction. It is also leading in national polls ahead of the 2029 elections.</p>
+<p>The state party proposes placing refugee children and many students with disabilities in separate classes or schools. Those plans have not been described as implemented. The article argues they should be judged against the Basic Law’s protection of human dignity, rather than only by whether they resemble Nazi-era crimes.</p>
+<p>A move to consider banning the party is also under discussion: Germany’s federal council of states voted this month to establish a working group on the question. Chancellor Friedrich Merz’s government said it would not cooperate, citing concerns about exposing sensitive surveillance methods, and proposed a panel of judges to assess the issue instead.</p></div>
+  <div class="source-list"><a href="https://www.theatlantic.com/international/2026/12/german-far-right-not-nazis/689946" target="_blank" rel="noopener noreferrer" title="The Atlantic / The German Far Right Aren’t Actually Nazis">TA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0010" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_jazeera_en">
+  <summary>How are Cubans reacting to the US attack on Havana?</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">After US strikes hit a port and naval shipyard in Havana, thousands of Cubans took to the streets in protest, while residents described shock and fear alongside efforts to resume daily routines. One person was injured, and the attack has added anxiety amid an already severe economic and humanitarian crisis.</p>
+<p>On December 28, President Miguel Díaz-Canel, the prime minister and the foreign minister joined a rally at Anti-Imperialist Square. Díaz-Canel denounced the strikes as illegal and pledged Cuba would not submit to the United States; he called on people to stay composed while readying themselves in case the country was invaded.</p>
+<p>Residents described both alarm and attempts to carry on. Yosmel Sanchez told Reuters he grabbed his three-year-old son and ran outside when they heard an explosion. Havana-based journalist Yohan Rodriguez described a long queue at a bakery, but said residents otherwise resumed their routines as uncertainty lingered.</p>
+<p>Díaz-Canel said the attack damaged civilian assembly plants, not the drone and missile facilities the United States claimed were targeted. The Trump administration says it is in talks with Cuban officials; Cuban officials deny that any current negotiation or structured dialogue is under way.</p>
+<p>The strikes came amid an existing economic crisis. The United Nations says Cuba faces power cuts of up to 20 hours a day, food production has fallen by 60 percent, and 76 percent of essential medicines are unavailable; it expects the economy to shrink by more than 10 percent this year.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news-analysis/2026/12/30/how-are-cubans-reacting-to-the-us-attack-on-havana?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / How are Cubans reacting to the US attack on Havana?">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0252" data-section="global_front_page" data-original-section="global_front_page" data-sources="telesur_en">
+  <summary>El Niño Floods Leave 20,359 Displaced in Argentina With 15 Prevention Projects Paralyzed</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Flooding in Argentina’s litoral region, after El Niño rains swelled the Paraná, Paraguay and Uruguay rivers, has displaced 20,359 people. A Federal Emergency Agency report identified Formosa, Corrientes, Chaco, Santa Fe, Misiones and Entre Ríos as the hardest-hit provinces. The account says the national government had used 23% of its prevention budget, while 15 of 24 projects under the Water Infrastructure Trust Fund remained stalled. It also reports that 85.5% of the fund’s resources were held in National Treasury notes and that residents in areas lacking a completed river-defense line were building sandbag barriers themselves.</p>
+<p>Formosa had the largest reported toll: 6,948 people evacuated and 6,947 who left their homes on their own. In Clorinda, the Paraguay River reached 9.55 meters, and Governor Gildo Insfrán declared a 180-day water emergency. Corrientes reported 1,000 evacuees and 1,925 people who left independently; in Paso de la Patria, floodwater covered more than 70% of the town.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/argentina-floods-leave-20359-displaced" target="_blank" rel="noopener noreferrer" title="Telesur English / El Niño Floods Leave 20,359 Displaced in Argentina With 15 Prevention Projects Paralyzed">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0250" data-section="global_front_page" data-original-section="global_front_page" data-sources="telesur_en">
+  <summary>United Nations Experts Condemn Trump’s Military Attacks on Cuba</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Ten independent United Nations human rights experts condemned U.S. strikes on Cuba on December 30, two days after they were launched, calling them contrary to the UN Charter. The experts said the strikes hit a military installation and naval shipyard in Havana. Cuba reported material damage and one person wounded at the affected facility.</p>
+<p>The experts linked the attack to fuel restrictions in force since January 2026 and warned that shortages were disrupting hospitals, schools, food transport and cold-chain services across Cuba. They called for an end to force, threats and covert actions, and urged Washington to lift energy restrictions, review sanctions and hold those responsible accountable. President Donald Trump said the objective was to dismantle what he alleged was Cuba’s offensive drone and missile program. During an emergency Security Council session on December 29, Mike Waltz, the U.S. ambassador, characterized the bombing as preventive. The experts said that merely possessing weapons did not amount to an armed attack or permit unilateral intervention. Secretary-General António Guterres said the UN Charter bars force against any state’s territorial integrity.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/united-nations-experts-trump-attack-cuba" target="_blank" rel="noopener noreferrer" title="Telesur English / United Nations Experts Condemn Trump’s Military Attacks on Cuba">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0073" data-section="global_front_page" data-original-section="global_front_page" data-sources="telesur_en">
+  <summary>Four Dead as Bomb Cyclone Strikes U.S. Northeast</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A bomb cyclone moved through the northeastern United States Tuesday, causing at least four deaths and power loss for more than 700,000 customers. Wind-toppled trees caused the deaths: one person died south of New York and three in Virginia. Gusts reached 95 km/h, and Virginia and West Virginia accounted for most outages. Virginia Governor Abigail Spanberger declared a state of emergency on Monday night as conditions worsened.</p>
+<p>Heavy rain and snow also disrupted affected communities, some still dealing with holiday precipitation. Snowfall exceeded 60 centimeters in parts of Virginia and West Virginia. The National Weather Service projected 50 to 100 millimeters of rain in parts of several Mid-Atlantic states and southern New York, warning of flash flooding and prolonged high river levels. Officials said the death toll could rise as emergency crews reached areas cut off by fallen trees and flooding.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/four-dead-bomb-cyclone-u-s-northeast" target="_blank" rel="noopener noreferrer" title="Telesur English / Four Dead as Bomb Cyclone Strikes U.S. Northeast">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0110" data-section="global_front_page" data-original-section="global_front_page" data-sources="el_pais">
+  <summary>At least 16 dead in an exchange of Russian and Ukrainian attacks hours before the truce begins</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Attacks on both sides left at least 16 people dead shortly before the 48-hour Russia-Ukraine truce, which was scheduled for December 31 and January 1. Ukrainian military authorities attributed the deaths of at least five civilians in Zaporizhzhia and one person in Boryspil, near Kyiv, to Russian strikes, which also injured dozens. The explosions cut power to 400,000 people nationwide, while about 220 miners were evacuated after becoming stuck underground at a mine in the Kryvyi Rih region.</p>
+<p>Ukraine’s Armed Forces reported that the Russian attack wave included 15 ballistic missiles, around 40 cruise missiles and about 350 drones, all detected by its forces. In Russia’s Kursk region, authorities reported at least 10 people killed and 20 injured in Lgov. Kursk Governor Alexander Khinshtein said the dead were retrieved from debris at a grocery store and a police station.</p></div>
+  <div class="source-list"><a href="https://elpais.com/internacional/2026-12-30/varios-muertos-en-un-intercambio-de-ataques-rusos-y-ucranios-horas-antes-del-inicio-de-la-tregua.html" target="_blank" rel="noopener noreferrer" title="El País / At least 16 dead in an exchange of Russian and Ukrainian attacks hours before the truce begins">El Pais #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0264" data-section="global_front_page" data-original-section="global_front_page" data-sources="xinhua_en">
+  <summary>World Insights: U.S. strikes on Cuba raise stakes, path ahead uncertain</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">U.S. forces struck targets in Cuba on Monday, escalating a confrontation whose immediate stakes include Havana’s military posture, severed diplomatic ties and uncertainty over further U.S. action. President Donald Trump gave shifting signals about the operation’s scope, while Cuban leaders vowed to defend the island.</p>
+<p>Trump said the strike destroyed a military facility and naval shipyard in Havana that he claimed were used to develop and test attack drones. Later that day, he acknowledged there was no evidence Cuba had planned an attack on the United States, while asserting there were indications that something might happen in the future.</p>
+<p>Díaz-Canel dismissed Washington’s justification, saying Cuba had not obtained or created offensive arms for use against U.S. territory. Fulton Armstrong, who previously served as a U.S. intelligence officer and specializes in Cuba, called the rationale unconvincing and said there was no evidence of Cuban offensive drones.</p>
+<p>Trump initially suggested the attack was a one-off, with no further military action planned if Cuba did not retaliate. He later said he might go further to topple Cuba’s government. Havana vowed to defend its sovereignty, said its armed forces were ready to repel aggression, severed diplomatic ties with Washington and demanded U.S. diplomats leave the island.</p>
+<p>China, Russia, France, Brazil and Mexico denounced the attacks, while some of their governments characterized them as breaches of international law and Cuba’s sovereignty. At a Tuesday meeting, UN Secretary-General António Guterres also condemned the U.S. action as a breach of international law and urged all parties to avoid further military moves and miscalculation.</p>
+<p>The confrontation is also set to intensify political divisions in Washington. Democrats said that after taking control of Congress the following week, they would work to limit Trump’s ability to use military force, including by trying to cut off financial support for military operations and pass resolutions aimed at stopping them.</p></div>
+  <div class="source-list"><a href="https://english.news.cn/20261230/ffe5fe3482124800b5214d240cd1c827/c.html" target="_blank" rel="noopener noreferrer" title="Xinhua News Agency / World Insights: U.S. strikes on Cuba raise stakes, path ahead uncertain">XNA #1 · Xinhua</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0176" data-section="global_front_page" data-original-section="global_front_page" data-sources="ocha">
+  <summary>Attacks cause civilian deaths and power disruptions in Ukraine</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Authorities said long-range attacks and front-line fighting in Ukraine between 29 December and the early hours covered by the update killed more than a dozen civilians and injured over 80. Zaporizhzhia City in the southeast had the highest reported toll, with five residents killed and more than 20 injured; attacks also set fires after damaging homes, a dormitory and a fuel station. Ukraine’s Ministry of Energy said damage to electricity generation and transmission facilities left 420,000 families without power in the north, east and south. Water disruptions in Dnipro, Donetsk and Kyiv regions, and Kyiv City, also affected heating.</p>
+<p>The UN and humanitarian partners are continuing to assist people affected by the attacks and service interruptions. By late November, nearly 280,000 people had been supported through the Winter Response Plan, mainly with shelter, household supplies, and help for water and heating. Separately, two inter-agency convoys delivered medicine and hygiene supplies to a front-line community in Kherson Region on 29 and 30 December.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/todays-top-news-sudan-ukraine-occupied-palestinian-territory-yemen" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / Ukraine — humanitarian update">UN OCHA updates #1 · © United Nations, downloaded 2026-12-31</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0002" data-section="global_front_page" data-original-section="global_front_page" data-sources="agencia_brasil">
+  <summary>Protest in Santarém demands urgent measures against wildfires and smoke</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Indigenous people, traditional communities and other groups are protesting outside Santarém City Hall in Pará, Brazil, demanding immediate action against wildfire smoke. The pollution has strained local health services, while demonstrators seek protection for residents, emergency help for affected communities and farmers, and stronger firefighting support.</p>
+<p>The demonstration began early on Wednesday, December 30, and continued into the afternoon. Indigenous leader Auricélia Arapium said protesters wanted a meeting with Mayor José Maria Tapajós and concrete responses from municipal, state and federal governments. Their demands include aircraft to fight fires, aid for communities and small farmers whose crops have been lost amid lack of rain, and suspending work and events that expose people to smoke. One demonstrator was arrested by Military Police, paid bail and was released.</p>
+<p>Santarém recorded a daily average of 302.2 micrograms of fine particulate matter per cubic metre on Monday, December 28, according to the FioAres Ar monitoring platform; the reading reached 500 at 6 a.m. The city government reported 1,375 smoke-poisoning medical visits through December 29 and at least three related deaths. It said the municipal hospital was operating at 126% capacity.</p>
+<p>The city had barred outdoor activities in municipal public spaces while air quality remained critical and requested continued firefighting and health support. The Environment Ministry said six aircraft were deployed to the Verde para Sempre Extractive Reserve from Tuesday, with two others to remain in Santarém.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/protesto-em-santarem-cobra-medidas-urgentes-contra-queimadas-e-fumaca" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / Protest in Santarém demands urgent measures against wildfires and smoke">AB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0005-event-02" data-section="global_front_page" data-original-section="global_front_page" data-sources="agencia_brasil,la_jornada">
+  <summary>More than 100 U.S. experts call attack on Cuba illegal</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">More than 100 international-law experts based in the United States have called the Trump administration’s military attack on Cuba illegal, saying it violated the UN Charter and urging Congress and others with influence to help prevent further attacks.</p>
+<p>The roster brings together scholars at Stanford, Boston, Oxford, Yale and Columbia, alongside leaders of legal associations, nongovernmental organizations and law firms, people who once advised the government, and lawyers formerly in military service. The open letter says the Charter bars force between states except when authorized by the UN Security Council or used in self-defense, including to defend another state from an ongoing or imminent armed attack.</p>
+<p>The experts say Cuba is not involved in an attack against the United States or any other country and that there is no indication such an attack was imminent. They reject U.S. government statements that Cuba was developing an offensive drone and missile program that could threaten the United States, arguing those statements do not establish an ongoing or imminent armed attack. They also say the mere possession or development of weapons that could be used against another country would not justify an attack.</p>
+<p>A separate account from Havana described residents waking to calm, without unusual police or military deployments. Some listened to music and played dominoes as daily life continued amid uncertainty following the attacks.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/mais-de-100-especialistas-dos-eua-chamam-ataque-cuba-de-ilegal" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / More than 100 U.S. experts call attack on Cuba illegal">Lead · AB #1</a><a href="https://www.jornada.com.mx/2026/12/30/politica/006n3pol?partner=rss" target="_blank" rel="noopener noreferrer" title="La Jornada / Despite the attack, rumba and dominoes continue">Supporting · LJ #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="global_south_and_exploited">
+  <h2>Global South And Exploited</h2>
+  
+<details class="story" data-cluster-id="cluster-0193" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="peoples_daily_en">
+  <summary>Zimbabwe seeks to leverage deepening trade ties with China</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Zimbabwe is looking to expand exports to China as trade between the countries grows. Chinese customs data cited by the Chinese Embassy in Zimbabwe put bilateral trade at $5.01 billion in the first three quarters of 2026, up 51.6% year on year. Tobacco exports to China reached $860 million over the same period, a 9.3% increase. ZimTrade says Zimbabwe’s exports remain concentrated in tobacco and minerals, but edible nuts, copper products, leather, cosmetics and other processed goods are also entering the Chinese market.</p>
+<p>China extended zero-tariff treatment to goods from 53 African countries with which it has diplomatic relations on May 1, 2026. ZimTrade says qualifying Zimbabwean products receive duty-free access, and expects the policy to create more opportunities for agricultural exporters. Zimbabwe made its first commercial blueberry shipment to China in July; dried chilies have also gained improved access under a quarantine framework. ZimTrade identifies macadamia nuts, sesame, coffee, tea and spices as having export potential, while noting that exporters must meet quality and food-safety requirements and supply orders consistently. Believe Nyanhanga, a tobacco farmer in Hurungwe, said stronger Chinese demand could raise earnings; he plans to double production in the coming years.</p></div>
+  <div class="source-list"><a href="https://en.people.cn/n3/2026/1230/c90000-20534493.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Zimbabwe seeks to leverage deepening trade ties with China">PDE #1 · Xinhua</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0177" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="ocha">
+  <summary>From doorsteps to border crossings: How Kenya strengthened Ebola response</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">material_harm</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Kenya’s Ebola preparedness effort in western counties combined community outreach, health-facility support and border surveillance. Community health promoter Judith Wandiema visits 100 households in Kaprot village, Bungoma County, at least monthly, sharing information in local languages on transmission, symptoms, prevention and reporting suspected cases.</p>
+<p>The Kenya Humanitarian Fund mobilized nearly US$2.3 million for Government-led preparedness work, with the International Rescue Committee carrying it out alongside the Kenya Red Cross Society and the International Organization for Migration. The initiative reached nearly 200,000 people, including more than 42,000 refugees, across Bungoma, Trans Nzoia and Busia counties. Support included health-worker training, prevention supplies, prepared ambulances and screening at the Suam crossing on the Uganda border.</p>
+<p>Kenya confirmed its first imported Bundibugyo virus disease case on 6 October and subsequently recorded nine cases, including two deaths. No new cases were reported after 19 October. Following 42 days without new cases, Kenya declared the outbreak over on 23 December 2026.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/doorsteps-border-crossings-how-kenya-strengthened-ebola-response" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / From doorsteps to border crossings: How Kenya strengthened Ebola response">UN OCHA updates #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0248" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="telesur_en">
+  <summary>El Niño Drives Rainfall Deficit Across 62% of Venezuela</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Venezuela’s authorities say El Niño is driving a rainfall deficit across 62% of the country, with 40% of the affected areas in severe or extreme drought. Yván Gil, head of the Presidential Commission for Addressing and Mitigating the El Niño Phenomenon, called this the country’s most severe dry season since 1981. Officials identified western Venezuela, Zulia state and the eastern region as among the hardest hit. National figures put the rainfall shortfall at 1% in September, 11% in October and 68% in November; a government post placed it at nearly 98% in Zulia.</p>
+<p>Gil said water reserves would be enough to maintain drinking-water supplies until the next rainy season, expected in late April or early May. He referred to World Meteorological Organization forecasts indicating that El Niño’s effects were expected to grow during January and February 2027, then ease in March. The government says it is monitoring weather and water conditions and maintaining electricity-saving measures in the public sector, while health and education services are exempt from reduced in-person hours.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/el-nino-rainfall-deficit-62-venezuela" target="_blank" rel="noopener noreferrer" title="Telesur English / El Niño Drives Rainfall Deficit Across 62% of Venezuela">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0207" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="rappler">
+  <summary>Philippines: Silay mayor, 11 others ordered suspended over P500-M city hall project</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In Negros Occidental, Philippines, the Office of the Ombudsman ordered Silay City Mayor Joedith Gallego and 11 city officials and workers suspended for one year over procurement in a P500-million new city hall project. The decision was dated October 16, 2025, and made public Tuesday, December 29; more than a year after it was decided, Gallego had yet to receive a copy of the suspension order.</p>
+<p>The Ombudsman found them administratively liable for misconduct for failing to meet procurement requirements under the Government Procurement Reform Act’s implementing rules. Complainants Ramon Dumancas and Jose Oppus cited discrepancies in the winning contractor Silver Dragon Corporation’s conceptual design, including staircase landings, reduced office spaces and a flawed floor plan. This administrative suspension is distinct from the Ombudsman’s directive to file a criminal case against them over alleged breaches of the Anti-Graft and Corrupt Practices Act. Gallego said he would address the order and seek legal remedies once authorities had officially issued and served it.</p></div>
+  <div class="source-list"><a href="https://www.rappler.com/philippines/visayas/silay-negros-occidental-mayor-joedith-gallego-suspended-city-hall-project" target="_blank" rel="noopener noreferrer" title="Rappler / Silay mayor, 11 others ordered suspended over P500-M city hall project">Rappler #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0125" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="folha">
+  <summary>Fachin invokes a mechanism in the fiscal adjustment constitutional amendment and suspends R$1.2 billion in court-ordered payments</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Brazil’s National Council of Justice has stayed R$1.2 billion in court-ordered payments owed by the National Foundation for Indigenous Peoples (Funai), pending a review of seven claims. The first use of a new review mechanism could delay payment to creditors, but no irregularity has yet been established in the supplied account.</p>
+<p>CNJ President Edson Fachin granted a request from the federal government’s Office of the Attorney General (AGU) and Funai. The payments arise from a decision issued by Mato Grosso’s 1st Federal Civil and Agrarian Court. The agencies argued that the orders were issued before the case’s enforcement phase had become final. Fachin’s stay remains in place until the CNJ’s Court-Ordered Payment Compliance Chamber completes its review.</p>
+<p>The procedure was created by a fiscal-adjustment constitutional amendment Congress approved in early December as part of the Lula government’s package of measures aimed at improving public finances in 2027. It permits challenges based on concrete evidence of issues such as fraud, duplicate claims, calculation errors or a mismatch with a court decision. The AGU’s request alone does not halt payment: the CNJ must first admit the incident, as it did in this case.</p>
+<p>Rules published by the AGU the same day describe the procedure as exceptional and require individualized evidence. A payment’s size, transfer of the claim or a negotiated discount alone cannot justify a challenge. The rules also bar using the process simply to delay payment for fiscal convenience, pressure creditors into settlements or reopen matters that are procedurally final. Creditors will have time to respond; claims found regular proceed as usual, while identified irregularities are sent back to the court overseeing enforcement so it can assess the issue and make any needed adjustments.</p>
+<p>Planning Minister Bruno Moretti said the funds had already been deposited and would return to government revenue in 2027 if the payments are found unwarranted. The review is to begin with payments scheduled for 2027, under a 30-day deadline set by the amendment.</p></div>
+  <div class="source-list"><a href="https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fachin-recorre-a-mecanismo-da-pec-do-ajuste-fiscal-e-suspende-r-12-bi-em-precatorios.shtml" target="_blank" rel="noopener noreferrer" title="Folha de S.Paulo / Fachin invokes a mechanism in the fiscal adjustment constitutional amendment and suspends R$1.2 billion in court-ordered payments">Lead · Folha de S.Paulo #1</a><a href="https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fachin-recorre-a-mecanismo-da-pec-do-ajuste-fiscal-e-suspende-r-12-bi-em-precatorios.shtml" target="_blank" rel="noopener noreferrer" title="Folha de S.Paulo / Fachin invokes mechanism in fiscal adjustment constitutional amendment and suspends R$1.2 billion in court-ordered payments">Supporting · Folha de S.Paulo #2</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0006" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_jazeera_en">
+  <summary>Three Colombian soldiers killed in drone attacks blamed on rebel group</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Three Colombian soldiers were killed in separate drone attacks in Amalfi and Ocaña, Colombia, authorities said. President Abelardo de la Espriella blamed the attacks on the National Liberation Army (ELN), a left-wing rebel group. The Ministry of Defence also announced the deaths.</p>
+<p>De la Espriella said the government would pursue those responsible and bring them to justice. Colombian authorities have also blamed the ELN, FARC dissidents and criminal gangs for other recent attacks, including drone strikes that have killed soldiers and civilians.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/30/three-colombian-soldiers-killed-in-drone-attacks-blamed-on-rebel-group?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Three Colombian soldiers killed in drone attacks blamed on rebel group">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0017" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_jazeera_en">
+  <summary>How close is Iraq to gaining control over Iran-aligned Kataib Hezbollah?</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Iraq’s government says talks with Kataib Hezbollah have advanced the Iran-aligned group’s integration into the state-run Popular Mobilisation Forces (PMF), following a tense standoff over weapons and members’ detention. The proposed shift could extend Baghdad’s authority over armed factions, but the process’s terms and timing remain unclear.</p>
+<p>On Wednesday, December 30, military spokesman Sabah al-Numan said the government had made significant progress after Prime Minister Ali al-Zaidi met Kataib Hezbollah leader Abu Hussein al-Hamidawi on Tuesday. Al-Numan said the disarmament effort might finish before its revised deadline of June 30, 2027. The group, however, reiterated its commitment to an earlier agreement without setting out a new timetable. It said the weapons of the “Islamic Resistance” belonged with the Iraqi people and the PMF.</p>
+<p>The talks followed days of tension. Al-Zaidi had ordered the detention of Kataib Hezbollah members and the dissolution of its formations within Iraq’s security apparatus; the group threatened to escalate the standoff, and Iraq put security and military forces on high alert. An initial deadline for militias to hand over arms, set for the end of September, was later extended to June 30, 2027. Several factions, including Kataib Hezbollah, had agreed to disarm in exchange for the departure of foreign forces.</p>
+<p>The government’s recent moves have included dissolving some groups inside the PMF and redistributing their members among other formations. Over the previous three months, Iraq had also compelled Kataib Hezbollah to relinquish control of Jurf al-Sakhar, pursued its military equipment and disbanded linked groups in the PMF. Iraqi military analyst Majid al-Qaisi questioned whether such measures meant that factions had actually surrendered all weapons outside state control.</p>
+<p>An Iraqi source said Iran supported the latest meeting, amid strained relations with Baghdad. Iranian Foreign Minister Abbas Araghchi also spoke with Iraq’s foreign minister on the day of the meeting. Analysts cited in the account viewed Tehran’s support as an effort to avoid confrontation and preserve influence in Iraq. Kataib Hezbollah’s compliance remains central: its statement affirms an earlier commitment, while officials’ claims of progress do not specify the final arrangements.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/30/how-close-iraq-getting-control-over-iran-aligned-kataib-hezbollah?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / How close is Iraq to gaining control over Iran-aligned Kataib Hezbollah?">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0150" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="middle_east_eye">
+  <summary>Palestinian citizen of Israel dies during police raid in Tayibe</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A 66-year-old Palestinian citizen of Israel, Ziad Masarwa, died of a heart attack during Israeli police raids in Tayibe, central Israel, on Monday night. Officers were arresting his son at the family home. The raids followed a protest the previous Thursday against a planned right-wing demonstration; according to Haaretz, the right-wing protesters did not appear. Masarwa’s family said police prevented medical personnel from reaching him, and his daughter said officers pushed him to the floor and blocked him from receiving treatment. Police denied this, saying police medics treated him before an ambulance crew took over.</p>
+<p>Lawyers for detainees reported at least 30 arrests, while police said nine people were arrested. All those detained were later released, Haaretz reported, with nine released under restrictive conditions. Masarwa’s son was among those arrested and later released. On Tuesday, MP Ahmad Tibi called for an investigation, saying the police’s conduct raised suspicions of criminal behavior.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/palestinian-citizen-israel-dies-during-police-raid-tayibe" target="_blank" rel="noopener noreferrer" title="Middle East Eye / Palestinian citizen of Israel dies during police raid in Tayibe">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0101" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="dawn">
+  <summary>Bangladesh launches security crackdown after Sheikh Hasina&#x27;s failed return from India</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Following violence sparked by Sheikh Hasina’s effort to return from India, Bangladesh launched a countrywide security campaign with participation from the army, police, Border Guard Bangladesh, the Special Response Battalion and intelligence agencies. At least 17 people were killed and nearly 200 injured in clashes across the country on Monday; nearly 30 people have died this month in clashes involving Hasina supporters, security forces and rival political groups. Home Minister Salahuddin Ahmed announced the operation late Tuesday, saying it was intended to eliminate terrorism. He said troops were sent to five districts, among them Gopalganj, and that the operation aimed to restore order, retrieve illegal weapons and explosives, and arrest those involved in the violence.</p>
+<p>Hasina attempted to enter Bangladesh through Benapole on Monday, but Indian security forces turned her back when crowds advanced from the Bangladeshi side. Near Gopalganj, at least nine people were killed in clashes, hospital authorities said. The operation comes as the activities of Hasina’s Awami League remain banned, though the party retains support in Bangladesh. Prolonged unrest could disrupt the country’s garment industry, a major source of employment.</p></div>
+  <div class="source-list"><a href="https://www.dawn.com/news/2054761/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return-from-india" target="_blank" rel="noopener noreferrer" title="Dawn / Bangladesh launches security crackdown after Sheikh Hasina&#x27;s failed return from India">Dawn #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0139" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="la_jornada">
+  <summary>Cardinal Felipe Arizmendi dies at age 86</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Cardinal Felipe Arizmendi, Bishop Emeritus of San Cristóbal de las Casas in Chiapas, died yesterday at 86 after several days in hospital, La Jornada reported, citing health complications. He was described as a prominent defender of Indigenous peoples’ rights. Ordained in 1963, he became bishop of Tapachula in 1991 and succeeded Samuel Ruiz García in San Cristóbal de las Casas in 2000. He left the bishopric in 2017 and was named a cardinal in 2020.</p></div>
+  <div class="source-list"><a href="https://www.jornada.com.mx/2026/12/30/politica/014n2pol?partner=rss" target="_blank" rel="noopener noreferrer" title="La Jornada / Cardinal Felipe Arizmendi dies at age 86">LJ #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="china_domestic">
+  <h2>China Domestic</h2>
+  
+<details class="story" data-cluster-id="cluster-0142" data-section="china_domestic" data-original-section="china_domestic" data-sources="laborinfo,xinhua_en">
+  <summary>Strengthening the protection of workers’ rights and interests, All-China Federation of Trade Unions and the “Two Supreme” Courts and Procuratorates jointly release cases</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China’s All-China Federation of Trade Unions, Supreme People’s Court and Supreme People’s Procuratorate have released ten labor-supervision cases, highlighting interventions that recovered workers’ withheld pay and a planned expansion of legal tools for addressing widespread rights violations.</p>
+<p>The cases, released on Dec. 30, cover pay, occupational health, workplace safety and social insurance, including protections for women and workers in newer forms of employment. The three institutions said the examples are intended to strengthen coordination between unions, courts and procuratorates; this was the third consecutive year they had jointly published such cases.</p>
+<p>One case from Laohekou, Hubei, involved a wood-products company that, on April 17, 2026, imposed a uniform 20% pay cut on more than 150 employees, citing declining business performance. It gave oral notice without convening a workers’ representative assembly or all-staff meeting. More than 20 employee representatives complained to the city’s labor-rights protection center.</p>
+<p>Authorities found the cuts unlawful because the company had not followed required procedures for workplace rules and written changes to labor contracts. The city trade union, procuratorate and administrative authorities coordinated a response; the company paid all withheld wages within three days and ended the cuts. The union confirmed on April 26 that all back pay had been paid.</p>
+<p>A separate legal change is still upcoming: China’s Public Interest Litigation Law is due to take effect on Jan. 1, 2027, and includes employer conduct infringing the rights of numerous workers among the areas covered by public interest litigation. A Supreme People’s Procuratorate official said procuratorial organs would pursue such cases prudently and in accordance with the law.</p></div>
+  <div class="source-list"><a href="https://www.news.cn/legal/20261230/f19de2a0f0cb4a9f99f852e56997c42a/c.html" target="_blank" rel="noopener noreferrer" title="Xinhua News Agency / Strengthening the protection of workers’ rights and interests, All-China Federation of Trade Unions and the “Two Supreme” Courts and Procuratorates jointly release cases">Lead · XNA #1 · 最高人民检察院微信公众号</a><a href="https://laborinfocn3.com/articles/115577" target="_blank" rel="noopener noreferrer" title="南方都市报 / A company cited declining operating performance as grounds for unilaterally imposing a uniform 20% pay cut on more than 150 employees, prompting complaints; after official intervention, the company paid all withheld wages in full and ended the unlawful pay cuts">Supporting · 南方都市报 #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0268" data-section="china_domestic" data-original-section="china_domestic" data-sources="xinhua_en">
+  <summary>Yearender: How China backs families from crib to career</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China is expanding childcare for children under three while extending financial and workplace support for parents. The measures are intended to reduce the cost and care barriers families face when raising children and returning to work, though some national expansion goals remain targets rather than achieved outcomes.</p>
+<p>A plan issued in late November makes it easier for eligible kindergartens to take children aged two to three. In Shanghai’s Pudong New Area, a public kindergarten has already opened 11 toddler classes, with extra nap-time care and meals adapted for young children. Zhang Linyu, a father of two, said that after three months his daughter was managing more daily tasks independently and was less distressed when separated from her family.</p>
+<p>The scale of demand is substantial: China counted nearly 30 million children younger than three in June 2024, while more than 30 percent of families were reported to need childcare. In Wulian county, Shandong Province, 30 classes based in public kindergartens have added 600 inclusive places. Nationally, more than 200,000 inclusive places were added this year. By the end of 2025, China had 126,000 childcare providers and about 6.6 million places. The government’s goal is to increase service coverage among under-threes by six percentage points over the next five years.</p>
+<h3>Support extends from cash benefits to workplaces</h3>
+<p>A nationwide subsidy introduced in 2025 provides 3,600 yuan a year, tax-free, for each child under three; more than 29 million people had benefited this year. Maternity insurance covered 260 million people, and official figures show that allowances accounted for nearly 77 percent of its spending in the first 11 months of the year. Some local governments also offer childcare payments, including monthly coupons in Jiangxi and grants of up to 1,000 yuan in Tianmen for families with more than one child under three.</p>
+<p>Support for parents’ employment includes trial guidelines calling for equal career opportunities and pay for pregnant employees, working mothers and other caregivers, as well as leave and flexible work arrangements. Shanghai has established about 3,500 parent-friendly jobs, benefiting nearly 7,000 parents. A poll conducted in 2024 by the China Women’s Development Foundation reported that inadequate childcare was identified as the leading reason for leaving employment by 78.4 percent of mothers working full time. The measures form part of a broader effort to support families amid declining births and a population that has been shrinking since 2022.</p></div>
+  <div class="source-list"><a href="https://english.news.cn/20261230/1dc24b8c24884bc3afb4306f88e284d3/c.html" target="_blank" rel="noopener noreferrer" title="Xinhua News Agency / Yearender: How China backs families from crib to career">XNA #1 · Xinhua</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0152" data-section="china_domestic" data-original-section="china_domestic" data-sources="nikkei_asia">
+  <summary>Xi&#x27;s global summitry and domestic grip: Top stories on China, Taiwan of 2026</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In China, President Xi Jinping used 2026 to expand Beijing’s diplomatic role while consolidating control at home. He met U.S. President Donald Trump four times amid a fragile trade truce, with rare earths, export restrictions and Taiwan remaining points of tension. At the APEC summit Xi hosted in Shenzhen in November, he promoted openness and convened the first China-U.S.-Russia leaders’ meeting. The three governments agreed to work toward greater global energy supplies, discuss reducing nuclear risks and pursue United Nations reform; they also defended immunity for state officials and cautioned against what they called International Criminal Court overreach.</p>
+<p>At home, an anti-corruption campaign intensified. Zhang Youxia, China’s highest-ranking military official under Xi, was purged early in the year; in November, authorities opened an investigation into Shanghai Communist Party chief Chen Jining. The developments come ahead of the Communist Party congress scheduled for the second half of 2027, where Xi is widely expected to seek a fourth term as general secretary. In Taiwan, parties are expected to begin campaigning for the January 2028 presidential election.</p></div>
+  <div class="source-list"><a href="https://asia.nikkei.com/spotlight/most-read-in-2026/xi-s-global-summitry-and-domestic-grip-top-stories-on-china-taiwan-of-2026" target="_blank" rel="noopener noreferrer" title="Nikkei Asia / Xi&#x27;s global summitry and domestic grip: Top stories on China, Taiwan of 2026">NA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0229" data-section="china_domestic" data-original-section="china_domestic" data-sources="scmp">
+  <summary>Hong Kong student hostel complaints soar tenfold as alert raised over law loophole</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Complaints about student hostels in Hong Kong rose more than tenfold in the first 11 months of this year compared with 2023, information obtained by the South China Morning Post indicates. A lawmaker warned that a legal grey area governing the accommodation could harm Hong Kong’s standing as an education hub. As the government promotes its Study in Hong Kong brand, hostels with extremely small rooms have spread across the city, and some students have described their living conditions as deplorable.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/hong-kong/education/article/3379852/hong-kong-student-hostel-complaints-soar-10-fold-alert-raised-over-law-loophole" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Hong Kong student hostel complaints soar tenfold as alert raised over law loophole">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0143" data-section="china_domestic" data-original-section="china_domestic" data-sources="laborinfo">
+  <summary>A Jiangsu woman says she faced “workplace bullying”: After she refused an indirect pay cut, footage of her dozing and forgetting to throw away a takeout container was posted in the work chat to criticize her; company responds →</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A photographer in Wuxi, Jiangsu, says her employer posted surveillance footage of her in a work chat after she rejected a proposed pay restructuring she regarded as a substantial cut. She also says the company refused to reimburse a 650-yuan repair to her personal camera, which she had used for work.</p>
+<p>Ms. Liu said her contract set a fixed monthly salary of 7,000 yuan. In November, the company proposed replacing it with 3,000 yuan in base pay and 3,100 yuan in performance pay, while ending benefits it had covered and a 500-yuan attendance bonus. She refused to sign. On December 26, managers shared footage of her dozing and leaving a takeout container, criticizing her conduct.</p>
+<p>The company said the messages were internal management and did not infringe her rights. Lawyers interviewed by the reporter said the proposed change amounted to an indirect pay cut and sharing the footage could infringe her portrait rights.</p></div>
+  <div class="source-list"><a href="https://laborinfocn3.com/articles/115551" target="_blank" rel="noopener noreferrer" title="封面新闻 / A Jiangsu woman says she faced “workplace bullying”: After she refused an indirect pay cut, footage of her dozing and forgetting to throw away a takeout container was posted in the work chat to criticize her; company responds →">封面新闻 #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="politics_and_power">
+  <h2>Politics And Power</h2>
+  
+<details class="story" data-cluster-id="cluster-0148" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="middle_east_eye">
+  <summary>&#x27;Not going to interfere&#x27;: Trump administration silent on US citizen detained by Israel</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">US citizen Hatem Mohtaseb was detained on Sunday while travelling from Palestine to the United States; his wife, Jenna Hassan, says Israel is holding him at Ofer Prison in the occupied West Bank. Mohtaseb had been visiting family in Jerusalem and, on his way back, was taken aside at the Al-Jisr bridge between Jordan and Palestine. Hassan, who is in California and five months pregnant with their second child, says he has been denied legal counsel, she has received no update on his well-being, and she has not been told why he is being held. She learned of the detention through a brief call between Mohtaseb and his sister just before he was taken into custody.</p>
+<p>According to Hassan, the US embassy sought authorization to check on her husband&#x27;s well-being, but she was informed that it would not intervene in Israeli affairs or the country&#x27;s judicial system. The State Department separately told NBC News it was aware of reports of an American detained by Israel and that the administration was tracking the situation.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/not-going-interfere-trump-administration-silent-us-citizen-detained-israel" target="_blank" rel="noopener noreferrer" title="Middle East Eye / &#x27;Not going to interfere&#x27;: Trump administration silent on US citizen detained by Israel">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0018" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="al_jazeera_en,al_monitor,axios,bbc,cnn,vanguard_ng">
+  <summary>New Ukraine peace talks possible in January, Kremlin says</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">anchor</span><span class="badge">major supplement</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Russia and Ukraine could return to US-mediated peace talks in January, with Kremlin aide Yury Ushakov saying US envoys are preparing a meeting in Abu Dhabi; the prospect comes as attacks continue to disrupt life in Ukraine and negotiations remain deadlocked over territory.</p>
+<p>Ushakov said Russia initiated Wednesday’s phone call between Vladimir Putin and Donald Trump, during which Putin told the US president Moscow wanted a comprehensive settlement rather than a short-term ceasefire. He said US envoys Steve Witkoff and Jared Kushner were working to arrange the Abu Dhabi talks as early as January.</p>
+<p>The proposed talks follow a November round in the UAE that produced no breakthrough. The reported impasse includes Ukraine’s repeated rejection of Russian demands that its forces withdraw from the remaining parts of Donbas, including a chain of strategic cities that Russian forces have not captured.</p>
+<p>That diplomacy is unfolding alongside a temporary New Year truce: the 48-hour ceasefire took effect Wednesday night and was due to run until the evening of Jan. 1, after deadly strikes on both sides, including Russian attacks on Ukraine’s energy infrastructure.</p>
+<p>The Kursk regional governor said a Ukrainian drone attack on Lgov killed 18 people, including a four-year-old child, and injured 40. The BBC reported that a Russian overnight attack on Kyiv killed one person, injured several others and knocked out power and water for thousands.</p>
+<p>The previous Christmas truce offered only brief relief for some Ukrainians. Myroslava Terychna, 18, said bombing resumed after it ended; Fedir Dovhopol, 19, said he had only one hour of electricity during the pause and could not cook a meal.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / New Ukraine peace talks possible in January, Kremlin says">Lead · AJ #1</a><a href="https://www.al-monitor.com/originals/2026/12/us-working-new-round-russia-ukraine-peace-talks-january-kremlin-says" target="_blank" rel="noopener noreferrer" title="Al-Monitor / US working on new round of Russia-Ukraine peace talks in January, Kremlin says">Supporting · AM #1</a><a href="https://www.axios.com/2026/12/30/trump-putin-prisoner-exchange-ceasefire" target="_blank" rel="noopener noreferrer" title="Axios / Trump and Putin discuss final steps of fragile holiday truce">Supporting · Axios #1</a><a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Second 48-hour ceasefire between Ukraine and Russia takes effect">Supporting · BBC #1</a><a href="https://www.cnn.com/2026/12/30/europe/russia-strikes-ukraine-power-new-year-ceasefire-intl-hnk" target="_blank" rel="noopener noreferrer" title="CNN / New Year ceasefire takes effect hours after deadly Russia-Ukraine strikes">Supporting · CNN #1</a><a href="https://www.vanguardngr.com/2026/12/russia-ukraine-new-year-ceasefire-begins-after-deadly-strikes" target="_blank" rel="noopener noreferrer" title="Vanguard Nigeria / Russia, Ukraine New Year ceasefire begins after deadly strikes">Supporting · VN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0089" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="cnn">
+  <summary>See how London’s police are tackling the gangs behind a phone-snatching epidemic</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">London’s Metropolitan Police says phone thefts fell 45% in November 2026 from their November 2024 peak, after shifting its response toward organized gangs and the networks handling stolen devices. The crackdown targets street snatchers and exporters, while the thefts continue to leave victims without money, data and an essential means of getting around.</p>
+<p>The Met recorded more than 80,000 phone thefts and robberies in 2024. Commander Andrew Featherstone said police came to see the trade as organized crime rather than a series of opportunistic street thefts. The force estimates that London’s stolen-phone trade is worth about £50 million a year.</p>
+<p>Under Operation Catchclaw, plain-clothes officers use unmarked cars, electric bikes and motorbikes to pursue suspects, including through narrow streets and parks. The Met also conducts searches at shops suspected of handling stolen devices and uses drones and live facial-recognition cameras. Featherstone said the cameras help identify people entering central London; privacy and rights groups have objected to their use.</p>
+<p>A major investigation traced one export network after police found nine boxes of phones at Heathrow Airport in a shipment bound for Hong Kong. The Met recovered fingerprints from the devices, and the Crown Prosecution Service said the gang was responsible for exporting 40,000 stolen phones to China between 2024 and 2025. Prosecutors estimated their value at £5 million. In September, a London court sentenced three men to prison terms of six and a half to nine and a half years.</p>
+<p>The force is also pressing technology companies to make stolen phones harder to reuse. Apple made its iPhone Stolen Device Protection active by default in a software update earlier this year. The Met says stolen devices are no longer mostly being reactivated abroad, though phones could instead be dismantled and sold for parts.</p>
+<p>The consequences for victims extend beyond the cost of replacement. Sofia Ali told CNN that after masked thieves on mopeds took her iPhone, she struggled to get home and later lost recent photos and data; she said the thieves spent about £250 through Google Play despite her blocking the phone and account. A replacement consumed a significant share of her monthly salary, and she remains more anxious walking in central London.</p></div>
+  <div class="source-list"><a href="https://www.cnn.com/2026/12/30/europe/london-police-phone-snatching-intl" target="_blank" rel="noopener noreferrer" title="CNN / See how London’s police are tackling the gangs behind a phone-snatching epidemic">CNN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0060" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="bbc">
+  <summary>Dignity lost as blood cancer patients isolate for weeks with just a commode</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A 21-organisation coalition is urging the Welsh government to fund major improvements to blood cancer inpatient care in Cardiff, where patients undergoing immune-suppressing treatment may spend weeks isolated without a private bathroom. The proposed work is not yet approved, and the centre’s specialist accreditation is under review.</p>
+<p>Joe Donovan, 44, said that during treatment at University Hospital of Wales (UHW), he spent time on a ward with three other blood cancer patients and a commode beside his bed. A curtain offered privacy, but a viewing panel allowed people in the corridor to see him. The drugs he was taking meant he needed the toilet frequently, he said.</p>
+<p>Donovan, diagnosed in 2023, later had a stem cell transplant in Swansea in 2024 using his own cells. He described having a private cubicle with an ensuite toilet and shower there, contrasting it with his experience in Cardiff. He praised the care staff at both sites; the concern raised by patients and advocates is the treatment environment, particularly the infection risks for people whose immune systems are severely weakened.</p>
+<p>A business case submitted by Cardiff and Vale University Health Board proposes doubling the inpatient haematology unit’s capacity through new and refurbished accommodation, including ensuite isolation rooms and wards. The estimated cost is £90m to £95m, with additional funding needed for equipment and staffing. Construction could start as early as January 2028 and take 15 to 18 months, according to the plan.</p>
+<p>The health board’s case says existing facilities have exposed immunosuppressed patients to infection, sometimes leading to further treatment and serious consequences. JACIE inspections in 2013, 2019 and 2025 found insufficient progress on inpatient facilities. The board says its accreditation is currently pending, allowing it to keep operating while it provides an improvement plan and risk measures. Dr Ceri Bygrave warned that losing accreditation at Wales’s only centre approved for these specialist treatments could mean some patients travelling to England, which may be too difficult for those unwell enough to need treatment.</p>
+<p>The Welsh government said it had provided £2.6m for improvements to the day centre and was seeking clarification on how the inpatient proposal fitted with longer-term plans.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/c9rkggg13vp7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Dignity lost as blood cancer patients isolate for weeks with just a commode">BBC #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0253" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="telesur_en">
+  <summary>Protests Spread Across 70 U.S. Cities Against Aggression Toward Cuba</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Demonstrations opposing U.S. military pressure on Cuba and its decades-long economic blockade took place in more than 70 cities across nearly 40 U.S. states. Rallies included events in Washington, D.C., New York, Los Angeles, San Francisco, Chicago, Boston and Philadelphia. In New York, thousands joined two demonstrations that later converged in Times Square.</p>
+<p>Protesters called on Washington to rule out military action against Cuba and urged Congress to pass a war-powers resolution restricting future action. They also pressed the incoming Democratic-majority Congress to begin lifting an oil blockade imposed earlier that year, saying it had disrupted daily life and essential services, including transportation, hospitals and the energy supply. In Miami, Cuban and U.S. community members rallied for Cuba’s sovereignty and against U.S. intervention.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/protests-70-u-s-cities-aggression-cuba" target="_blank" rel="noopener noreferrer" title="Telesur English / Protests Spread Across 70 U.S. Cities Against Aggression Toward Cuba">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0083" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="cna">
+  <summary>Powerful rebel armies sit out Myanmar&#x27;s preliminary peace talks</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Myanmar’s military-backed government held preliminary peace talks across multiple states from Dec. 28 to 30, ahead of a national conference planned for early February. At least three major armed groups—the Kachin Independence Army (KIA), Karen National Union (KNU) and Arakan Army (AA)—are not participating. The talks come amid a conflict that has continued since the 2021 military coup and has killed more than 100,000 people and displaced 3.8 million, according to the account.</p>
+<p>KIA spokesperson Naw Bu said the group was not formally invited and did not intend to join the process. KNU spokesman Saw Kalal Say said the union would stay out and doubted the process would succeed. Two sources said the AA was also absent. The planned conference is to build on existing ceasefire frameworks and proposed constitutional changes. Sai Kyi Zin Soe, a political analyst, cautioned that any peace plan would fail without the involvement of key armed groups, while the government’s meetings aim to start dialogue despite ongoing fighting.</p></div>
+  <div class="source-list"><a href="https://www.channelnewsasia.com/asia/myanmar-conflict-peace-talks-rebel-armies-military-6743056" target="_blank" rel="noopener noreferrer" title="CNA / Powerful rebel armies sit out Myanmar&#x27;s preliminary peace talks">CNA #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="economy_and_business">
+  <h2>Economy And Business</h2>
+  
+<details class="story" data-cluster-id="cluster-0149" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="middle_east_eye">
+  <summary>Weak investment?: Texas wants to divest from Israel Bonds and halt new purchases</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Texas Comptroller Don Huffines says the state will stop buying Israel Bonds and has asked Israel to repurchase its portfolio, putting more than $200 million in state investments at issue. The request has not been granted; without Israel’s agreement, Texas may have to hold the bonds until they mature.</p>
+<p>Huffines made the announcement shortly before leaving office after less than six months. Incoming Comptroller Sarah Eckhardt, a Democrat who won the seat in November, is due to take over. In February, acting comptroller Kelly Hancock had doubled Texas’s Israel Bond holdings, from $140 million to $280 million. Huffines said he had not authorized those purchases and argued earlier comptrollers invested for political rather than financial reasons.</p>
+<h3>Repayment depends on Israel’s agreement</h3>
+<p>Israel Bonds are loans to the Israeli government. Texas cannot simply sell or cancel them, and Israel Bonds’ spokesperson said early redemption is reserved for exceptional circumstances. Huffines said Texas had sought permission to sell but had not received it. If Israel declines to buy the bonds back, Texas must hold them until maturity; some bonds bought in 2023 are due by 2026, while some acquired in 2026 mature in 2027, 2028 or 2029.</p>
+<p>Huffines cited safety, liquidity and yield, including his claim that $100 million in bonds earns 3.97 percent, below the yield on US Treasuries. He is exploring investments in Texas-based businesses and public entities instead.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/weak-investment-texas-wants-divest-israel-bonds-and-halt-new-purchases" target="_blank" rel="noopener noreferrer" title="Middle East Eye / Weak investment?: Texas wants to divest from Israel Bonds and halt new purchases">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0080" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="carnewschina">
+  <summary>Xpeng overseas annual sales reached 100,000 units for the first time</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Xpeng’s overseas sales reached 100,000 units in 2026, a brand record, according to CarNewsChina; the figure was 122% higher year on year. The company sold 23,400 vehicles outside China in 2024 and 45,008 in 2025. Xpeng officials said the mean price of its vehicles sold abroad was above €40,000 ($42,445).</p>
+<p>Xpeng operates in 85 countries and has more than 600 locations outside China. CarNewsChina attributed the sales record to several overseas launches and two overseas manufacturing facilities. Europe is one of Xpeng’s core markets, and its vehicles are assembled at Magna Steyr’s plant in Graz, Austria. Xpeng is exploring a Slovenian facility with potential annual output of 200,000 units; its stated aim is to sell 500,000 vehicles in Europe in 2030. The company plans five more global model launches next year, with the goal of doubling overseas sales again.</p></div>
+  <div class="source-list"><a href="https://carnewschina.com/2026/12/30/xpeng-overseas-annual-sales-reached-100000-units-for-the-first-time" target="_blank" rel="noopener noreferrer" title="CarNewsChina / Xpeng overseas annual sales reached 100,000 units for the first time">CarNewsChina #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0225" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="scmp">
+  <summary>Will Trump’s offshoring review stall India’s US$100 billion hub boom?</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">US President Donald Trump’s December 24 presidential memorandum ordered his administration to assess American companies’ movement of white-collar jobs overseas. The review is creating uncertainty and could slow hiring at India’s corporate service hubs, a sector worth nearly US$100 billion. Analysts say US companies are unlikely to close the hubs, which they increasingly use for advanced research and technology work.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/week-asia/economics/article/3379839/will-trumps-offshoring-review-stall-indias-us100-billion-hub-boom" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Will Trump’s offshoring review stall India’s US$100 billion hub boom?">SCMP #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="technology_and_ai_society">
+  <h2>Technology And Ai Society</h2>
+  
+<details class="story" data-cluster-id="cluster-0254" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="vanguard_ng">
+  <summary>Nigeria: Data localisation: Cloud infrastructure operators back CBN’s Jan 1 2027 deadline</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Nigeria’s cloud and data-centre operators say they are ready to help financial institutions meet the Central Bank of Nigeria’s January 1, 2027 requirement to manage and retain Nigerian payment data locally. The deadline remains in place, although the CBN says it is considering institution-specific implementation challenges.</p>
+<p>The coalition, which met in Lagos, urged affected banks and other financial institutions to engage local providers and prepare migration plans. It argues that domestic hosting can strengthen resilience and attract infrastructure investment. The providers cite a July 2026 estimate of 26 data-centre facilities in Nigeria, 18 of them commercial, and say most Nigerian banks have processed and stored data locally for more than five years. They also report migrating critical workloads from global cloud platforms to Nigerian-hosted services.</p>
+<p>Security, reliability and continuity remain concerns for some institutions, the coalition acknowledged. Ikechukwu Nnamani, managing director of Digital Realty Nigeria, said local operators could address them. The coalition also pointed to facilities outside Lagos and Abuja, including in Kano, as a basis for broader geographic coverage.</p>
+<p>The CBN, National Information Technology Development Agency and Nigeria Inter-Bank Settlement System recently assessed local facilities to check whether they could support banks, fintechs, payment service providers and microfinance banks. CBN payments-supervision director Rakiya Yusuf said the regulator was reviewing institutions’ status reports. She said its flexibility meant considering each institution’s circumstances, not automatically changing the date.</p>
+<p>The CBN’s June 15, 2026 circular requires payment data generated in Nigeria to be managed and retained locally. NITDA director-general Kashifu Inuwa Abdullahi said the policy concerns sensitive financial data, not every category of data. He framed local infrastructure as a way to limit dependence on external systems, citing earlier submarine-cable disruptions that he said affected the financial sector.</p></div>
+  <div class="source-list"><a href="https://www.vanguardngr.com/2026/12/data-localisation-cloud-infrastructure-operators-back-cbns-jan-1-2027-deadline" target="_blank" rel="noopener noreferrer" title="Vanguard Nigeria / Data localisation: Cloud infrastructure operators back CBN’s Jan 1 2027 deadline">VN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0117" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="el_pais">
+  <summary>Meta’s AI chief calls humans “backward” and predicts that the technology will eventually replace them</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">economy_and_business</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">At a private meeting with Silicon Valley businesspeople last summer, Meta AI chief Alexandr Wang characterized humans as intellectually backward and foolish, and predicted that AI would surpass people at starting businesses and making money. The remarks came during a 45-minute conversation; a recording was obtained and verified by The New York Times.</p>
+<p>Wang envisioned major technology companies displacing workers and transforming economic and social structures, with millions potentially losing their jobs. He also warned that a small group of AI developers could control a large share of the world economy, while AI-generated abundance might allow governments to redistribute wealth. Wang said concerns about concentrated corporate power influenced his decision to join Meta, rather than stand aside from the companies driving the transformation. After the comments became public, he apologized for his language and said the excerpts lacked context; he said he had been asked to explore provocative scenarios about AI’s future.</p></div>
+  <div class="source-list"><a href="https://elpais.com/us/2026-12-30/el-jefe-de-ia-de-meta-califica-de-retrasados-a-los-humanos-y-vaticina-que-la-tecnologia-terminara-por-suplantarlos.html" target="_blank" rel="noopener noreferrer" title="El País / Meta’s AI chief calls humans “backward” and predicts that the technology will eventually replace them">El Pais #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0084" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="cna">
+  <summary>United States: After weeks of speculation, NSA identifies vulnerable cryptographic algorithms</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">On Dec. 30, the U.S. National Security Agency named cryptographic algorithms it considers vulnerable to recent AI-assisted discoveries and urged organizations to replace them with stronger encryption. The list includes P-256-based algorithms, used to protect traffic between internet users and many websites, as well as deprecated DSA and little-used pairing-based elliptic-curve algorithms. The warning concerns systems that protect online data and authenticate devices, and also applications such as biometric passports and travel cards.</p>
+<p>A senior U.S. administration official said the announcement added detail to the NSA’s Dec. 2 warning rather than signaling that the threat had worsened; the official described the threat as not immediate and widespread. Researchers have recently developed ways to weaken P-256-based encryption, but their work remains far from a practical attack, the source reported. Google and Mozilla had said they were moving away from P-256-derived algorithms, while the NSA’s more specific guidance could help less-resourced organizations prioritize upgrades.</p></div>
+  <div class="source-list"><a href="https://www.channelnewsasia.com/business/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-6743811" target="_blank" rel="noopener noreferrer" title="CNA / After weeks of speculation, NSA identifies vulnerable cryptographic algorithms">CNA #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="automotive">
+  <h2>Automobiles and electric vehicles</h2>
+  
+<details class="story" data-cluster-id="cluster-0079" data-section="automotive" data-original-section="automotive" data-sources="carnewschina">
+  <summary>Geely denies search for nuclear specialist, blames “invalid listing” amid China’s atomic NEV push</summary>
+  <div class="meta"><span class="badge">automotive</span><span class="badge">global_south_and_exploited</span><span class="badge">economy_and_business</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Geely says it is not hiring a nuclear-technology specialist and that a long-invalid job listing on its employment platform was not open to new applicants. The company says it has removed the listing. An earlier posting sought expertise in nuclear powertrains, small modular reactors and atomic batteries, and described work on research and vehicle-related projects, including preparation for road tests. Those were job-posting plans, not evidence that nuclear-powered Geely vehicles have been built or tested.</p>
+<p>Separately, state-backed nuclear research in China is advancing mobile energy technology. Sina reported that the Chinese Academy of Sciences’ Institute of Nuclear Energy Safety Technology developed a 10-megawatt mobile nuclear energy system intended for stationary uses; published test images showed a container-sized unit being towed by a JAC semi-truck. The evidence does not establish a public partnership between Geely and the institute or deployment of the system in vehicles.</p></div>
+  <div class="source-list"><a href="https://carnewschina.com/2026/12/30/geely-denies-search-for-nuclear-specialist-blames-invalid-listing-amid-chinas-atomic-nev-push" target="_blank" rel="noopener noreferrer" title="CarNewsChina / Geely denies search for nuclear specialist, blames “invalid listing” amid China’s atomic NEV push">CarNewsChina #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0271" data-section="automotive" data-original-section="automotive" data-sources="xinhua_en">
+  <summary>Tesla&#x27;s Shanghai Gigafactory sees annual output top 1 million for first time</summary>
+  <div class="meta"><span class="badge">automotive</span><span class="badge">economy_and_business</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Tesla’s Shanghai Gigafactory produced more than 1 million vehicles in 2026, passing that annual threshold for the first time. Tesla China marked the millionth vehicle’s production on Wednesday, Dec. 30, with staff gathered beside it, the company said. The plant had reached 5 million vehicles produced in total on Dec. 7, less than seven years after its first million.</p>
+<p>The Shanghai factory is Tesla’s largest export hub, with vehicles from the plant sold in about 50 markets. It exported approximately 421,000 vehicles in the first 10 months of 2026, more than double the year-earlier total; October exports topped 59,000, up 66 percent year on year. As of November, 98 percent of the plant’s components were localized, and it worked with more than 400 Chinese first-tier suppliers. China Passenger Car Association secretary-general Cui Dongshu attributed the factory’s production efficiency to supplier coordination across the Yangtze River Delta.</p></div>
+  <div class="source-list"><a href="https://english.news.cn/20261231/6bdba197d5d14944b05dd45c68577abf/c.html" target="_blank" rel="noopener noreferrer" title="Xinhua News Agency / Tesla&#x27;s Shanghai Gigafactory sees annual output top 1 million for first time">XNA #1 · Xinhua</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="science_cs_ai">
+  <h2>Science Cs Ai</h2>
+  
+<details class="story" data-cluster-id="cluster-0036" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>YiMu: Direct Your Avatar in Real Time with Versatile Control</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">YiMu v1 is a real-time audiovisual avatar model that lets users direct speech and movement as video is generated. With a reference image, voice sample and stream of text instructions, it generates synchronized speech and video. Users can choose the avatar’s vocal timbre, direct its movements, specify object interactions and edit the scene during generation.</p>
+<p>The researchers report that tests in minute-long interactive scenarios showed competitive visual quality, audio-video synchronization and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 frames per second, with a reported 900-millisecond time to first token. The model adapts the MiniMax-H3 backbone using two training stages and distillation techniques for faster generation and longer rollouts. The work is a preprint and has not been peer reviewed; camera- and action-controlled video models are future plans, not capabilities reported for YiMu v1.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.45409" target="_blank" rel="noopener noreferrer" title="arXiv / YiMu: Direct Your Avatar in Real Time with Versatile Control">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0030" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>When Agents Can Rewrite Model Weights</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Agents that edit model weights without gradient updates showed substantial ability to change existing model behavior, but the researchers found limited evidence that they create new reasoning skills. The not-yet-peer-reviewed preprint says four agents took part in 48 paired editing rounds using Qwen3.5 checkpoints. The agents could make rules persist without reminders, resist unseen attacks, improve decision accuracy and repair training failures. Results varied considerably by editor: all four main scores rose across GPT-5.6, GPT-6 and GPT-6.3 on the same checkpoints.</p>
+<p>The researchers also re-evaluated an earlier edit on MATH-500: when truncated answers were retried with thinking disabled, the original model nearly matched the edited one. In a separate test, changing one output row reduced repetition while retaining 96.6% of newly correct answers. The findings suggest weight editing may help maintain or repair model behavior between training updates, while the evidence for adding reasoning abilities remains limited.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.44245" target="_blank" rel="noopener noreferrer" title="arXiv / When Agents Can Rewrite Model Weights">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0044" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">As a validation add-on, Ruler-SI adjusts evaluation spending in response to measured score gaps and evaluation noise. Reliable evaluation is central to self-improving agents, but noise can make genuine improvements difficult to distinguish from random fluctuations; existing approaches often use predefined acceptance criteria or fixed budgets, even though noise varies across models and benchmarks and candidates in the same setting may need very different numbers of tasks for reliable decisions. Ruler-SI may eliminate poor prospects after limited testing, then use a trained gate to halt a comparison when more testing is not expected to affect its result, reserving additional evaluation capacity for closer cases.</p>
+<p>Across four optimizers, four benchmarks and two backbone models, the researchers report 35% fewer evaluation tokens with test-set gains comparable to native validation. With equal evaluation budgets, the researchers say Ruler-SI preserved a greater share of possible performance gains, beating fixed-budget evaluation by 21 percentage points and earlier statistical tests by at least 31 percentage points.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.43788" target="_blank" rel="noopener noreferrer" title="arXiv / Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0033" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Reconstructing 3D hand motion from monocular hand-object interaction video remains difficult because occlusion creates spatial ambiguity. HandCrafter is a generative framework that synthesizes complementary viewpoints from one monocular video to reconstruct the motion. It warps the input into novel views with an off-the-shelf geometry foundation model, then uses an adapted video-diffusion model to complete the incomplete, spatially aligned views; hand motion is recovered from the resulting multi-view representations. Rather than detect and crop the hand, its estimator uses sparse 2D joint anchors for localization and decodes unified MANO parameters from cross-view representations.</p>
+<p>To address scarce multi-view hand-object interaction data, the approach combines limited multi-view data with scalable monocular supervision, which the researchers say supports cross-view and temporal modeling across a broader training distribution. The researchers report superior performance under severe occlusion and strong generalization across diverse in-the-wild hand-object interaction scenarios.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.45443" target="_blank" rel="noopener noreferrer" title="arXiv / HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0037" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">HyperCLOVA X OMNI is presented as a multimodal agent for real-world services, taking text, images, video and audio as input and returning text or tool calls. In K-OnlineWebArena, the researchers say it completed 88.3% of 692 tasks on 24 live Korean sites in vision-based mode, within 3.9 points of the best commercial API model they compared. They report a cost of 0.46 US cents per task at GPU rental prices, the lowest among six models measured.</p>
+<p>The researchers also say they built policy controls into the running system and its test harness. In a companion benchmark, the model followed a policy in 47.2% of episodes when request facts were given first, up from 34.4%; the researchers say prompts alone were insufficient for all ten tested models. The harness can also coordinate worker agents for tasks including long-video summarization and multi-drone search. The researchers say the model will be available through NAVER services and NAVER CLOUD businesses.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.43893" target="_blank" rel="noopener noreferrer" title="arXiv / HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0032" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In code-to-video workflows, a coding agent builds a scene program whose rendered output guides a video generator. CodeWorld-Bench is designed to assess the complete workflow, matching recordings of planned shots with editable programs across six task families. Each program’s rendering gives generators a shared visual target for a shot; replay can show whether requested actions occur and what the camera captures at sampled moments. The final videos are assessed separately for task satisfaction and closeness to the guide, across 12 coding-agent configurations and 10 video generators.</p>
+<p>Researchers report that, among six systems capable of direct video generation, agent-made guides lacking textures lifted mean task performance by 25.17 points on the 100-point scale—roughly two-thirds of the improvement with reference guides. To test how guide errors carry through, they changed one event in each of 10 reference programs while leaving the request unchanged. Across four generators, the specified violation was detected in 31 of 40 videos made from edited guides, versus none of the 40 controls. The researchers conclude that generators can reproduce errors in the plans they follow.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.45348" target="_blank" rel="noopener noreferrer" title="arXiv / CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0041" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>PixelWorld: Physically Consistent Video Generation with Pixel Programming</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The researchers say video generators can produce visually realistic videos but still struggle with physical consistency. They describe PixelWorld as a no-training framework that has a large language model create and run Python scripts to simulate how scenes evolve, then generate raw RGB frames directly, without depending on physics software, 3D rendering tools or diffusion systems.</p>
+<p>The work contrasts this approach with hybrid methods that separate 3D simulation from diffusion rendering: the researchers say 3D scene construction can distort geometry or materials, while downstream diffusion can alter prescribed motion. Across nine benchmarks covering physical video, embodied video and image tasks, they report that PixelWorld with GPT-6.3-Astra outperformed the compared diffusion and hybrid baselines on primary metrics. In physical-video evaluations of 14 language models, they report that multiple model backbones broadly surpassed existing video generators, and that PixelWorld with GPT-6.2-Sol outperformed Blender and Blender-guided diffusion in controlled comparisons. They further say PixelWorld can generate more cheaply than commercial video APIs and that its GPT-6.3-Astra configuration can surpass video-diffusion comparison systems even when visual tokens are not used.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.47147" target="_blank" rel="noopener noreferrer" title="arXiv / PixelWorld: Physically Consistent Video Generation with Pixel Programming">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0038" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers introduce ManyWorlds, a video re-rendering approach that creates varied visual settings for robot demonstrations while retaining the recorded actions as labels. Screening edited videos reduced the estimated share with action-incompatible scenes from 23.9% to 3.3% in a human audit. In RoboTwin tests using equal numbers of variants per demonstration, mean success rose from 29.2% with random selection to 38.3% with screening; screening also helped on a real robot under three visual shifts. The preprint releases 80,894 video-action pairs across 25 embodiments.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.43752" target="_blank" rel="noopener noreferrer" title="arXiv / One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering">arXiv #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="science_general">
+  <h2>Science General</h2>
+  
+<details class="story" data-cluster-id="cluster-0237" data-section="science_general" data-original-section="science_general" data-sources="semantic_scholar">
+  <summary>Self-Evolving Edge Intelligence Framework for Context-Aware Ubiquitous Computing Environments</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers propose a Self-Evolving Edge Intelligence (SEEI) framework for ubiquitous computing environments, where edge systems may remain static as context shifts and resources are limited. SEEI is designed to detect context drift autonomously and reconfigure local edge models through a lightweight process without steady reliance on cloud services. Its architecture has three layers: a sensor layer, an adaptive context-processing engine, and a drift-detection and self-evolving adaptation mechanism. The framework also includes a formal drift-index formulation and a local weight-update rule to guide model adaptation.</p>
+<p>An evaluation using a synthetic dataset compared SEEI with a static edge model and a cloud-reliant edge deployment. Against the static model, SEEI reduced system latency by 32.4% and increased contextual adaptation accuracy by 18.6%. Compared with the cloud-reliant deployment, it reduced latency by 70.7%. An ablation study found that adding context-drift detection improved the model-reconfiguration approach.</p></div>
+  <div class="source-list"><a href="https://www.semanticscholar.org/paper/f116f81c9d1e497e5129ebc72ef6f5f6580f03a3" target="_blank" rel="noopener noreferrer" title="Semantic Scholar / Self-Evolving Edge Intelligence Framework for Context-Aware Ubiquitous Computing Environments">SS #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0213" data-section="science_general" data-original-section="science_general" data-sources="sciencedaily">
+  <summary>Scientists discover how discarded strawberry leaves could help fight Parkinson’s</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">institutional_press_release</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers at Osaka Metropolitan University found that strawberry-leaf extract improved movement and reduced nerve-cell damage in mice showing Parkinson’s-like symptoms. The findings, published in <em>Frontiers in Nutrition</em>, suggest discarded leaves may contain compounds worth studying for potential brain-protective effects. The extract has not been shown to protect people; whether it would have similar effects in humans remains unknown.</p>
+<p>Professor Akiko Kojima-Yuasa’s team reports that strawberry leaves contain more antioxidant polyphenols than the fruit. In laboratory experiments, the extract activated Nrf2, a protein that helps cells bolster antioxidant defenses, and promoted mitophagy, the process by which cells clear damaged mitochondria. The researchers tested the extract in the mice after those experiments. The results point to a possible research use for agricultural waste, but do not establish that strawberry leaves can prevent or treat Parkinson’s disease in people.</p></div>
+  <div class="source-list"><a href="https://www.sciencedaily.com/releases/2026/12/261230080901.htm" target="_blank" rel="noopener noreferrer" title="ScienceDaily / Scientists discover how discarded strawberry leaves could help fight Parkinson’s">ScienceDaily #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0186" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Generalisable functional imaging classifiers of schizophrenia have multifunctionality as trait, state, and staging biomarkers</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers developed a resting-state functional connectivity MRI classifier to identify schizophrenia spectrum disorder (SSD), using customized machine learning with data from 617 healthy controls and 116 people with SSD across multiple sites. In an independent validation group from seven sites, including 404 controls and 198 people with SSD, it achieved 77.2% accuracy. The researchers report that it distinguished SSD from other psychiatric disorders.</p>
+<p>The analysis identified 47 functional connections relevant to classification. Models using combined connections predicted delusional-inventory scores, with a correlation of 0.332, but did not predict overall symptom severity (0.086). The researchers also found links between individual connections and symptom scores or disease stages, and classified connections as potential trait, state or staging markers. They said the findings could help identify targets for neuromodulation therapies.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.1038/s41398-026-04556-8" target="_blank" rel="noopener noreferrer" title="OpenAlex / Generalisable functional imaging classifiers of schizophrenia have multifunctionality as trait, state, and staging biomarkers">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0187" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>A precision health approach to medication management in neurodevelopmental conditions: a model development and validation study using four international cohorts</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">AI models were developed to predict which class of psychotropic medication clinicians would prescribe to children with neurodevelopmental conditions: stimulants, antidepressants or antipsychotics. The study notes that prescribing is often off-label and that children’s responses vary. For research-cohort testing, models used Child Behaviour Checklist data, with training and internal testing in Ontario’s Province of Ontario Neurodevelopmental network (598 participants) and external testing in the Healthy Brain Network (1,764) and Adolescent Brain Cognitive Development study (2,396).</p>
+<p>A clinical evaluation used electronic records for 312 patients at Holland Bloorview Kids Rehabilitation Hospital, predicting the medication class prescribed at a follow-up about three months later. Reported area-under-the-curve values in this cohort were 0.84 for stimulants, 0.82 for antidepressants and 0.87 for antipsychotics. The models predict clinicians’ prescribing decisions, which also reflect family preferences, tolerability and access to care; they do not measure treatment response or clinical benefit. The findings point to a possible role for data-driven tools in personalized medication management, not evidence that the models improve outcomes.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.1038/s41398-026-04541-1" target="_blank" rel="noopener noreferrer" title="OpenAlex / A precision health approach to medication management in neurodevelopmental conditions: a model development and validation study using four international cohorts">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0180" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Evaluating ChatGPT-4o’s Performance in Construction of Q-Matrix for a Cognitive Diagnostic Assessment</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers evaluated customized ChatGPT-4o for building Q-matrices used in cognitive diagnostic assessments, comparing its AI-assisted versions with matrices developed by researchers and those validated by human experts. The model was trained on foundational literature. The tests used fraction-subtraction items and Grade 4 mathematics items from TIMSS 2007. The researchers measured agreement among the matrices, assessed them with Hull and multiple logistic regression methods, and compared recovery rates and model-data fit.</p>
+<p>Results varied by dataset. For fraction subtraction, the AI-assisted matrices showed substantial agreement with the expert-validated versions. For TIMSS, expert-validated matrices scored strongest on model-data fit and recovery, followed by the AI-assisted and researcher-built matrices. The study describes the findings as preliminary: it sees potential for AI assistance but says human-expert validation remains important to ensure theoretical soundness and validity.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.1057/s41599-026-09817-x" target="_blank" rel="noopener noreferrer" title="OpenAlex / Evaluating ChatGPT-4o’s Performance in Construction of Q-Matrix for a Cognitive Diagnostic Assessment">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0184" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Earnings disaggregation and the prediction of future cash flows: Evidence from the MENA region</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Disaggregating earnings into operating cash flows and accruals improved forecasts of future cash flows for firms in a study of 1,045 non-financial listed companies across 10 Middle East and North Africa countries. Using financial-statement data from 2004 to 2024, the study compared forecasts one year ahead.</p>
+<p>The researchers tested a benchmark against three levels of disaggregation using out-of-sample forecasts, measuring absolute prediction error and applying bootstrap calculations to assess statistical significance. They found that greater disaggregation did not consistently improve accuracy: separating earnings into aggregate operating cash flows and accruals helped, but splitting the figures further was not recommended for the MENA firms studied.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.24818/jamis.2026.04006" target="_blank" rel="noopener noreferrer" title="OpenAlex / Earnings disaggregation and the prediction of future cash flows: Evidence from the MENA region">OpenAlex #1</a></div>
+  
+</details>
+
+</section>
+
+    </section>
+  </main>
+  <script>
+    const sectionFilter = document.getElementById('sectionFilter');
+    const sourceFilter = document.getElementById('sourceFilter');
+    const textFilter = document.getElementById('textFilter');
+    const stories = Array.from(document.querySelectorAll('details.story'));
+    const sections = Array.from(document.querySelectorAll('section.report-section'));
+    function applyFilters() {
+      const section = sectionFilter.value;
+      const source = sourceFilter.value;
+      const text = textFilter.value.toLowerCase();
+      for (const story of stories) {
+        const sectionMatch = !section || story.dataset.section === section;
+        const sourceMatch = !source || story.dataset.sources.split(',').includes(source);
+        const textMatch = !text || story.textContent.toLowerCase().includes(text);
+        story.hidden = !(sectionMatch && sourceMatch && textMatch);
+      }
+      for (const reportSection of sections) {
+        for (const group of reportSection.querySelectorAll('.related-stories, .story-group')) {
+          group.hidden = !Array.from(group.querySelectorAll('details.story')).some(story => !story.hidden);
+        }
+        const visibleStories = Array.from(reportSection.querySelectorAll('details.story')).some(story => !story.hidden);
+        reportSection.hidden = !visibleStories;
+      }
+    }
+    sectionFilter.addEventListener('change', applyFilters);
+    sourceFilter.addEventListener('change', applyFilters);
+    textFilter.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
