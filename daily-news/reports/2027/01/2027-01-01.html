@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily News and Science Report - 2027-01-01</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d252c;
+      --muted: #60717f;
+      --line: #d9e2e8;
+      --surface: #f7f9fb;
+      --accent: #245c73;
+      --badge: #e8f2f4;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.5;
+    }
+    header {
+      padding: 24px clamp(16px, 5vw, 56px);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 40px);
+      letter-spacing: 0;
+    }
+    main {
+      padding: 20px clamp(16px, 5vw, 56px) 48px;
+    }
+    section.report-section {
+      margin: 24px 0 34px;
+    }
+    section.report-section h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .story-group {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+    .related-stories {
+      margin-left: 16px;
+    }
+    .related-stories > h3 {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    select, input {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 10px;
+      background: white;
+    }
+    details.story {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    details.story:last-of-type {
+      border-bottom: 1px solid var(--line);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--badge);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .source-list a {
+      display: inline-block;
+      margin: 0 10px 6px 0;
+      color: var(--accent);
+    }
+    .field-label {
+      margin-top: 12px;
+      font-weight: 700;
+    }
+    .story-body {
+      max-width: 78ch;
+    }
+    .story-body .standfirst {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .story-body h3 {
+      margin: 20px 0 6px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .story-body p {
+      margin: 0 0 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-top: 1px solid var(--line);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily News and Science Report - 2027-01-01</h1>
+  </header>
+  <main>
+    <div class="toolbar" aria-label="Report filters">
+      <label>Section <select id="sectionFilter"><option value="">All sections</option><option value="global_front_page">Global Front Page</option><option value="global_south_and_exploited">Global South And Exploited</option><option value="china_domestic">China Domestic</option><option value="politics_and_power">Politics And Power</option><option value="economy_and_business">Economy And Business</option><option value="technology_and_ai_society">Technology And Ai Society</option><option value="automotive">Automobiles and electric vehicles</option><option value="science_cs_ai">Science Cs Ai</option><option value="science_general">Science General</option></select></label>
+      <label>Source <select id="sourceFilter"><option value="">All sources</option><option value="guardian">The Guardian</option><option value="reuters">Reuters</option><option value="afp">Agence France-Presse</option><option value="nyt">The New York Times</option><option value="bbc">BBC News</option><option value="xinhua_en">Xinhua News Agency</option><option value="scmp">South China Morning Post</option><option value="cnn">CNN</option><option value="politico">POLITICO</option><option value="axios">Axios</option><option value="atlantic">The Atlantic</option><option value="el_pais">El País</option><option value="economist">The Economist</option><option value="al_jazeera_en">Al Jazeera English</option><option value="le_monde">Le Monde</option><option value="indian_express">The Indian Express</option><option value="dawn">Dawn</option><option value="daily_star_bangladesh">The Daily Star Bangladesh</option><option value="cna">CNA</option><option value="straits_times">The Straits Times</option><option value="nikkei_asia">Nikkei Asia</option><option value="yonhap">Yonhap News Agency</option><option value="korea_herald">The Korea Herald</option><option value="bangkok_post">Bangkok Post</option><option value="rappler">Rappler</option><option value="jakarta_post">The Jakarta Post</option><option value="kompas">Kompas</option><option value="tempo">Tempo English</option><option value="peoples_daily_en">People&#x27;s Daily English</option><option value="daily_maverick">Daily Maverick</option><option value="mail_guardian">Mail &amp; Guardian</option><option value="nation_africa">Nation Africa</option><option value="premium_times">Premium Times</option><option value="vanguard_ng">Vanguard Nigeria</option><option value="middle_east_eye">Middle East Eye</option><option value="al_monitor">Al-Monitor</option><option value="haaretz_news">Haaretz news sections</option><option value="agencia_brasil">Agencia Brasil</option><option value="folha">Folha de S.Paulo</option><option value="la_jornada">La Jornada</option><option value="pagina_12">Pagina/12</option><option value="el_universal_mx">El Universal Mexico</option><option value="telesur_en">Telesur English</option><option value="project_syndicate">Project Syndicate</option><option value="global_voices">Global Voices</option><option value="reliefweb">ReliefWeb</option><option value="ocha">UN OCHA updates</option><option value="arxiv">arXiv</option><option value="semantic_scholar">Semantic Scholar</option><option value="openalex">OpenAlex</option><option value="nature">Nature</option><option value="science_aaas">Science/AAAS</option><option value="sciencedaily">ScienceDaily</option><option value="carnewschina">CarNewsChina</option><option value="eletric_vehicles">EV (Eletric Vehicles)</option><option value="laborinfo">工劳网</option><option value="electrive">electrive</option><option value="nordic_labour_journal">Nordic Labour Journal</option><option value="indian_psu">Indian PSU</option><option value="opendemocracy">openDemocracy</option><option value="africanews">Africanews</option></select></label>
+      <label>Text <input id="textFilter" type="search" placeholder="Filter stories"></label>
+    </div>
+    <section id="stories">
+      
+<section class="report-section" data-section="global_front_page">
+  <h2>Global Front Page</h2>
+  
+<details class="story" data-cluster-id="cluster-0016" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_jazeera_en">
+  <summary>‘Nothing changed’ in Israeli violations of Palestinian rights in 2026: UN</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The UN Human Rights Office in Palestine said in its year-end assessment that Israeli killings, displacement and annexation continued through December 2026, and that conditions imposed on Palestinians in Gaza were putting their continued existence as a group at risk. The Palestinian Health Ministry’s figures, cited by the office, put the Gaza death toll at 75,000 since October 2023, including more than 1,800 deaths after the October 2025 ceasefire; the office added that 125 people died in December as air strikes grew more intense, largely striking residential buildings and tents used by displaced families. The office reported that destruction or damage affected more than 80 percent of Gaza’s built environment, while around 1.4 million people were living in temporary shelters or tents. Reports indicated that Israeli forces kept razing buildings, prompting additional displacement, while Israel’s closure of Gaza impeded humanitarian assistance. The office said it had identified a pattern of attacks apparently directed at civilians that would constitute war crimes, including killings near the Yellow Line.</p>
+<p>In the occupied West Bank, the office reported that Israeli forces killed 79 Palestinians in 2026; settlers were responsible for 16 Palestinian deaths and carried out 2,650 attacks, while 11 other Palestinians died in incidents involving gunfire from soldiers and settlers where the fatal shooter could not be identified. The office attributed displacement of 3,000 Palestinians to settler violence and movement restrictions, and another 2,200 to Israeli demolitions.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/31/nothing-changed-in-israeli-violations-of-palestinian-rights-in-2026-un?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / ‘Nothing changed’ in Israeli violations of Palestinian rights in 2026: UN">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0138" data-section="global_front_page" data-original-section="global_front_page" data-sources="middle_east_eye">
+  <summary>Sudan: Ukraine helped genocidal paramilitaries capture el-Fasher, report reveals</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Ukrainian special forces helped Sudan’s Rapid Support Forces (RSF) capture el-Fasher in October 2025, carrying out sustained drone strikes in support of the paramilitary group, a Wall Street Journal investigation reported. The investigation said Ukraine sent about 300 military intelligence personnel to fight alongside the RSF for more than a year. Ukrainian military sources cited by the newspaper said Kyrylo Budanov, then Ukraine’s military intelligence chief, supervised the operation. The strikes continued after the United States said in January 2025 that the RSF had committed genocide in Sudan.</p>
+<p>A UN fact-finding mission later said the scale of atrocities, ethnic targeting and commanders’ statements indicated renewed acts of genocide during the capture. A separate UN human rights office investigation found that more than 6,000 people died in the offensive’s final three days, including at least 1,600 who tried to flee. Ukrainian soldiers told the newspaper they had not attacked civilians. It also reported that, on at least one occasion, they struck an RSF-designated humanitarian aid distribution point after using a drone to drive civilians away, according to the soldiers.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/ukraine-helped-genocidal-sudanese-paramilitary-group-capture-el-fasher-report-reveals" target="_blank" rel="noopener noreferrer" title="Middle East Eye / Sudan: Ukraine helped genocidal paramilitaries capture el-Fasher, report reveals">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0164" data-section="global_front_page" data-original-section="global_front_page" data-sources="ocha">
+  <summary>Gaza: strikes imperil displaced families</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In its year-end statement, the UN Human Rights Office (OHCHR) said air strikes grew more intense during December’s second half, with tents housing displaced families and residential buildings among the main targets. OCHA warned that Israeli attacks in populated areas had become routine; fatalities, injuries and property damage were being reported daily. OHCHR also said Gaza’s destruction continued through December, with Israeli forces reportedly carrying out extensive detonations of buildings. The office warned that Israeli authorities continued Gaza’s unlawful closure, restricting humanitarian aid and other necessities.</p>
+<p>Separately, the World Health Organization (WHO) said only 21% of more than 2,700 people who underwent amputations since October 2023 and remain in Gaza had received permanent prostheses, using Ministry of Health data. WHO cited shortages of qualified specialists, essential materials and equipment, much of it restricted; at current capacity, it estimates it would take nearly six years to serve everyone in Gaza with an amputation. About 2,000 people whose amputations predated October 2023 also need follow-up and replacement prostheses.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/todays-top-news-sudan-mozambique-occupied-palestinian-territory-lebanon" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / Gaza: strikes imperil displaced families OCHA warns that Israeli attacks in populated areas of the Gaza Strip have become routine, with continued and significant harm to civilians.">UN OCHA updates #1 · © United Nations, downloaded 2027-01-01</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0060" data-section="global_front_page" data-original-section="global_front_page" data-sources="bbc,cnn,dawn">
+  <summary>Around 60 feared dead in avalanche in Indian Kashmir amid worst snowfall in decades</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">major supplement</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">An avalanche buried homes in GG Sheikh village in India-administered Kashmir’s Gurez valley, leaving dozens feared dead as heavy snow and isolation impeded rescue; reported tolls ranged from at least 31 deaths to a chief minister’s estimate of about 60, while another official account put the toll above 65.</p>
+<p>The village had been cut off for about a week by heavy snowfall. A regional administrator said telecommunications disruption delayed news of the disaster and authorities had not established exactly when the avalanche struck. Federal minister Jitendra Singh said it likely hit two or three days before villagers reached a signal and reported it on Thursday.</p>
+<p>The figures reflect differing reports: BBC News reported at least 31 dead and 25 missing, while Jammu and Kashmir Chief Minister Omar Abdullah said the toll was not yet established but indications pointed to about 60. CNN reported a local official’s count of 28 bodies recovered. Singh told news agency ANI that more than 65 lives had been lost.</p>
+<p>Rescuers faced blocked roads, poor visibility and continuing snowfall. Police were trying to reach the village on foot because helicopters could not land, according to BBC News. Deputy Chief Minister Surinder Choudhary said aircraft operations had been temporarily paused because landings could shift snow and trigger further avalanches.</p>
+<p>One child was rescued alive, and emergency teams from Bandipora district and neighbouring villages had reached survivors, the Jammu and Kashmir information department told BBC News. Local authorities said 233 people had been evacuated from other vulnerable areas of the valley. Gurez’s only road link to the rest of Kashmir runs through the high Razdan Pass, which heavy winter snow can make inaccessible; more snowfall was forecast in the coming days.</p></div>
+  <div class="source-list"><a href="https://www.cnn.com/2026/12/31/asia/indian-kashmir-avalanche-snow-incident-intl" target="_blank" rel="noopener noreferrer" title="CNN / Around 60 feared dead in avalanche in Indian Kashmir amid worst snowfall in decades">Lead · CNN #1</a><a href="https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / At least 31 dead and dozens missing after avalanche buries Kashmir village">Supporting · BBC #1</a><a href="https://www.dawn.com/news/2054992/at-least-65-dead-in-avalanche-in-india-occupied-kashmir-amid-worst-snowfall-in-decades" target="_blank" rel="noopener noreferrer" title="Dawn / At least 65 dead in avalanche in India-occupied Kashmir amid worst snowfall in decades">Supporting · Dawn #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0093" data-section="global_front_page" data-original-section="global_front_page" data-sources="daily_star_bangladesh">
+  <summary>4,400 people dead or missing in 2026: UN</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The UN said Wednesday that at least 4,400 people had been reported dead or missing since January 2026 on six major sea-migration routes worldwide—nearly 90 a week. UNHCR said the toll was a minimum based on reported cases and the true number was likely higher, despite a decline in sea migration. The central Mediterranean remained the deadliest route, with 1,133 reported dead or missing. In the western Mediterranean, deaths and disappearances rose 45 percent, or 475 people; in the eastern Mediterranean, they rose 87 percent, or 625—the highest figures there since tracking began in 2014.</p>
+<p>In a shipwreck off Tunisia, Sea-Watch said it took more than 80 people from the abandoned oil platform Didon after a rubber dinghy among three migrant boats collided with it. Citing survivors, the charity said at least 25 people, including children, were believed drowned and people from the other two boats were missing. Three people were airlifted to Italy and Malta; around 230 migrants, including people picked up in five other operations, remained aboard the charity’s vessel.</p></div>
+  <div class="source-list"><a href="https://www.thedailystar.net/news/world/news/4400-people-dead-or-missing-2026-un-4375006" target="_blank" rel="noopener noreferrer" title="The Daily Star Bangladesh / 4,400 people dead or missing in 2026: UN">TDSB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0069" data-section="global_front_page" data-original-section="global_front_page" data-sources="bbc">
+  <summary>Nigerian singer surrenders to police after concert no-show sparks deadly rampage</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Nigerian singer Seyi Vibez turned himself in to police in Lagos on Wednesday evening and was taken into custody after being declared wanted over a concert that ended in deadly violence. Police said three people—a woman and two men—died and five others were seriously injured when frustrated attendees became violent at Tafawa Balewa Square. Hundreds had come to the show, where tickets cost at least 35,000 naira. Police said attendees accused the organisers of defrauding them; officers and other security staff could not contain the violence.</p>
+<p>The open-air concert was advertised to run from 21:30 until 04:00 Tuesday, but police said the crowd turned violent by 03:30. The concert organiser had also been arrested, police said, and the investigation was continuing. Vibez apologised and offered condolences to the families of those who died. He said his team arrived prepared at 23:00, but blamed the organisers for failing to provide necessary production facilities, including a screen and a green room, which he said were still not properly set up at 02:30.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Nigerian singer surrenders to police after concert no-show sparks deadly rampage">BBC #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0002" data-section="global_front_page" data-original-section="global_front_page" data-sources="agencia_brasil">
+  <summary>Brazil: Rains in Rio Grande do Sul cause two deaths and leave 16 injured</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Heavy rains hit Rio Grande do Sul on Wednesday (30), leaving two people dead and 16 injured. State Civil Defense reported that a falling tree on RS 331 between Erechim and Gaurama struck a vehicle, killing one person and injuring another; in Cachoeira do Sul, a warehouse roof collapse killed one person and injured three.</p>
+<p>Since December 28, 178 incidents were recorded across 165 municipalities, including windstorms, floods and landslides. State agencies counted 195,695 people affected and more than 2,900 homes destroyed, damaged, left without roofs or flooded. Governor Eduardo Leite said 500,000 establishments were without electricity and that the priority was to assist residents and restore essential services.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/chuvas-no-rio-grande-do-sul-causam-duas-mortes-e-deixam-16-feridos" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / Rains in Rio Grande do Sul cause two deaths and leave 16 injured">AB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0109" data-section="global_front_page" data-original-section="global_front_page" data-sources="el_pais">
+  <summary>Maduro was set to dismiss Delcy Rodríguez two days after the attack that removed him from power</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Nicolás Maduro was reportedly preparing to remove Delcy Rodríguez as Venezuela’s vice president on January 5, 2026, but the U.S. attack that captured him changed the succession: that day, Rodríguez took the oath as acting president instead.</p>
+<p>Two people close to Rodríguez told <em>El País</em> that Maduro planned to dismiss her on the Monday, two days after the attack. She had also been considering leaving and had discussed resigning with a small circle that included allies and foreign diplomats in Caracas. The attack in the early hours of Saturday, January 3, halted Maduro’s plans; he was captured and taken to a New York jail, the account says. Rodríguez was sworn in on January 5 by her brother, Jorge Rodríguez.</p>
+<p>The reversal came amid a worsening relationship between Maduro and his vice president. People around Maduro said Rodríguez, her brother and Diosdado Cabello had warned him that the U.S. threat was serious and disagreed with his handling of negotiations. One source close to the Chavista leadership said Maduro had come to be viewed as a risk to the country and the negotiating process. The account also says Maduro placed greater trust in Álex Saab’s purported channels and expected China and Russia to intervene.</p>
+<p>The accounts differ on who drove the plan to sideline Rodríguez. Sources consulted by <em>El País</em> pointed to a former senior Maduro official as its architect; <em>The Washington Post</em>, as relayed by <em>El País</em>, identified Maduro’s wife, Cilia Flores, as the originator and said the United States learned of the maneuver. Rodríguez reportedly had a successor lined up, but the available account does not name that person. Jorge Rodríguez was not part of the plan, while people around him expected other changes—including the possibility that Maduro’s son, Nicolás Maduro Guerra, would replace him as National Assembly president. Those changes did not occur.</p></div>
+  <div class="source-list"><a href="https://elpais.com/america/2026-12-31/maduro-iba-a-destituir-a-delcy-rodriguez-dos-dias-despues-del-ataque-que-lo-saco-del-poder.html" target="_blank" rel="noopener noreferrer" title="El País / Maduro was set to dismiss Delcy Rodríguez two days after the attack that removed him from power">El Pais #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0067" data-section="global_front_page" data-original-section="global_front_page" data-sources="bbc">
+  <summary>Bishop says more than 30 Christians beheaded in Mozambique</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Church leaders in northern Mozambique say 34 men abducted during a 20 December attack in Niassa province have been found beheaded, while the fate of others seized remains unknown. The violence has also destroyed places of worship and driven more than 1,800 people from their homes.</p>
+<p>Atanásio Amosse Canira, the Catholic Bishop of Lichinga, said the attack happened during prayers at a remote village. He reported that gunmen took people from three churches and that two people were shot dead in one of them. Canira said further people had been seized and feared the number killed could rise.</p>
+<p>Archbishop-elect António Juliasse said around 50 men were taken and the women released. He said 34 of the men had been found beheaded, but the fate of the others was unknown. Juliasse heads the Pemba diocese, which includes Cabo Delgado. Other church leaders could not immediately confirm details as they sought information from the remote area, the AFP news agency reported.</p>
+<p>The violence also saw three chapels burned and forced more than 1,800 people to flee, according to the account. Mozambique’s Defence Ministry condemned the attacks but gave no death toll; it said it would pursue the group responsible. The government condemned the violence as religious persecution.</p>
+<p>The attack took place in Niassa, where violence from an insurgency centered in Cabo Delgado has spread into neighboring provinces. The insurgency, linked to the Islamic State group, has affected Cabo Delgado since 2017. The UN humanitarian agency OCHA recently warned of escalating violence and displacement in Cabo Delgado spilling into Niassa and Nampula.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Bishop says more than 30 Christians beheaded in Mozambique">BBC #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0007" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_jazeera_en">
+  <summary>Pakistan says 23 soldiers, 45 fighters killed in two provinces</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Pakistan’s military said 23 soldiers and 45 fighters were killed in clashes in Balochistan and Khyber Pakhtunkhwa. The military said an armed-quadcopter attack by fighters on the security post at Ani, north of Noshki near the Afghan border, left 18 soldiers dead, while another five were killed in South Waziristan.</p>
+<p>The military said the attack followed raids in the area that killed 10 fighters, and that 13 more died after reinforcements arrived. In Khyber Pakhtunkhwa, it said, 22 fighters were killed in operations over 72 hours and belonged to the Pakistan Taliban, or TTP. State television said three abducted civilians were freed in Khuzdar, Balochistan. The Baloch Liberation Army, which is separatist, said it had struck two military positions.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Pakistan says 23 soldiers, 45 fighters killed in two provinces">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0024" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_monitor,axios">
+  <summary>Trump to Axios: &quot;We haven&#x27;t made a decision&quot; on new Iran strikes</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">major supplement</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">President Donald Trump said Thursday he had not decided whether to resume major US strikes on Iran, after meeting Wednesday with senior national-security advisers; US officials said he weighed options, while Israeli officials described preparations for an attack and possible Iranian retaliation.</p>
+<p>Two US officials briefed on the meeting said it covered preparedness but ended without a decision. They also said Trump could decide at any moment. He has said in recent weeks that he would determine his next steps on Iran in January.</p>
+<p>The discussion included the US naval blockade and an escalating pressure campaign against Iran. A US official said participants also considered whether Iran might launch a preemptive attack to break the stalemate.</p>
+<p>Israeli officials told Al-Monitor that Israel was preparing for two scenarios: a US-led attack lasting several days, or a preemptive Iranian strike against Israel.</p>
+<p>Several Iranian civilian and military officials warned Thursday that Iran’s retaliation would be broader if Trump ordered a resumption of the war. Foreign Minister Abbas Araghchi said on X that any aggression would prompt a response.</p>
+<p>Axios noted that before the war began in February, Trump had said he had not decided what to do, although he had already ordered strikes. Several Democratic lawmakers warned they would pass legislation after the new Congress is sworn in to limit his ability to resume major combat operations; Trump said their opposition was hurting his leverage in negotiations with Iran.</p></div>
+  <div class="source-list"><a href="https://www.axios.com/2026/12/31/trump-iran-war-major-combat-decision" target="_blank" rel="noopener noreferrer" title="Axios / Trump to Axios: &quot;We haven&#x27;t made a decision&quot; on new Iran strikes">Lead · Axios #1</a><a href="https://www.al-monitor.com/originals/2026/12/trumps-hands-israel-alert-poised-join-us-strikes-iran" target="_blank" rel="noopener noreferrer" title="Al-Monitor / ‘This is in Trump’s hands’: Israel on alert, poised to join US strikes on Iran">Supporting · AM #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0163" data-section="global_front_page" data-original-section="global_front_page" data-sources="ocha">
+  <summary>Sudan: Hundreds more people displaced as violence in Gedaref intensifies</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Escalating violence in Gedaref State, eastern Sudan, has driven further displacement. IOM said Tuesday saw another 960 people displaced from Basundah locality, alongside roughly 9,500 people displaced there since the violence escalated.</p>
+<p>Multiple drone strikes were reported in Gedaref city today. Local accounts reported a drone attack on Al Rabwa Hotel that killed a television cameraman. The UN reiterated that all civilians, including journalists, must be protected under international humanitarian law. Amid worsening security, Médecins Sans Frontières said yesterday it would keep its hospital in Um Rakuba refugee camp open, with care directed toward emergency and life-saving services, including maternity care and deliveries.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/todays-top-news-sudan-mozambique-occupied-palestinian-territory-lebanon" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / Hundreds more people displaced as violence in Gedaref intensifies OCHA says that escalating violence in Gedaref State, in eastern Sudan, is taking a devastating toll on civilians and driving further displacement.">UN OCHA updates #1 · © United Nations, downloaded 2027-01-01</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0162" data-section="global_front_page" data-original-section="global_front_page" data-sources="ocha">
+  <summary>Lebanon — humanitarian update</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">humanitarian expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">OCHA warned that civilians in Lebanon face risks from ongoing Israeli military operations, aerial attacks and demolitions, which are also hampering displaced families’ safe return. In recent days, reports described attacks and demolitions throughout southern Lebanon, along with attacks in the Bekaa Valley, Tripoli and south of Beirut. Lebanon’s Ministry of Public Health said an Israeli strike on 26 December in Dohat al-Hoss, Aley District, killed three people. The Bekaa village of Nabi Chit received the first displacement order for a location beyond southern Lebanon since June. Two rescuers with the Lebanese Civil Defense were reportedly hurt in a later strike.</p>
+<p>More than 283,000 people are still internally displaced within Lebanon, while nearly 988,000 have gone back to their places of origin, IOM said. OCHA said many returnees have damaged homes, disrupted essential services and limited livelihood opportunities. During visits to Hasbaya, Kfarchouba and Ibl El Saqi, UN Humanitarian Coordinator Imran Riza identified urgent needs including winter heating, healthcare, medicines, municipal services, agricultural assistance and livelihood support. Sixteen displaced families remain in difficult conditions at a collective shelter in Souk El Khan. An allocation of US$91 million, announced earlier this month, will fund 15 humanitarian projects, prioritizing six districts and other areas facing severe needs.</p></div>
+  <div class="source-list"><a href="https://www.unocha.org/news/todays-top-news-sudan-mozambique-occupied-palestinian-territory-lebanon" target="_blank" rel="noopener noreferrer" title="UN OCHA updates / Lebanon — humanitarian update">UN OCHA updates #1 · © United Nations, downloaded 2027-01-01</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0210" data-section="global_front_page" data-original-section="global_front_page" data-sources="scmp">
+  <summary>Tour bus plunges off icy highway in Turkey, killing 23</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A coach carrying tourists from northeastern Turkey to Georgia for New Year celebrations left an icy road early Thursday, roughly 50 kilometers beyond Erzurum. Interior Minister Mustafa Ciftci said 23 people were killed and 25 injured.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/world/europe/article/3379923/tour-bus-plunges-icy-highway-turkey-killing-23" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Tour bus plunges off icy highway in Turkey, killing 23">SCMP #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="global_south_and_exploited">
+  <h2>Global South And Exploited</h2>
+  
+<details class="story" data-cluster-id="cluster-0200" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="scmp">
+  <summary>Trump’s repeated Taiwan assertions stoke island’s concerns over US defence: analysts</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">US President Donald Trump’s repeated statements that Taiwan is part of China have heightened concerns on the island about Washington’s willingness to defend it, analysts said, amid an escalating US-China chip war. They warned that Trump’s efforts to reassure Beijing could instead raise the risk of a cross-strait war and deepen questions about the reliability of Taiwan’s key security partner.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/china/military/article/3379969/trumps-repeated-taiwan-assertions-stoke-islands-concerns-over-us-defence-analysts" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Trump’s repeated Taiwan assertions stoke island’s concerns over US defence: analysts">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0023" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_monitor,bbc,nyt">
+  <summary>UN rights chief urges probe of strike in Sudan that killed Al Jazeera cameraman</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The UN human rights chief has condemned a drone strike on a hotel in Gedaref, eastern Sudan, that killed Al Jazeera cameraman Al-Tayeb Hassan, and called for an independent investigation. The attack also damaged rooms used by the broadcaster’s staff, while reports indicated other people at the hotel were wounded.</p>
+<p>Hassan was killed on Thursday at the Al-Rabwa hotel, near Sudan’s border with Ethiopia. Al Jazeera journalist Hiba Morgan said colleagues staying with him described several drones targeting the hotel. She said one struck Hassan’s room and another hit it as colleagues tried to evacuate him. Al Jazeera said its other team members were not injured, though other rooms they occupied were damaged. The New York Times reported that Hassan was among three civilians killed in drone strikes.</p>
+<p>The UN rights chief said those responsible should be held to account. Responsibility for the attack remains disputed: Al Jazeera, citing Sudanese military sources, said the drone that killed Hassan belonged to the paramilitary Rapid Support Forces (RSF). The RSF had not commented in the BBC’s account.</p>
+<p>The strike comes amid rising tension along Sudan’s border with Ethiopia. Sudan’s military has accused the RSF of entering Sudan from Ethiopia, while Ethiopia denies allowing the group to launch attacks from its territory. The wider border dispute has added to fears of further instability in the region.</p></div>
+  <div class="source-list"><a href="https://www.al-monitor.com/originals/2026/12/un-rights-chief-urges-probe-strike-sudan-killed-al-jazeera-cameraman" target="_blank" rel="noopener noreferrer" title="Al-Monitor / UN rights chief urges probe of strike in Sudan that killed Al Jazeera cameraman">Lead · AM #1</a><a href="https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Al Jazeera cameraman killed in drone strike on hotel in Sudan">Supporting · BBC #1</a><a href="https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html" target="_blank" rel="noopener noreferrer" title="The New York Times / Al Jazeera Journalist Killed in Strikes on Sudan Hotel">Supporting · NYT #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0010" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_jazeera_en">
+  <summary>Cuba opposition leader released after 57-hour detention, NGO says</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Cuban opposition leader Manuel Cuesta Morua was released on Wednesday after 57 hours in detention, according to Cubalex and the opposition platform chaired by him, the Council for the Democratic Transition in Cuba (CDTC). The CDTC reported that he received a 7,000 Mexican peso ($350) fine and was placed on house arrest indefinitely, with visitors barred. It said he had been charged with incitement to commit a crime; he learned of the accusation on the day of his release. Earlier that Wednesday, the UN Committee on Enforced Disappearances had called on Cuban authorities to disclose his whereabouts.</p>
+<p>The detention followed US air attacks on Cuba. Cubalex spokesperson Camila Remon said Cuesta Morua was the only detainee known to have been released and that military forces remained present in many cities. Separately, legal advocacy groups said they had recorded at least 73 cases of repression across 10 Cuban provinces after the attacks.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/31/cuba-opposition-leader-released-after-57-hour-detention-ngo-says?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Cuba opposition leader released after 57-hour detention, NGO says">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0139" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="middle_east_eye">
+  <summary>Palestinian-led Joint List calls on Fifa to investigate anti-Arab racism in Israeli stadiums</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The Palestinian-led Joint List filed a formal complaint with FIFA on Wednesday, urging an investigation into anti-Arab racism and Islamophobia in Israeli stadiums and accountability for those responsible. The complaint followed Tuesday’s Beitar Jerusalem match against Bnei Sakhnin in Jerusalem. The bloc cited chants calling for Palestinian villages and Jerusalem’s Shuafat neighborhood to burn, and invoking the death of Palestinian lawmaker Ahmad Tibi. It also cited a fake pig’s head dressed in a keffiyeh and a banner portraying National Security Minister Yair Golan as a Nazi officer.</p>
+<p>The Joint List characterized the chant about Tibi as incitement to violence and murder, and said similar rhetoric at a Beitar match weeks earlier had brought no consequences or disciplinary action from the league or the Israel Football Association. IFA chief Shino Zuaretz condemned Beitar’s conduct and said the association would act firmly against racism; he also urged police to confront violence by fans outside matches. Sports Minister Gilad Karev called for deterrent sanctions and said his ministry would consider additional measures within its authority.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/palestinian-led-joint-list-calls-fifa-investigate-racism-islamophobia-israeli-stadiums" target="_blank" rel="noopener noreferrer" title="Middle East Eye / Palestinian-led Joint List calls on Fifa to investigate anti-Arab racism in Israeli stadiums">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0009" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_jazeera_en">
+  <summary>Pressure piles on Lebanon’s army to confront Hezbollah, keep civil peace</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Lebanon’s army is under growing pressure to disarm Hezbollah while containing protests and keeping roads and public spaces safe, as Israeli attacks and occupation continue. A forceful move against the group could trigger a wider domestic confrontation, but inaction has drawn criticism from Lebanese political opponents and pressure from abroad.</p>
+<p>The Lebanese Armed Forces (LAF) is tasked with disarming Hezbollah, but its role has become more fraught since Israel escalated its war on Lebanon on March 2. Israel re-entered the country, killing more than 4,000 people and displacing over 1.2 million, according to the account; 300,000 remain displaced. Israel still occupies territory in southern Lebanon and continues attacks. The United Nations has recorded more than 10,000 Israeli violations of the 2024 ceasefire, which called for Hezbollah to withdraw from areas south of the Litani River and for Israel to leave Lebanon.</p>
+<p>The Lebanese government banned Hezbollah’s military activities after the group re-entered the war. That measure had little effect on the ground, and the army has also faced protests over the government’s December 1 referral of a case involving explosives allegedly smuggled by Hezbollah to the country’s highest security court. Protests have included fireworks fired at security forces near Prime Minister Nawaf Salam’s residence. On December 20, a protester was shot dead while walking home after a major Beirut demonstration; armed men also confronted protesters in Khalde and fired into the air.</p>
+<p>The LAF faces calls from the United States to take a tougher line, while Lebanese critics accuse it of being too lenient toward street disruptions. Analysts say the army must protect key roads and implement government decisions without provoking a clash that could threaten civil peace. The LAF can deploy and seize weapons, but analysts say it cannot disarm Hezbollah nationwide by force. They cite limited resources, political divisions, the group’s refusal to surrender arms and the army’s overstretched mandate.</p>
+<p>Talks between Israel and Lebanon resumed on December 10 after months stalled, but little progress has been made on a US-brokered framework for Israeli withdrawal and Hezbollah disarmament. Analysts say a durable approach also requires political agreement, reconstruction and state services in communities that rely on Hezbollah.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/31/pressure-piles-on-lebanons-army-to-confront-hezbollah-keep-civil-peace?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Pressure piles on Lebanon’s army to confront Hezbollah, keep civil peace">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0018" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_jazeera_en">
+  <summary>Colombian president warns of ‘intensified offensive’ after new drone attack</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Two Colombian soldiers were killed Thursday in a drone attack using explosives against troops from the Fourteenth Brigade in Segovia, Antioquia, President Abelardo de la Espriella said. He said troops were moving toward the area and ordered an intensified offensive against Estructura 4, an armed group linked to the FARC splinter group EMBF. On Wednesday, authorities blamed the ELN for separate drone attacks in Amalfi and Ocaña that killed three soldiers.</p>
+<p>Drone attacks have also caused a significant share of military deaths. Military figures obtained by Colombian media indicate that half of the 46 soldiers killed between August 7 and December 23, 2026, died in drone attacks. In September, Colombia’s ombudsman said drone attacks had risen 146 percent in the first five months of 2026 compared with the same period in 2025, and reported 21 people killed and 145 wounded; civilians made up nearly a third of the casualties.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/31/colombian-president-warns-of-intensified-offensive-after-new-drone-attack?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Colombian president warns of ‘intensified offensive’ after new drone attack">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0226" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="vanguard_ng">
+  <summary>Nigeria: 2027 year of workers’ revolt, NLC declares</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The Nigeria Labour Congress (NLC) declared 2027 a year of workers’ revolt, warning that Nigerian workers would no longer accept delays over agreements on minimum-wage review and other welfare issues. Through its president, Joe Ajaero, the union said the year would bring renewed worker agitation, vigilance and collective action to press for better working and living conditions.</p>
+<p>The NLC said the National Minimum Wage Tripartite Negotiating Council, agreed on October 27, 2026, had not been established, and called for the minimum-wage review process to begin as agreed. In Ajaero’s New Year message, the Congress also called for a living wage, quality education, accessible healthcare and affordable housing, as well as an end to privatization of the commonwealth. It urged workers to stay alert, participate and vote, and defend their vote. The union further said it was aware of discussions and nighttime gatherings aimed at weakening trade unions and civil society organizations, and called on those involved to desist.</p></div>
+  <div class="source-list"><a href="https://www.vanguardngr.com/2026/12/2027-year-of-workers-revolt-nlc-declares" target="_blank" rel="noopener noreferrer" title="Vanguard Nigeria / 2027 year of workers’ revolt, NLC declares">VN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0003" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="agencia_brasil">
+  <summary>MEI debts will be automatically forgiven starting this Friday</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Brazil will begin automatically cancelling eligible social-security debts owed by individual microentrepreneurs to the federal government on Jan. 1, 2027. A National Treasury Attorney General’s Office estimate says about four million taxpayers may benefit; no application, fee or paid intermediary is required.</p>
+<p>The remission covers MEI social-security debts due by Oct. 13, 2026, including principal, fines, interest and charges, whether or not they have been registered as federal active debt. The Federal Revenue Service and the Attorney General’s Office will start updating their systems on Jan. 1, but records may take several days to change. Entrepreneurs are advised to check their status from Jan. 10 through the Regularize portal. For a debt to qualify, its detailed statement should include revenue code 1573, for social-security contributions.</p>
+<p>Some conditions remain. MEIs contesting a debt in court must withdraw the lawsuit to secure its final cancellation; payments already made will not be refunded. Those keeping their registration active must pay their monthly DAS-MEI slips for January through June 2027. Failure to meet that requirement may cancel the forgiveness and restart collection. The Attorney General’s Office says there is no charge to obtain the remission, and advises entrepreneurs to use the official Regularize website rather than suspicious links or unofficial services.</p>
+<p>The cancellation is part of Prospera MEI, established by Complementary Law 238 in October 2026. The Attorney General’s Office puts the total stock of MEI debt at R$12.57 billion, of which about 86%—around R$11 billion—is classified as difficult or impossible to recover. The package also provides for the annual revenue ceiling to rise from R$81,000 to R$110,000 in 2027 and R$140,000 in 2028.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dividas-do-mei-serao-perdoadas-automaticamente-partir-desta-sexta" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / MEI debts will be automatically forgiven starting this Friday">Lead · AB #1</a><a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/prazo-para-exigencia-de-biometria-em-beneficios-sociais-e-ampliado" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / Deadline for biometric requirements for social benefits extended">Supporting · AB #2</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="china_domestic">
+  <h2>China Domestic</h2>
+  
+<details class="story" data-cluster-id="cluster-0182" data-section="china_domestic" data-original-section="china_domestic" data-sources="peoples_daily_en">
+  <summary>Law of the People’s Republic of China on National Fire and Rescue Personnel</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China’s National People’s Congress Standing Committee adopted a law on national fire and rescue personnel on December 31, 2026, setting rules for their status, duties and supervision, and establishing a framework for occupational protections for workers tasked with firefighting and emergency rescue.</p>
+<p>The law defines the personnel it covers as members of the national comprehensive fire and rescue force who hold fire and rescue ranks and are included in the state staffing system. It places management and command staff, and professional and technical staff, in the civil service; firefighters are classified separately as state workers with dedicated staffing quotas.</p>
+<p>For the public, the law sets out the force’s responsibilities in firefighting, emergency rescue and fire-safety oversight. Personnel conducting inspections may enter premises, examine relevant records and require immediate action on fire hazards; they must show their enforcement credentials during inspections. The law also specifies when personnel may exercise powers during fires and other emergencies, and requires teams to maintain round-the-clock readiness.</p>
+<p>Alongside those powers, the legislation lays out duties and restrictions: personnel must follow lawful orders, protect confidential information and accept public supervision, while misconduct such as abusing authority, neglecting duties or taking bribes is prohibited. The law provides for recruitment, ranks, training, performance reviews and routes out of service, including retirement and placement arrangements for firefighters.</p>
+<p>It directs the state to provide pay, leave, insurance, health and safety measures, and benefits for personnel who are injured or die in service, including support for eligible families. These are protections and systems established or required by the law; the supplied text does not specify when the law takes effect or how particular benefits will be implemented.</p></div>
+  <div class="source-list"><a href="http://society.people.com.cn/n1/2026/1231/c1008-40861633.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Law of the People’s Republic of China on National Fire and Rescue Personnel">PDE #1 · 新华社</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0118" data-section="china_domestic" data-original-section="china_domestic" data-sources="guardian">
+  <summary>China accused of crackdown on unofficial Christian groups in 2026</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Rights groups and churches accuse Chinese authorities of intensifying action against unregistered Christian congregations in 2026, with raids and detentions affecting worshippers across the country. Their compiled accounts suggest roughly 160 people were initially detained, though many have since been released.</p>
+<p>Early Rain Covenant Church in Sichuan said its leaders were detained in a coordinated operation on 6 January. The church reported being targeted twice in December. In June, it said, police and officials raided a service in a hotel ballroom, detaining and questioning more than 30 members before releasing most of them.</p>
+<p>A collation of rights-group reports points to at least 30 incidents during 2026 in which police took away at least one person, from Guizhou to Beijing. The reports say more than a dozen people were formally arrested; the status of others is unclear. ChinaAid founder Bob Fu described the tally as a minimum, while rights groups said a precise nationwide count was difficult.</p>
+<p>The reported pressure also extends beyond raids. Human Rights Watch’s Yalkun Uluyol said more than a dozen cities introduced measures in the first half of 2026 to encourage reports of religious activity authorities deem illegal. A cybersecurity researcher reported that a WeChat program was being developed that could require congregation members and leaders to disclose religious activity.</p>
+<p>China requires religious organizations to register, while some Christians worship outside the official system.</p></div>
+  <div class="source-list"><a href="https://www.theguardian.com/world/2026/dec/31/china-unofficial-christian-groups-raids-arrests" target="_blank" rel="noopener noreferrer" title="The Guardian / China accused of crackdown on unofficial Christian groups in 2026">Guardian #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0181" data-section="china_domestic" data-original-section="china_domestic" data-sources="peoples_daily_en">
+  <summary>China: Concerned with the old, the young, and those in need: How the 2027 social welfare safety net will be woven</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China’s civil affairs authorities have set out 2027 plans for elder care, assistance to people in hardship, child welfare and public services. The proposals build on services and support reported during 2026, affecting older people, families in need, children and couples across the country.</p>
+<p>At a recent National Conference on Civil Affairs Work, officials outlined measures that remain planned, not completed. For older people, the ministry intends to develop a quality-assessment framework, hold the first professional exam for elder-care workers and advance revisions to the law protecting older people’s rights, alongside broader legislation. In 2026, departments reported regular visits and care for 7.68 million older people in need; 82,800 meal sites recorded an average of 4.5 million visits a day, and subsidies reached more than 2.9 million older people.</p>
+<p>For people facing hardship, 44.299 million recipients of subsistence allowances or support for extreme difficulty received aid in 2026. Temporary assistance was provided on 4.996 million occasions. Planned changes include recording subsistence allowance standards and improving coordination of urgent assistance.</p>
+<p>Child-welfare work included tailored services for migrant and left-behind children and support for 568,000 orphans and children without parental care. The ministry plans a care-services list for left-behind children, improved support for children with autism and a mental-health initiative for children in difficult circumstances. Separately, reported funeral expenses fell by 33% in 2026; 2027 plans include fee relief and stronger public-interest funeral services.</p></div>
+  <div class="source-list"><a href="http://society.people.com.cn/n1/2027/0101/c1008-40861666.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Concerned with the old, the young, and those in need: How the 2027 social welfare safety net will be woven">PDE #1 · 新华社</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0137" data-section="china_domestic" data-original-section="china_domestic" data-sources="laborinfo">
+  <summary>China: A Record of the Aoliwei Union Incident (26): The Farce of Li [name withheld]’s Illegal Election as Union Chair</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In Yantai, China, a disputed attempt to install Li [name withheld] as chair of the Aoliwei Electronics union went ahead despite objections from union bodies, according to an account by former union committee adviser Zhang Jun. Women workers were reportedly pressured during the voting, while the dispute left competing claims over who led the union.</p>
+<p>Zhang’s account says that on January 7, 2008, Li organized a ballot presented as adding three committee members. Shift supervisors distributed forms and watched workers vote; many women, the account says, felt intimidated and selected the listed candidates. Li was among those chosen. The next morning, she proceeded to seek the chair position.</p>
+<p>At a meeting that day, the Fushan District Federation of Trade Unions said the election method was unlawful and that Li was not a union member eligible to take part. The Yantai Federation of Trade Unions also told Jiang Yuqiu that the election was invalid and would not be approved. Yet, according to Zhang, Li went ahead and announced that she was beginning her term as chair. A worker, Liu Fang, publicly challenged the result.</p>
+<p>On January 10, the Aoliwei union distributed a letter to workers setting out its objections and the two federations’ stated positions. Zhang’s account says Li continued presenting herself within the company as chair.</p></div>
+  <div class="source-list"><a href="https://laborinfocn3.com/articles/115660" target="_blank" rel="noopener noreferrer" title="红歌会网 / A Record of the Aoliwei Union Incident (26): The Farce of Li [name withheld]’s Illegal Election as Union Chair">红歌会网 #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="politics_and_power">
+  <h2>Politics And Power</h2>
+  
+<details class="story" data-cluster-id="cluster-0177" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="peoples_daily_en">
+  <summary>US export controls bill hurts others and backfires on Washington itself</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">technology_and_ai_society</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">On December 21, the US Congress approved the Export Controls Modernization Act of 2026, extending limits on technology exports to China and other designated countries. The measures could affect chip and cloud companies, constrain cross-border research and push US allies to adopt controls of their own.</p>
+<p>The legislation combines provisions from several measures, including the MATCH, OVERWATCH, Chip Security and BLADE acts, and amends the Export Control Reform Act of 2018. Its scope covers advanced semiconductors, manufacturing equipment, overseas computing capacity accessed remotely and the process of extracting AI models. It also seeks to extend US controls beyond its borders by pressing other countries to align their restrictions.</p>
+<p>Among its provisions are tighter licensing for advanced AI chips, limits on general licenses and shipment shares, and priority for US domestic orders. The bill also subjects cloud computing and remote access to US-controlled chips to export controls; it gives the Department of Commerce 60 days to publish final rules. Other provisions call for coordination with Japan and the Netherlands on semiconductor equipment exports, tracking chips to prevent unauthorized diversion, and allowing restrictions on Chinese companies’ access to US-developed AI models. The maximum civil penalty would rise from $300,000 to $1.2 million, or from twice to four times a transaction’s value. Commerce would also have 180 days to submit a long-term AI strategy to Congress.</p>
+<p>Objections have come from both partners and potential targets. Bernd Lange, who heads the European Parliament’s committee on international trade, said the measures endangered Europe’s political and economic sovereignty. Dutch Prime Minister Rob Jetten called them unwise and harmful to businesses and consumers; Japan’s trade minister warned they could limit other nations’ ability to set export policy. China’s Commerce Ministry said the legislation interferes with other countries’ sovereignty and risks disrupting global supply chains.</p>
+<p>The legislation’s effects are not yet described as completed outcomes. Industry insiders warned they would be difficult to reverse once the measures were enacted and implemented. The commentary argues that restrictions could raise costs and disrupt research collaboration, harming US chip, cloud and software companies as well as overseas firms. It also says tighter access could slow some companies’ research and model development, while arguing that pressure may accelerate China’s push to develop domestic technologies.</p></div>
+  <div class="source-list"><a href="https://en.people.cn/n3/2026/1231/c90000-20535489.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / US export controls bill hurts others and backfires on Washington itself">PDE #1 · People&#x27;s Daily</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0207" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="scmp">
+  <summary>What do the US military’s 2026 advances mean for its arms race with China?</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">technology_and_ai_society</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In 2026, the United States advanced several conventional weapons programmes, including its first long-range hypersonic missile battery and a live-fire test of an uncrewed combat aircraft; these developments could affect the military balance with China. US Marines on Okinawa also received truck-mounted anti-ship missile launchers, adding American firepower near waters used by the Chinese navy to reach the open Pacific.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/china/military/article/3379954/what-do-us-militarys-2026-advances-mean-its-arms-race-china" target="_blank" rel="noopener noreferrer" title="South China Morning Post / What do the US military’s 2026 advances mean for its arms race with China?">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0199" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="scmp">
+  <summary>PLA activity around Taiwan dropped in 2026. Will the trend continue in the new year?</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">People’s Liberation Army (PLA) activity around Taiwan fell in 2026, reversing the steady escalation of recent years, with the decline especially pronounced in aerial activity. From August 2022 through the end of 2025, fighter jets, warships and coastguard vessels approached the island almost daily. Analysts cited several possible reasons for the reversal, including more stable relations between Beijing and Washington and changes to PLA training.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/china/military/article/3379965/pla-activity-around-taiwan-dropped-2026-will-trend-continue-new-year" target="_blank" rel="noopener noreferrer" title="South China Morning Post / PLA activity around Taiwan dropped in 2026. Will the trend continue in the new year?">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0011" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="al_jazeera_en,al_monitor,bbc">
+  <summary>Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Russia and Ukraine exchanged 700 prisoners of war in Belarus as a 48-hour New Year ceasefire began, bringing 350 soldiers back to each side. The pause appeared largely to hold, but both governments reported breaches and Ukrainian officials described deaths and injuries since it took effect.</p>
+<p>The exchange took place in neighbouring Belarus. Returning Ukrainian soldiers used borrowed phones to contact their families, and some wept as they spoke with loved ones. Russia’s Defence Ministry said the United States and the United Arab Emirates helped arrange the swap.</p>
+<p>The latest halt in fighting took effect Wednesday at 23:00 (21:00 GMT) and was scheduled to remain in place through the evening of 1 January. Russia’s Defence Ministry alleged that Ukrainian forces had violated it 420 times, while saying the intensity of fighting along the front had declined. Ukraine’s General Staff accused Russian forces of 3,940 breaches, mostly involving drone attacks.</p>
+<p>Ukrainian military officials reported that, after the ceasefire started, three people died and 11 sustained injuries. Kharkiv’s mayor reported that a Russian drone strike left a 16-year-old boy dead and two other people hurt. Ukraine’s General Staff also said Russia had not carried out missile strikes, used aerial bombs or launched massive drone attacks since the start of the day, while violations were still being recorded.</p>
+<p>The ceasefire followed Russian attacks on Ukrainian energy infrastructure that left hundreds of thousands of households without electricity, heating or running water; Ukraine’s First Deputy Energy Minister Artem Nekrasov said repair work was continuing. Davyd Arakhamia, who leads the governing party in Ukraine’s parliament, said plans called for another swap of 500 prisoners per side around 7 January.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations">Lead · BBC #1</a><a href="https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners">Supporting · AJ #1</a><a href="https://www.al-monitor.com/originals/2026/12/latest-developments-world-welcomes-2027" target="_blank" rel="noopener noreferrer" title="Al-Monitor / Latest developments: World welcomes 2027">Supporting · AM #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0083" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="cnn">
+  <summary>2027 should be the year the war in Ukraine ends. But it is very far from a done deal</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">As 2026 ends, stepped-up US diplomacy and brief holiday pauses have not brought Russia and Ukraine close to a settlement. The war is continuing to exact a heavy toll, while pressure on all three parties is growing; an end in 2027 remains an aspiration, not an agreed outcome.</p>
+<p>A Washington-brokered Christmas truce briefly let people in Ukraine venture outside without watching the skies. After it expired, Russian missile and drone attacks left thousands in Kyiv without heat during bitter cold, according to the account. Russia and Ukraine also agreed to pauses for New Year and Orthodox Christmas, but Moscow has shown little interest in extending them. A major prisoner exchange was completed, yet Russia has rejected further talks before the new year and held to its demands over Ukrainian territory.</p>
+<p>The dispute over territory remains central. Russia wants Ukraine to give up parts of the eastern Donbas that Russian forces have not captured; Kyiv refuses. One possible route to ending the fighting would be a ceasefire near the current front line, with territorial questions deferred and backed by security guarantees. But Britain and France’s proposal to deploy peacekeepers after a deal is categorically rejected by the Kremlin, and the parties remain far apart.</p>
+<p>The pressures differ on each side. Russia faces expensive borrowing, high inflation and a shrinking reserve of readily available funds, though the Kremlin can still finance the war. Western intelligence estimates put Russian casualties at 1.6 million, including more than 600,000 deaths; the Kremlin disputes those figures. Ukraine faces soldier shortages, continuing attacks and heavy reliance on foreign weapons and funding. Its population in Kyiv-controlled territory has fallen by as much as 10 million since 2022, with refugees abroad and millions under Russian occupation.</p>
+<p>US President Donald Trump promised in 2025 to end the war within a day. A new Congress expected to favor more aid to Ukraine and tougher sanctions on Russia takes office January 3, but the White House retains control over foreign policy. Whether Washington will apply sustained pressure on Moscow as well as Kyiv remains a key obstacle to a deal.</p></div>
+  <div class="source-list"><a href="https://www.cnn.com/2026/12/31/europe/ukraine-russia-2027-peace-prospects-analysis" target="_blank" rel="noopener noreferrer" title="CNN / 2027 should be the year the war in Ukraine ends. But it is very far from a done deal">CNN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0013" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="al_jazeera_en">
+  <summary>In rare move, Trump administration continues TPS legal status for Ukraine</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Ukrainian nationals in the United States will continue to have Temporary Protected Status (TPS) through April 19, 2027, the US Citizenship and Immigration Services said in a notice posted Thursday. The protection was due to expire on October 20, 2026, but was automatically extended for six months because the Department of Homeland Security did not act to end it. The notice said the continuing Russia-Ukraine war had affected the department’s ability to review conditions in Ukraine. DHS estimates that 103,700 Ukrainians in the US have TPS, which allows eligible people to live and work legally and protects them from deportation.</p>
+<p>The continuation contrasts with the Trump administration’s moves to end TPS designations for 15 other countries. Ukraine and El Salvador are now the only countries with active designations, the report said. Jeremy Konyndyk, president of Refugees International, welcomed Ukraine’s extension but questioned why similar protection was not continued for Sudanese people fleeing war and other crises.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2026/12/31/in-rare-move-trump-administration-continues-tps-legal-status-for-ukraine?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / In rare move, Trump administration continues TPS legal status for Ukraine">AJ #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="economy_and_business">
+  <h2>Economy And Business</h2>
+  
+<details class="story" data-cluster-id="cluster-0186" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="peoples_daily_en">
+  <summary>An avocado tells the story of mutually beneficial China-Kenya cooperation</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A 320-tonne shipment of Kenyan crude avocado oil reached Dalian, China, in May 2026, among the first Kenyan shipments to benefit from China’s announced duty-free access for 53 African countries. The trade is linking growers to processing in Kenya and a major export market, with farmers reporting easier sales and higher prices.</p>
+<p>In Meru county, orchard manager Jackson Muthui said his farm produced more than 100 tonnes of avocados in 2026, nearly half for oil production. He said sales had become easier and purchase prices had risen since Sanmark Ltd. began operating a processing plant in August 2025. Muthui attributed the company’s ability to pay growers better prices in part to lower tariffs.</p>
+<p>China imported 3,762.8 tonnes of avocados from Kenya from May through August 2026, a 63.22 percent year-on-year increase. Sanmark’s Nairobi-area factory can process 70 tonnes of fresh avocados and produce eight tonnes of crude oil daily, according to factory manager Wu Chongbo. Avocado Society of Kenya chief executive Ernest Muthomi said processing plants reduce losses, add value and provide growers with more reliable markets.</p>
+<p>Sanmark research and development director Li Yanjie said the company expects to finish a refining line and a digitally controlled bottling line in 2027, which would make it possible to ship bottled finished oil directly to overseas markets from Kenya.</p></div>
+  <div class="source-list"><a href="https://en.people.cn/n3/2026/1231/c90000-20534803.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / An avocado tells the story of mutually beneficial China-Kenya cooperation">PDE #1 · People&#x27;s Daily</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0079" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="cna,daily_maverick">
+  <summary>SA loses its Agoa benefits in 2027, but the trade door is still open</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">South Africa and Rwanda are being removed from the US African Growth and Opportunity Act’s beneficiary list from January 1, 2027, ending preferential market access under the scheme. South African exports can still enter the United States, but some will face higher tariffs, with consequences for industries and workers exposed to the change.</p>
+<p>US President Donald Trump signed the termination on December 30, following an earlier notice that Washington was acting over practices it considered inconsistent with AGOA’s eligibility rules. US Trade Representative Jamieson Greer cited barriers to American trade and investment and concerns about US national security and foreign policy. South Africa’s trade ministry said the government had offered additional concessions, including a tariff proposal through the Southern African Customs Union, but Washington had not accepted them.</p>
+<p>The delisting removes a preference, not South Africa’s ability to trade with the US. The Act, which gives eligible sub-Saharan African countries preferential access to the US market, has been renewed through 2028 and is reviewed annually. South Africa remains eligible for future beneficiary status, and a US president can designate an eligible country again. Agriculture envoy Wandile Sihlobo said some South African products currently face 12.5% tariffs in the US, which could rise to 15.9% without AGOA; he said higher duties could weaken competitiveness, though not necessarily make exports unviable.</p>
+<p>The exposure is significant for some sectors but limited in the overall trade picture. South Africa’s trade ministry put AGOA exports at US$1.7 billion in 2025, down from US$4 billion in 2024, and said they accounted for 1% of the country’s global exports that year. Bilateral trade with the US reached US$28.8 billion in 2025. The Congress of South African Trade Unions warned the decision threatened thousands of agriculture and manufacturing jobs; unions have urged relief for affected workers. The government has outlined business and worker support measures, including a help desk and assistance with foreign product-registration costs.</p>
+<p>The full effects remain unclear for some industries, including apparel and technical fabrics. The decision could also renew pressure to build local industry and expand trade elsewhere, while South Africa continues to seek US access.</p></div>
+  <div class="source-list"><a href="https://www.dailymaverick.co.za/article/2026-12-31-sa-loses-its-agoa-benefits-in-2027-but-the-trade-door-is-still-open" target="_blank" rel="noopener noreferrer" title="Daily Maverick / SA loses its Agoa benefits in 2027, but the trade door is still open">Lead · DM #1</a><a href="https://www.channelnewsasia.com/world/trump-removes-south-africa-rwanda-trade-deal-6745286" target="_blank" rel="noopener noreferrer" title="CNA / Trump removes South Africa, Rwanda from Africa trade deal">Supporting · CNA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0063" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="bbc,cnn,nyt,scmp">
+  <summary>Trump raises US auto tariffs on Canada in trade war escalation</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">President Donald Trump signed a proclamation raising US tariffs on Canadian passenger vehicles and core auto parts from 25% to 35%; the increase is due to take effect in a week. The move puts a deeply integrated North American auto industry at risk of disruption, with effects still prospective before the tariffs begin.</p>
+<p>The White House said the tariffs respond to Canadian duties on US automakers and are intended to protect national security and level the playing field. Canadian Prime Minister Mark Carney said they violate obligations under the Canada–United States–Mexico Agreement and warned that, if implemented, they would harm an industry employing 125,000 workers in Canada, 800,000 in Mexico and 1 million in the United States.</p>
+<p>US-assembled vehicles could also face higher costs because American automakers rely on Canadian-made parts. A former Ford executive estimated the duties could add thousands of dollars to the prices of the Honda Civic, CR-V and Toyota RAV4.</p>
+<p>Washington and Ottawa had said a trade deal seemed within reach, but key issues remained unresolved.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Trump raises US auto tariffs on Canada in trade war escalation">Lead · BBC #1</a><a href="https://www.cnn.com/2026/12/31/economy/trump-tariffs-catchup-lookahead" target="_blank" rel="noopener noreferrer" title="CNN / Trump hits Canada with 35% auto tariffs. Americans are set to pay the price">Supporting · CNN #1</a><a href="https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html" target="_blank" rel="noopener noreferrer" title="The New York Times / Trump to Raise Tariffs on Canadian Cars, Reigniting Trade War">Supporting · NYT #1</a><a href="https://www.scmp.com/news/world/united-states-canada/article/3380005/trump-raises-canada-auto-tariffs-35-escalating-trade-tensions" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Trump raises Canada auto tariffs to 35%, escalating trade tensions">Supporting · SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0233" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="xinhua_en">
+  <summary>China to adjust anti-discrimination measures against certain Canadian imports</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China’s tariff commission says it will extend by two years the suspension of additional tariffs on certain Canadian imports and widen the measure to cover more seafood. The extension is scheduled to run from Jan. 1, 2027, through Dec. 31, 2028; the commission said it is intended to implement a consensus reached by the two countries’ leaders in Shenzhen.</p>
+<p>The measure keeps duties of 100 percent on Canadian oil cakes and peas, and 25 percent on lobsters and crabs, under suspension. The suspension also covers 25 percent tariffs on sea cucumbers, molluscs including geoducks, certain shrimp and prawns, pork, and fish from Canada.</p>
+<p>China’s Ministry of Commerce spokesperson said consultations under a preliminary joint arrangement led to consensus on a supplementary arrangement. The spokesperson also said Canada formally extended and expanded tariff exemptions for certain Chinese steel and aluminum products, meeting conditions for China’s adjustment.</p>
+<p>As background, China launched an investigation into Canadian tariff hikes on Chinese electric vehicles, steel and aluminum in September 2024, then announced additional tariffs on some Canadian imports based on a probe ruling in March 2025. China had earlier announced that duties on oil cakes, peas, lobsters and crabs would be suspended from March 1 to Dec. 31, 2026.</p></div>
+  <div class="source-list"><a href="https://english.news.cn/20261231/a5724ae12dd741c795ecd652ff8ede6e/c.html" target="_blank" rel="noopener noreferrer" title="Xinhua News Agency / China to adjust anti-discrimination measures against certain Canadian imports">Lead · XNA #1 · Xinhua</a><a href="https://english.news.cn/20261231/38d7676d5e924a3db25f389a4721c47f/c.html" target="_blank" rel="noopener noreferrer" title="Xinhua News Agency / China extends tariff suspension on certain Canadian imports through 2028">Supporting · XNA #2 · Xinhua</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0021" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="al_jazeera_en">
+  <summary>US unemployment claims rise slightly as states recover from system breaches</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">technology_and_ai_society</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In the United States, 188,000 people filed new unemployment-benefit claims in the week ending December 26, up from a revised 182,000 the week before, the Labor Department said. The increase was smaller than economists had forecast. The number of people continuing to receive benefits was little changed at 1.64 million.</p>
+<p>Cyberattacks earlier in December targeted unemployment insurance systems in at least 17 states and may have affected the figures by blocking applications or delaying claim processing. Mississippi reported no new filings, while systems in Maryland and Texas remained offline. Connecticut was taking applications by phone and faced a backlog of about 11,000 claims, the Hartford Courant reported. The Labor Department has opened a criminal investigation, and some states were still restoring their systems.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/economy/2026/12/31/us-unemployment-claims-rise-slightly-as-states-recover-from-system-breaches" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / US unemployment claims rise slightly as states recover from system breaches">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0095" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="dawn">
+  <summary>Pakistan: Agriculture drives growth as industry loses momentum</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Pakistan’s economy grew 3.84% in July–September, slightly below the 3.86% recorded a year earlier. The quarterly breakdown identifies this as the first quarter of FY27. Agriculture expanded 5.07%, led by a 14.59% recovery in important crops, including rice, sugarcane and maize. Services grew 3.56%, while industry rose 3.08%, down from 7.90% in the same quarter last year. The government said weaker manufacturing and construction offset gains in agriculture and services.</p>
+<p>Manufacturing fell in food, pharmaceuticals, and iron and steel products, while automobiles and several other groups grew. The government also raised its FY26 annual GDP growth estimate to 3.73% from 3.65%, citing improved services performance; that estimate remains below the original 4% target. This annual forecast is separate from the reported July–September FY27 results.</p></div>
+  <div class="source-list"><a href="https://www.dawn.com/news/2054946/agriculture-drives-growth-as-industry-loses-momentum" target="_blank" rel="noopener noreferrer" title="Dawn / Agriculture drives growth as industry loses momentum">Dawn #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="technology_and_ai_society">
+  <h2>Technology And Ai Society</h2>
+  
+<details class="story" data-cluster-id="cluster-0224" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="vanguard_ng">
+  <summary>Nigeria: CBN extends data localisation deadline to September 2027</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Nigeria’s Central Bank (CBN) extended the deadline for payment-transaction data localisation by nine months, from January 1 to September 30, 2027. In a statement dated December 31, 2026, the CBN said its readiness assessment found some banks and payment service providers compliant, while others needed more time to finish domestic infrastructure contracts, testing and system migrations.</p>
+<p>The CBN said it will begin compliance checks on October 1, 2027, and may impose sanctions under applicable rules. The extension does not change the policy requiring payment data generated in Nigeria to be stored and managed within the country. Ultimate Beneficial Ownership disclosures and market-structure requirements also remain in force, including the December 31, 2026 market-structure deadline.</p></div>
+  <div class="source-list"><a href="https://www.vanguardngr.com/2026/12/cbn-extends-data-localisation-deadline-to-september-2027" target="_blank" rel="noopener noreferrer" title="Vanguard Nigeria / CBN extends data localisation deadline to September 2027">VN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0078" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="cna">
+  <summary>From ERP 2 to higher CPF contributions: What&#x27;s changing in Singapore in 2027</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Singapore’s 2027 changes took effect on Jan. 1, bringing satellite-based road pricing and higher charges for some foreign vehicles alongside a ban on transporting workers in caged lorries and increased retirement contributions and preschool support for affected groups.</p>
+<p>The ERP 2 system requires eligible Singapore-registered vehicles to carry an on-board unit that identifies charging locations and calculates fees without physical gantries. The Land Transport Authority says work to remove or alter existing gantries began in October last year and expects all 95 to be addressed by June 2027. Foreign-registered cars now incur daily permit fees of S$50 rather than S$35, while motorcycle fees are S$7 rather than S$4; the 10 free days per year have also ended.</p>
+<p>Companies may no longer use vehicles with caged decks to carry workers. Authorities said the ban is intended to reduce the risk of workers being trapped in emergencies. For a first offence, vehicle owners can be fined up to S$20,000, jailed for up to two years, or both, the LTA said.</p>
+<p>For employees earning more than S$750 monthly, total CPF contributions rose from 34% to 35.5% for those aged over 55 to 60, and from 25% to 26% for those over 60 to 65. Extra contributions go to Retirement Accounts up to the Full Retirement Sum. The preschool-subsidy income ceiling rose to S$15,000 from S$12,000, while the Basic Healthcare Sum for CPF members under 65 increased to S$83,000 from S$79,000.</p></div>
+  <div class="source-list"><a href="https://www.channelnewsasia.com/singapore/new-rules-key-changes-jan-1-6740946" target="_blank" rel="noopener noreferrer" title="CNA / From ERP 2 to higher CPF contributions: What&#x27;s changing in Singapore in 2027">CNA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0014" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="al_jazeera_en">
+  <summary>FCC approves second US data centre project in space</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">On Thursday, the US Federal Communications Commission (FCC) authorized Washington state start-up Starcloud to deploy up to 88,000 satellites that would function as data centres in low-Earth orbit. The approval is the FCC’s second for an orbital data-centre project, following its November authorization for SpaceX to deploy up to one million orbital computing modules. Starcloud is expected to begin deploying its constellation in 2028.</p>
+<p>In its FCC application, Starcloud argued that orbital data centres could help meet rising demand for AI computing, citing the technology’s power needs and opposition to terrestrial data centres. The American Astronomical Society warned the FCC in April that each Starcloud satellite was estimated to have a five-year lifespan. If the constellation reaches full operation, Starcloud would have to retire and replace about 17,600 satellites annually; scientists said particles generated as satellites burn up on re-entry may accumulate in the upper atmosphere and could potentially influence climate over time.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / FCC approves second US data centre project in space">AJ #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="automotive">
+  <h2>Automobiles and electric vehicles</h2>
+  
+<details class="story" data-cluster-id="cluster-0076" data-section="automotive" data-original-section="automotive" data-sources="carnewschina">
+  <summary>Geely’s Lynk &amp; Co to launch its first battery-swap model in 2027, report says</summary>
+  <div class="meta"><span class="badge">automotive</span><span class="badge">technology_and_ai_society</span><span class="badge">economy_and_business</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Yicai reported that details presented at an internal Geely Auto Group strategy session on December 30 indicate that Geely’s Lynk &amp; Co intends to debut its first passenger vehicle with a swappable battery in 2027. The planned launch would bring battery swapping to one of Geely’s consumer brands; the company has not disclosed the model’s name, platform, launch month, battery setup or which stations it would use.</p>
+<p>The plan follows a battery-swapping and charging partnership announced by Nio and Geely Holding. They agreed to develop common swapping technology and standards for privately owned vehicles: Geely Holding is to develop consumer models, while Nio Power provides swapping services. The Lynk &amp; Co model would likely use Nio’s network, but that has not been confirmed. Under the deal, Geely Holding is to take a 30% stake in Nio Power in exchange for its Yiyi Power swapping unit and 640 million yuan; Nio is to acquire 10% of Geely’s Haohan Energy charging business.</p></div>
+  <div class="source-list"><a href="https://carnewschina.com/2026/12/31/geelys-lynk-co-to-launch-its-first-battery-swap-model-in-2027-report-says" target="_blank" rel="noopener noreferrer" title="CarNewsChina / Geely’s Lynk &amp; Co to launch its first battery-swap model in 2027, report says">CarNewsChina #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0075" data-section="automotive" data-original-section="automotive" data-sources="carnewschina">
+  <summary>China: Xpeng’s eVTOL subsidiary reportedly plans deep job cuts as its flying car ends 2026 without certification</summary>
+  <div class="meta"><span class="badge">automotive</span><span class="badge">economy_and_business</span><span class="badge">technology_and_ai_society</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Aridge, the China-based eVTOL subsidiary of Xpeng, is reportedly planning to cut about 60% of its workforce in three rounds by June 2027, including research and development staff. Jiemian News said the plan, citing several people close to the company, had received no formal confirmation. Zhao Deli, Aridge’s founder, said in February that the company employed more than 1,800 people, with over 80% working in R&amp;D.</p>
+<p>The reported cuts come as Aridge ends 2026 without a type certificate from China’s aviation regulator for its two-seat X3-F aircraft. Jiemian said the Guangzhou plant was operating at a low rate. The company had previously aimed for production and deliveries in 2026; Zhao later named 2027 as a new target, while CFO Michael Du said deliveries could begin in late 2027 if conditions were ideal, or be delayed until early 2028. Aridge is making its six-seat A868 its R&amp;D priority, with most remaining engineers assigned to that project.</p></div>
+  <div class="source-list"><a href="https://carnewschina.com/2026/12/31/xpengs-evtol-subsidiary-reportedly-plans-deep-job-cuts-as-its-flying-car-ends-2026-without-certification" target="_blank" rel="noopener noreferrer" title="CarNewsChina / Xpeng’s eVTOL subsidiary reportedly plans deep job cuts as its flying car ends 2026 without certification">CarNewsChina #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="science_cs_ai">
+  <h2>Science Cs Ai</h2>
+  
+<details class="story" data-cluster-id="cluster-0042" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A 9-billion-parameter model called WoRV-0 is designed to help robots handle tasks that depend on earlier observations, learned rules and timely feedback. Its researchers report strong results on three simulated benchmarks, offering a way to train a single robot-control system on memory, reasoning and movement together.</p>
+<p>The preprint, posted to arXiv on December 29, 2026, describes training WoRV-0 on 26,000 simulated demonstrations from LIBERO, RoboMME and Mind2Act World. In each demonstration, a simulated expert’s observations, memory updates, reasoning and actions were recorded as they happened, so the model learned from the information available at each decision—not just from a completed trajectory. The researchers say one supervised training run produced a checkpoint for all three domains, without online reinforcement learning.</p>
+<p>WoRV-0 communicates with a robot through text. It can keep a written record of evidence that is no longer visible, use the outcomes of its actions to infer rules, and revise its plan as new observations arrive. Its Adaptive Keypose format lets it describe a sequence of gripper positions and when the robot should next send feedback. That can let the robot plan several movements in one response while still checking progress before continuing.</p>
+<p>After 401 H200 GPU-hours of robot training, the researchers report 93.1% success on the RoboMME test set, 33.8 on Mind2Act World’s Clean validation split and 71.5% success on LIBERO-PRO. They compare the training and inference costs with figures reported for PEAR, saying WoRV-0 used about one-82nd as many robot-training GPU-hours and one-84th as much model time per LIBERO-PRO episode. The paper also reports that GPT-6 Astra achieved 92.1% zero-shot success on RoboMME, while three open-weight robot-control models scored 2.6–18.5% in the authors’ evaluation; those results are from a different training setup than WoRV-0’s.</p>
+<p>These are benchmark results from a preprint, not evidence here of performance in real-world deployment. The work’s reported contribution is a shared approach to teaching a model to retain task-relevant information, reason from actions and observations, and control the timing of its next feedback.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.47164" target="_blank" rel="noopener noreferrer" title="arXiv / WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0036" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Omni Agents&#x27; Last Exam</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A new benchmark puts AI agents through 88 professional audio-visual workflows, testing whether they can deliver usable projects rather than just interpret media. Its authors say even the best-scoring model-and-tool setup averaged 62.34 out of 100, with failures often arising before a finished submission could be verified.</p>
+<p>Researchers from NJU-LINK Lab at Nanjing University and Alibaba Token Hub at Alibaba Group introduced Omni Agents’ Last Exam (OmniALE) in an arXiv preprint dated Dec. 30, 2026. The work addresses a gap between recognizing what is heard or seen and completing the multi-step production work expected in fields such as sound design, localization, music and film, and archival analysis.</p>
+<p>OmniALE covers eight professional domains. Each task requires sound and vision to be used together and specifies source materials, constraints and deliverables. Outputs can include synchronized media, editable projects, code or evidence-backed reports. One example asks an agent to recreate a 44.5-second evacuation drill in Blender by locating matching audio within a longer recording, then submit an editable scene, synchronized video, build script and timing report.</p>
+<p>The benchmark was built from 250 candidate workflows collected from domain experts, then narrowed to tasks with interdependent decisions and verifiable results. Researchers describe a two-pass process for annotating and reviewing tasks; in a documented subset of 10, reviewers checked 476 annotations, revising 51 and excluding 98.</p>
+<p>Agents ran in a shared GPU environment with professional media software and 24 locally available specialist models. They had to choose tools and assemble the results themselves. Host-side checks assessed file integrity and whether editable projects could be re-rendered, alongside task-specific metrics and multimodal judging. This makes the score depend not only on understanding audio and video but also on producing a complete, consistent deliverable.</p>
+<p>Across three rounds of 17 model-and-harness configurations, the top-ranked setup, Claude Opus 5.6, averaged 62.34/100. The authors report that 70.5% of zero scores resulted from missing deliverables or failed verification gates; perception and understanding were the leading source of errors. The findings point to separate hurdles: agents can fail to interpret media accurately, or fail to turn their analysis into a valid finished product.</p>
+<p>The preprint is not peer reviewed. Its results describe performance on this benchmark, not evidence that agents have or have not succeeded across professional practice generally.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.48994" target="_blank" rel="noopener noreferrer" title="arXiv / Omni Agents&#x27; Last Exam">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0032" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Reelvolve: Recursively Self-Evolving Code-Video Agents</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A Tencent Online Video BU team has developed Reelvolve, a framework that lets code-video agents revise their own production strategies through experiments and video feedback. The approach targets a practical trade-off in generated videos: preserving intended actions and timing without carrying simplified proxy visuals into the final result.</p>
+<p>Code-video agents use 3D programs to stage scenes and make proxy videos that guide video-generation models. But the generated video may miss coded interactions or event timing, while copying the proxy’s crude appearance. The authors say this makes it difficult to set one fixed strategy for how much the code should specify and what the video model should create.</p>
+<p>Reelvolve treats the production program itself as something an agent can improve across tasks. It can test changes, examine generated videos, and use the results to decide whether to revise instructions, create reusable tools, or restructure the workflow linking scene construction and video conditioning. The team describes using replayed production traces to isolate the effects of individual changes, rather than changing multiple parts of a generation process at once.</p>
+<p>The framework also retains both successful program revisions and knowledge from experiments, including attempts that do not produce a better program. The authors say this lets later rounds draw on evidence gathered during earlier exploration. They introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents.</p>
+<p>In experiments, the authors report improvements in both spatiotemporal control and video quality. Measured against the starting agent, Reelvolve’s overall score was higher by 7.1% under MiniMax H3 and by 6.0% under Seedance 2.5. The supplied account does not specify the benchmark’s scoring scale, so these figures are reported as the paper states them.</p>
+<p>The work is an arXiv preprint dated December 28, 2026, and has not been peer reviewed. It presents a method for adapting video-production strategies through agent-led experiments; the evidence does not establish its performance in real-world production.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.45391" target="_blank" rel="noopener noreferrer" title="arXiv / Reelvolve: Recursively Self-Evolving Code-Video Agents">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0031" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Learning the dynamics of clinical trajectories during hospitalization</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A research team has presented LYNIC, a model designed to forecast how hospital patients’ conditions evolve from the irregular stream of notes, tests and treatments recorded during a stay. The work explores whether predicting future clinical events can improve assessments of diagnoses, risks and outcomes—not whether the system has already improved patient care.</p>
+<p>The LYNIC Project Team pretrained the model on 2.09 million hospital stays involving 1.49 million patients, using a corpus of 506.4 million clinical events. LYNIC combines more than 53,000 standardized concepts—including diagnoses, medications, tests and procedures—with clinical narratives. It estimates when the next event will occur and predicts its representation; at use, it can repeat that process to project a sequence of future states and combine them with the patient’s observed history.</p>
+<p>That approach is intended to address a challenge in inpatient care: a patient’s condition changes over hours and days, while observations and treatments arrive at uneven intervals. Rather than relying only on a static summary of records, LYNIC aims to represent both the sequence of events and possible next steps in a patient’s trajectory.</p>
+<p>The team evaluated the resulting representations across 606 prediction and retrieval tasks in 10 clinical task families, using 37,074 patients from two hospital cohorts. Against eight comparison models, the team reported stronger performance across tasks including diagnosis prediction, risk assessment and outcomes during and after hospitalization. For discharge diagnoses predicted 24 hours after admission, LYNIC’s reported mean AUROC was 0.868 versus 0.817 for OpenAI embedding 3 and 0.804 for EHRMamba in the internal cohort; in the external cohort, the corresponding figures were 0.861, 0.814 and 0.795. The team said the widest gains appeared in predicting stays longer than seven days.</p>
+<p>LYNIC was also tested as a search tool for finding patients with similar trajectories and retrieving candidate cohorts from free-text eligibility criteria. The work is an arXiv preprint dated December 30, 2026, and has not been peer reviewed. Its reported results are benchmark evaluations; the evidence does not describe deployment in clinical care.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.47620" target="_blank" rel="noopener noreferrer" title="arXiv / Learning the dynamics of clinical trajectories during hospitalization">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0047" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>SkyCUA: Towards Real-Time Computer-Use Agents</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">SkyCUA, a computer-use agent framework described in a Dec. 30, 2026 arXiv preprint, aims to make desktop and web agents act faster without giving up reasoning. The authors report shorter response times and better results on several benchmarks; faster interaction could matter when delays cause missed moving targets or slow multi-step tasks.</p>
+<p>Computer-use agents interpret screenshots and issue actions such as clicks. The researchers say generating a written rationale before every action can slow execution, but simply removing reasoning can hurt task success: in their 27-billion-parameter model, disabling explicit reasoning reduced WebArena-282 completion from 54.26% to 40.78%. SkyCUA is designed to balance those costs. The authors name Shanghai Jiao Tong University, Accio Team at Alibaba Group, Eastern Institute of Technology, and the Chinese Academy of Sciences&#x27; Ningbo Institute of Automation among their affiliations.</p>
+<p>The framework uses one frozen vision-language backbone for a fast action policy and a slower reasoning policy. The fast policy predicts an operation and screen location in one pass, rather than generating coordinates as text. During training, it learns from a slower teacher’s internal state just before the teacher issues an action, so it can use reasoning-related information without producing a rationale each time. If the fast policy is uncertain or progress stalls, the slow policy can take one step and provide a short plan; the fast policy then resumes, grounding that plan on the next screen.</p>
+<p>The reported results vary by task. Compared with native reasoning, SkyCUA-9B lowered Aim Trainer&#x27;s average response duration per target from 2,091 to 208.3 milliseconds. On WebArena-282, SkyCUA-27B improved the completion rate from 54.26% to 62.77% and brought model processing time for each task down from 134.0 to 32.8 seconds. The paper also reports completion rates of 65.62% on OSWorld-50 and 84.57% on ScaleWoB-162.</p>
+<p>These are results on interactive benchmarks, not evidence of realized benefits for users of deployed agents. The work is an arXiv preprint and has not been peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.48821" target="_blank" rel="noopener noreferrer" title="arXiv / SkyCUA: Towards Real-Time Computer-Use Agents">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0029" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Youtu-VL-GUI is an open computer-use agent designed to operate macOS, Windows and Ubuntu through screen images, mouse movements and keyboard input. Its developers aim to make desktop automation work through interfaces people already use, while keeping the agent’s actions visible and open to interruption or correction.</p>
+<p>The Youtu-VL-GUI team describes the system in a preprint dated Dec. 30, 2026. Unlike agents that can use command-line tools or application APIs, it must act through the graphical interface alone. That could let it work with desktop software that lacks those other access routes, but the supplied results are benchmark evaluations, not evidence of deployment or effects on users.</p>
+<p>The model has 35 billion parameters in total, with 3 billion active for each output token. For training, the team built tasks with outcomes that software could check and retained demonstrations whose results were verified. It used supervised fine-tuning on selected turns—fewer than half of 860,791 assistant turns in its corpus—then merged the tuned model with its base model. The team also trained it on live desktops using reinforcement learning, with a prefix-tree method to help assign credit to actions within a task.</p>
+<p>In the team’s GUI-only comparisons, Youtu-VL-GUI scored 75.0% on MacAgentBench and 89.6% on MacArena, leading the open-source models compared on both macOS tests. It scored 56.1% on long-horizon workflows in OSWorld 2.1 on Ubuntu, which the team says was the strongest GUI-only result in its comparison, and 67.5% on Windows Agent Arena. The paper also reports 83.1% on OSWorld-Verified and a 71.3% pass rate on WordEval document-editing tasks. The team says the agent remained competitive with open-source systems an order of magnitude larger on some tests.</p>
+<p>The work is a preprint, not peer-reviewed research. The team says it plans to release the code and models for further research.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.48633" target="_blank" rel="noopener noreferrer" title="arXiv / Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0043" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers have developed PreciseGen, a system designed to give image creators tighter control over where objects appear and how specific objects change during editing. In tests reported by its authors, it improved spatial accuracy on generation and editing benchmarks, though the results remain preprint findings rather than evidence of performance in everyday use.</p>
+<p>The work, posted to arXiv on Dec. 29, 2026, is by researchers affiliated with MMLab at CUHK, Adobe Research and CPII under InnoHK. It targets a weakness in unified multimodal models (UMMs), which combine image understanding and image generation: a model may understand an instruction about an object’s position or size but fail to reproduce that placement accurately.</p>
+<p>PreciseGen is built on SenseNova-U1 and uses a “plan-and-execute” process. First, the model’s understanding component identifies relevant objects and produces captions and bounding boxes for them. For text-to-image generation, it plans the objects in the scene; for editing, it plans only the objects being changed, including their original and intended positions and descriptions. The generation component then uses that plan alongside the original instruction or source image.</p>
+<h3>Turning object plans into image regions</h3>
+<p>Simply giving the generation component coordinates as text was not enough, the researchers found. Their system therefore adds two ways to connect an object’s description to its planned location. Region-Aware Routing Attention limits each object caption’s access to visual tokens inside that object’s box, helping bind descriptions to regions and reduce the mixing of attributes between objects.</p>
+<p>The second technique, Boundary-Aligned RoPE, addresses a finer problem: image tokens represent patches, and patches at a box’s edge can contain both object and background pixels. When those boundary tokens attend to the relevant caption, the method shifts their positional indices to the box edges. The authors say this adds boundary information beyond what assigning whole tokens to a region can express. Neither technique adds trainable parameters or control modules.</p>
+<p>The researchers also assembled PreciseGen360K, a dataset of 360,000 samples with object-level descriptions and bounding boxes for generation and editing. It includes 108,000 multi-object generation samples, 203,000 semantic-editing pairs, 11,000 spatial-editing pairs and 38,000 general text-to-image samples. The team used Qwen3.8-27B for filtering, planning and annotation. For the spatial-editing pairs, it generated edited images with GPT-Image-2.5 and then re-annotated boxes and instructions because the resulting images could differ from the intended layouts.</p>
+<h3>Benchmark gains—and what they establish</h3>
+<p>The authors trained the system on SenseNova-U1 and evaluated it across image-generation and editing benchmarks. On COCO-MIG, PreciseGen achieved a reported average mean intersection over union (mIoU) of 82.48% for spatial alignment. On SpatialEdit-Bench, the base model’s intersection-over-union score for spatial editing rose from 0.176 to 0.826 with PreciseGen. The paper also reports stronger performance on compositional-generation and referring-edit benchmarks, including edits that require identifying a specified object among similar items.</p>
+<p>These figures measure performance on benchmark tasks, not how users would fare in real-world applications. The authors say the method can still produce artifacts in extremely complex scenes, in part because of limits in the underlying model, and that inaccurate plans can undermine the final image. They suggest stronger base models and plan verification as possible future directions. As an arXiv preprint, the work has not been peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.47191" target="_blank" rel="noopener noreferrer" title="arXiv / PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0028" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers have released VisualFD-27k, a bilingual collection of synthesized, video-linked conversations intended to train assistants that can watch, listen and speak at once. It focuses on how an exchange can change when a new scene detail prompts an interruption or a speaker to revise an unfinished sentence.</p>
+<p>The preprint, posted to arXiv on December 29, 2026, presents Visual-FD, a framework for generating these conversations from real-world videos. The authors say they screened 1.7 million source videos and used 620,000 user personas to shape what users would notice or understand. The resulting corpus contains 27,300 hours across nearly 600,000 dialogues based on 300,000 videos, with balanced Chinese and English coverage. These are synthesized interactions, not recordings of hundreds of thousands of real conversations.</p>
+<p>The framework’s central design choice is to make dialogue decisions depend on what has happened in the video and what has been spoken so far. It generates candidate speech, uses its timing to determine which visual events occur during the utterance and what words the other participant has heard, then reassesses whether to continue, interrupt or revise. Spoken portions remain fixed, while unspoken plans can change. This is meant to avoid scheduling an interruption before the person interrupting could have seen the relevant event or heard the relevant words.</p>
+<p>The authors report that interruptions and mid-sentence revisions appear in 80.8% of the generated dialogues, and that 95.5% of interruptions are visually grounded. They also introduce VisualFD-Bench, a 300-sample bilingual test set covering user interruptions, user revisions and assistant revisions. After fine-tuning MiniCPM-o 4.5 on the corpus, they report improved user-intent coverage, from 70% to 81%, and self-revision success, from 8.2% to 15.3%. They also report gains on video-understanding benchmarks and an average 11-point increase on HumDial-FDBench across both languages.</p>
+<p>These are results reported by the paper’s authors, not evidence that deployed assistants now handle live conversation this way. The work is a preprint and has not been peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.46430" target="_blank" rel="noopener noreferrer" title="arXiv / VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout">arXiv #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="science_general">
+  <h2>Science General</h2>
+  
+<details class="story" data-cluster-id="cluster-0197" data-section="science_general" data-original-section="science_general" data-sources="sciencedaily">
+  <summary>A grad student’s “crazy” idea led to a major breakthrough in aging research</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">institutional_press_release</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Mayo Clinic researchers have identified synthetic DNA molecules that recognize proteins on senescent mouse cells, a possible way to distinguish these cells from healthy ones. The technique addresses a challenge in studying cells linked to aging and disease, but its potential use in human treatments remains untested.</p>
+<p>Senescent cells permanently stop dividing but stay alive. As they build up, they can release substances that promote inflammation and disrupt nearby tissue. Researchers are exploring ways to remove them or alter their effects, but first need to identify them reliably in living tissue. The Mayo team’s study, published in <em>Aging Cell</em>, tested whether DNA molecules called aptamers could help.</p>
+<p>The project began when graduate students Keenan Pearson, studying aptamers, and Sarah Jachim, studying senescent cells, discussed combining their work. With their mentors’ support, the researchers screened more than 100 trillion random DNA sequences. They found several aptamers that attached to proteins on the surface of senescent mouse cells, effectively marking them apart from healthy cells.</p>
+<p>Rather than choosing a target molecule in advance, the team let the aptamers identify possible distinguishing features. Several bound to a particular form of fibronectin, a protein involved in cell attachment and tissue organization. What that fibronectin variant does in senescent cells is still unclear; the finding may nevertheless help researchers investigate how these cells differ.</p>
+<p>The results are an early proof of concept in mouse cells, not a demonstrated human test or treatment. If future work shows that aptamers can recognize human senescent cells, they might also carry therapeutic agents to those cells, potentially limiting effects on healthy tissue. Further research is needed to establish whether the approach works in people.</p></div>
+  <div class="source-list"><a href="https://www.sciencedaily.com/releases/2026/12/261221080228.htm" target="_blank" rel="noopener noreferrer" title="ScienceDaily / A grad student’s “crazy” idea led to a major breakthrough in aging research">ScienceDaily #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0198" data-section="science_general" data-original-section="science_general" data-sources="sciencedaily">
+  <summary>This mysterious “blind snake” has been hiding in plain sight for over 120 years</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">attributed source material (republished)</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers in Brazil have described a new caecilian species, Siphonops maria, after specimens were misclassified for more than a century. The finding clarifies the identity of an elusive Rio de Janeiro amphibian and reshapes how related species are classified, while highlighting barriers to studying specimens held overseas.</p>
+<p>Caecilians are limbless amphibians, not snakes. They spend much of their lives underground, have limited eyesight and use sensory organs on their heads to navigate. The formal reference specimen for S. maria was collected in 2015 in Serra dos Órgãos National Park. Study author Adriano Oliveira Maciel initially suspected it was different from Siphonops hardyi because its body rings and teeth did not match that species. Genetic comparisons supported the distinction.</p>
+<p>Researchers also examined museum specimens and used high-resolution computed tomography to compare skull structures. They found that some animals labeled S. hardyi—including one collected in Serra dos Órgãos in 1902—had features of S. maria. The species name honors Maria, one of 11 enslaved people who planted more than 100,000 trees in Tijuca Forest between 1861 and 1874; Maciel also described it as a tribute to Brazilian women named Maria.</p>
+<p>The reassessment has broader taxonomic effects: researchers now treat Luetkenotyphlus as a synonym of Siphonops, moving three species into the latter genus. They also identified two lineages in São Paulo and Espírito Santo that could be undescribed species, but their status remains unresolved.</p>
+<p>Amphibian expert Luís Felipe Toledo said researchers lack the S. hardyi reference specimen and were refused permission to take a small tissue sample from two 19th-century Brazilian specimens held at London’s Natural History Museum. Further comparisons may require finding additional animals in the Atlantic Forest.</p></div>
+  <div class="source-list"><a href="https://www.sciencedaily.com/releases/2026/12/261216074032.htm" target="_blank" rel="noopener noreferrer" title="ScienceDaily / This mysterious “blind snake” has been hiding in plain sight for over 120 years">ScienceDaily #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0196" data-section="science_general" data-original-section="science_general" data-sources="sciencedaily">
+  <summary>Explosive cosmic winds could solve one of James Webb’s biggest mysteries</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">attributed source material (republished)</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Simulations by researchers at the Flatiron Institute and the University of Texas at Dallas suggest that radiation from young stars can drive winds that clear gas and dust from early galaxies. That could help explain why James Webb Space Telescope observations found more bright galaxies than existing models predicted.</p>
+<p>The proposed explanation hinges on Lyman-alpha, a form of ultraviolet radiation produced through interactions involving hydrogen. The researchers found that its pressure could push surrounding material outward, but the effect depends on the environment. In dense star-forming regions, gravity held gas and dust in place; in more diffuse areas between stars, radiation could overcome gravity and launch fast outflows, potentially carrying material out of a galaxy.</p>
+<p>Those winds would reduce the gas and dust blocking starlight, making galaxies appear brighter to observers. The team’s results, published in <em>The Astrophysical Journal</em> on November 4, suggest that some early galaxies may look unusually luminous because their young stars helped clear the haze around them—not necessarily because they contain more stars than expected.</p>
+<p>Lyman-alpha is difficult to model because hydrogen can absorb and almost immediately re-emit it at nearly the same wavelength. The radiation can undergo repeated interactions, transferring momentum to surrounding material. Lead author Shyam Menon and collaborator Aaron Smith instead used snapshots from an existing simulation of an early-universe star-forming region to estimate the radiation’s force on gas and dust.</p>
+<p>The explanation remains to be tested with more complete simulations. Menon said researchers need a better understanding of dust in the early universe and models that combine radiation pressure, gas movement and star formation. Two-dimensional simulations of these interacting processes have been demonstrated; the researchers hope computing and algorithm improvements will eventually allow three-dimensional modeling.</p></div>
+  <div class="source-list"><a href="https://www.sciencedaily.com/releases/2026/12/261214215238.htm" target="_blank" rel="noopener noreferrer" title="ScienceDaily / Explosive cosmic winds could solve one of James Webb’s biggest mysteries">ScienceDaily #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0173" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>NEW VISTAS FOR BETTER HEALTHCARE SYSTEM TO HUMAN BEINGS CAN BE OPENED BY THE INTEGRATION OF BIOTECHNOLOGY AND AYURVEDA</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A qualitative review explores combining biotechnology with Ayurveda, India’s traditional medical system, as a possible approach to healthcare. It considers biotechnology’s use in molecular characterization and quality assurance alongside Ayurveda’s personalized, preventive and holistic principles. Topics include using genomic information for <em>Prakriti</em>-based phenotyping, clinical standardization of herbal formulations and improving their bioavailability. The authors say they reviewed clinical research, peer-reviewed literature and regulatory frameworks to identify areas of convergence and integration problems.</p>
+<p>The review suggests biotechnology could improve the safety, effectiveness and scientific standing of Ayurvedic treatments, and potentially support more individualized and preventive healthcare. These are proposed benefits, not reported outcomes from clinical testing. The authors identify legal discrepancies, difficulties with standardization and ethical concerns as barriers to integration.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.5281/zenodo.18251233" target="_blank" rel="noopener noreferrer" title="OpenAlex / NEW VISTAS FOR BETTER HEALTHCARE SYSTEM TO HUMAN BEINGS CAN BE OPENED BY THE INTEGRATION OF BIOTECHNOLOGY AND AYURVEDA">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0165" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>DYNAMICS OF PORTFOLIO ASSESSMENT STRATEGY IN EVALUATING THE ENGLISH LANGUAGE SKILLS FOR PUPILS WITH HEARING IMPAIRMENTS IN FAKO DIVISION, SOUTH WEST REGION OF CAMEROON</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In selected inclusive primary schools in Fako Division, Cameroon, pupils with hearing impairment assessed through portfolios scored higher on English post-tests than pupils assessed conventionally. The portfolio group’s mean was 12.78, compared with 11.14 for the control group; the study reported a statistically significant difference, <em>t</em>(38)=2.919, <em>p</em>&lt;.05. Portfolio use also emerged from regression modeling as a factor predicting language gains (β=0.336, <em>p</em>&lt;.001).</p>
+<p>The quasi-experimental study used English tests, classroom observations and interviews with parents, teachers, head teachers and the divisional delegate. Its qualitative findings linked portfolio assessment with more learner engagement, self-reflection and ongoing learning, as well as greater teacher awareness of individual progress. The study recommends systematic use of portfolios in inclusive classrooms.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.5281/zenodo.18206765" target="_blank" rel="noopener noreferrer" title="OpenAlex / DYNAMICS OF PORTFOLIO ASSESSMENT STRATEGY IN EVALUATING THE ENGLISH LANGUAGE SKILLS FOR PUPILS WITH HEARING IMPAIRMENTS IN FAKO DIVISION, SOUTH WEST REGION OF CAMEROON">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0194" data-section="science_general" data-original-section="science_general" data-sources="sciencedaily">
+  <summary>Scientists unlock nature’s secret recipe for a rare cancer-fighting compound</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">institutional_press_release</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers at the University of British Columbia Okanagan and the University of Florida have identified two plant enzymes that work together to produce mitraphylline, a rare natural compound studied for possible anticancer and anti-inflammatory properties. Doctoral student Tuan-Anh Nguyen led the investigation, building on a 2023 discovery by a team led by Dr. Thu-Thuy Dang of a plant enzyme that creates the distinctive “spiro” shape found in this family of compounds. The research was published in <em>The Plant Cell</em>.</p>
+<p>The enzymes perform successive steps: one prepares the molecule’s three-dimensional arrangement, and the other carries out the transformation that gives mitraphylline its characteristic structure. The compound occurs only in trace amounts in tropical plants including Mitragyna and Uncaria, making it difficult to obtain for research. The researchers say identifying the plant machinery provides a blueprint for developing more sustainable ways to make mitraphylline and related compounds. Its effectiveness as a cancer treatment in humans has not been established; easier access could support further study of its therapeutic potential.</p></div>
+  <div class="source-list"><a href="https://www.sciencedaily.com/releases/2026/12/261222011751.htm" target="_blank" rel="noopener noreferrer" title="ScienceDaily / Scientists unlock nature’s secret recipe for a rare cancer-fighting compound">ScienceDaily #1</a></div>
+  
+</details>
+
+</section>
+
+    </section>
+  </main>
+  <script>
+    const sectionFilter = document.getElementById('sectionFilter');
+    const sourceFilter = document.getElementById('sourceFilter');
+    const textFilter = document.getElementById('textFilter');
+    const stories = Array.from(document.querySelectorAll('details.story'));
+    const sections = Array.from(document.querySelectorAll('section.report-section'));
+    function applyFilters() {
+      const section = sectionFilter.value;
+      const source = sourceFilter.value;
+      const text = textFilter.value.toLowerCase();
+      for (const story of stories) {
+        const sectionMatch = !section || story.dataset.section === section;
+        const sourceMatch = !source || story.dataset.sources.split(',').includes(source);
+        const textMatch = !text || story.textContent.toLowerCase().includes(text);
+        story.hidden = !(sectionMatch && sourceMatch && textMatch);
+      }
+      for (const reportSection of sections) {
+        for (const group of reportSection.querySelectorAll('.related-stories, .story-group')) {
+          group.hidden = !Array.from(group.querySelectorAll('details.story')).some(story => !story.hidden);
+        }
+        const visibleStories = Array.from(reportSection.querySelectorAll('details.story')).some(story => !story.hidden);
+        reportSection.hidden = !visibleStories;
+      }
+    }
+    sectionFilter.addEventListener('change', applyFilters);
+    sourceFilter.addEventListener('change', applyFilters);
+    textFilter.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
