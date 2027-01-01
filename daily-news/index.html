@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daily News Agent Reports</title>
+  <title data-zh="每日新闻与科学简报 · 归档">Daily News Agent Reports</title>
   <style>
     :root { color-scheme: light; --ink:#202624; --muted:#66706c; --line:#d8dfdc; --accent:#287a49; --accent-dark:#1d5b36; --surface:#ffffff; --page:#f2f4f3; }
     * { box-sizing:border-box; }
@@ -32,176 +32,274 @@
     .report-list a { color:var(--accent-dark); font-weight:700; }
     .empty-note, .empty h2 { color:var(--muted); }
     @media (max-width:520px) { main { width:100%; margin:0; min-height:100vh; } .report-list li { align-items:flex-start; } }
+    .edition-heading { margin-bottom:28px; }
+    
+    .edition-heading {
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap-reverse; gap:14px;
+    }
+    .edition-heading :is(h1,.home-link) { margin:0; }
+    .edition-date { white-space:nowrap; }
+    .edition-date::before { content:" · "; }
+    .edition-language:not([hidden]) {
+      display:inline-flex; flex:none; margin-left:auto; padding:3px;
+      border-radius:9px; border:1px solid var(--line); background:#fff;
+    }
+    .edition-language button {
+      border:0; border-radius:6px; background:transparent; color:var(--accent);
+      font:600 14px/1.4 Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+      min-height:36px; padding:6px 13px; cursor:pointer; white-space:nowrap;
+    }
+    .edition-language button:hover { background:var(--surface); }
+    .edition-language button[aria-pressed="true"] { color:white; background:var(--accent); }
+    .edition-language button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .toolbar label { display:flex; align-items:center; gap:7px; min-width:0; max-width:100%; }
+    .toolbar span { white-space:nowrap; }
+    .toolbar select, .toolbar input { min-width:0; max-width:100%; box-sizing:border-box; }
+    html[lang="zh-CN"] body, html[lang="zh-CN"] :is(input, select) {
+      font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    }
+    html[lang="zh-CN"] .story-body { max-width:42em; line-height:1.85; }
+    html[lang="zh-CN"] .story-body .standfirst { line-height:1.75; }
+    html[lang="zh-CN"] .story-body p { margin-bottom:1em; }
+    html[lang="zh-CN"] :is(summary, p, h1, h2, h3) { overflow-wrap:anywhere; }
+    @media (max-width:540px) {
+      .edition-heading h1 { flex-basis:100%; }
+      .edition-date { display:block; color:var(--muted); font-size:16px; font-weight:500; margin-top:4px; }
+      .edition-date::before { content:none; }
+      .edition-language button { padding-inline:9px; }
+    }
+
   </style>
 </head>
 <body>
   <main>
-    <a class="home-link" href="../index.html">Back to homepage</a>
+    <div class="edition-heading">
+      <a class="home-link" href="../index.html" data-zh="返回首页">Back to homepage</a>
+      <div class="edition-language" role="group" aria-label="Language" data-zh-aria="语言" hidden>
+  <button type="button" lang="en" aria-pressed="true">English</button>
+  <button type="button" lang="zh-CN" aria-pressed="false">简体中文</button>
+</div>
+    </div>
     <header>
-      <h1>Daily News Agent</h1>
-      <p class="lede">A source-linked daily briefing that collects and synthesizes major news and recent science, with each report preserved as a browsable HTML edition.</p>
+      <h1 data-zh="每日新闻与科学简报">Daily News Agent</h1>
+      <p class="lede" data-zh="每日梳理重要新闻和最新科研进展，附原始来源链接。可按日期在线查阅各期简报。">A source-linked daily briefing that collects and synthesizes major news and recent science, with each report preserved as a browsable HTML edition.</p>
     </header>
-    <section class="latest" aria-labelledby="latest-heading"><p class="eyebrow">Latest report</p><h2 id="latest-heading">January 1, 2027 - Report 2</h2><a class="primary-link" href="reports/2027/01/2027-01-01-2.html">Open latest report</a></section>
+    <section class="latest" aria-labelledby="latest-heading"><p class="eyebrow" data-zh="最新简报">Latest report</p><h2 id="latest-heading" data-zh="2027年1月1日 · 第3版">January 1, 2027 - Report 3</h2><a class="primary-link" href="reports/2027/01/2027-01-01-3.html" data-zh="阅读最新简报（仅英文）">Open latest report</a></section>
     <section aria-labelledby="archive-heading">
-      <h2 id="archive-heading">Report collection</h2>
+      <h2 id="archive-heading" data-zh="往期简报">Report collection</h2>
       <form class="jump" id="date-jump">
-        <label for="report-date">Jump to a date<input id="report-date" name="report-date" type="date" required></label>
-        <button type="submit">Open report</button>
-        <p id="jump-status" role="status" aria-live="polite"></p>
+        <label for="report-date"><span data-zh="按日期查找">Jump to a date</span><input id="report-date" name="report-date" type="date" required></label>
+        <button type="submit" data-zh="打开简报">Open report</button>
+        <p id="jump-status" role="status" aria-live="polite" data-missing-en="No report is available for that date." data-missing-zh="该日期没有已发布的简报。"></p>
       </form>
-      <div class="months"><details><summary>January 2027 <span>2 reports</span></summary><ul class="report-list"><li><span>January 1, 2027 - Report 2</span><a href="reports/2027/01/2027-01-01-2.html">Open</a></li>
-<li><span>January 1, 2027</span><a href="reports/2027/01/2027-01-01.html">Open</a></li></ul></details>
-<details><summary>December 2026 <span>30 reports</span></summary><ul class="report-list"><li><span>December 31, 2026</span><a href="reports/2026/12/2026-12-31.html">Open</a></li>
-<li><span>December 30, 2026</span><a href="reports/2026/12/2026-12-30.html">Open</a></li>
-<li><span>December 29, 2026</span><a href="reports/2026/12/2026-12-29.html">Open</a></li>
-<li><span>December 28, 2026</span><a href="reports/2026/12/2026-12-28.html">Open</a></li>
-<li><span>December 27, 2026</span><a href="reports/2026/12/2026-12-27.html">Open</a></li>
-<li><span>December 26, 2026</span><a href="reports/2026/12/2026-12-26.html">Open</a></li>
-<li><span>December 25, 2026</span><a href="reports/2026/12/2026-12-25.html">Open</a></li>
-<li><span>December 24, 2026</span><a href="reports/2026/12/2026-12-24.html">Open</a></li>
-<li><span>December 23, 2026</span><a href="reports/2026/12/2026-12-23.html">Open</a></li>
-<li><span>December 22, 2026</span><a href="reports/2026/12/2026-12-22.html">Open</a></li>
-<li><span>December 21, 2026</span><a href="reports/2026/12/2026-12-21.html">Open</a></li>
-<li><span>December 20, 2026</span><a href="reports/2026/12/2026-12-20.html">Open</a></li>
-<li><span>December 19, 2026</span><a href="reports/2026/12/2026-12-19.html">Open</a></li>
-<li><span>December 18, 2026</span><a href="reports/2026/12/2026-12-18.html">Open</a></li>
-<li><span>December 17, 2026</span><a href="reports/2026/12/2026-12-17.html">Open</a></li>
-<li><span>December 16, 2026</span><a href="reports/2026/12/2026-12-16.html">Open</a></li>
-<li><span>December 15, 2026</span><a href="reports/2026/12/2026-12-15.html">Open</a></li>
-<li><span>December 14, 2026</span><a href="reports/2026/12/2026-12-14.html">Open</a></li>
-<li><span>December 12, 2026</span><a href="reports/2026/12/2026-12-12.html">Open</a></li>
-<li><span>December 11, 2026</span><a href="reports/2026/12/2026-12-11.html">Open</a></li>
-<li><span>December 10, 2026</span><a href="reports/2026/12/2026-12-10.html">Open</a></li>
-<li><span>December 9, 2026</span><a href="reports/2026/12/2026-12-09.html">Open</a></li>
-<li><span>December 8, 2026</span><a href="reports/2026/12/2026-12-08.html">Open</a></li>
-<li><span>December 7, 2026</span><a href="reports/2026/12/2026-12-07.html">Open</a></li>
-<li><span>December 6, 2026</span><a href="reports/2026/12/2026-12-06.html">Open</a></li>
-<li><span>December 5, 2026</span><a href="reports/2026/12/2026-12-05.html">Open</a></li>
-<li><span>December 4, 2026</span><a href="reports/2026/12/2026-12-04.html">Open</a></li>
-<li><span>December 3, 2026</span><a href="reports/2026/12/2026-12-03.html">Open</a></li>
-<li><span>December 2, 2026</span><a href="reports/2026/12/2026-12-02.html">Open</a></li>
-<li><span>December 1, 2026</span><a href="reports/2026/12/2026-12-01.html">Open</a></li></ul></details>
-<details><summary>November 2026 <span>25 reports</span></summary><ul class="report-list"><li><span>November 28, 2026</span><a href="reports/2026/11/2026-11-28.html">Open</a></li>
-<li><span>November 27, 2026</span><a href="reports/2026/11/2026-11-27.html">Open</a></li>
-<li><span>November 26, 2026</span><a href="reports/2026/11/2026-11-26.html">Open</a></li>
-<li><span>November 25, 2026</span><a href="reports/2026/11/2026-11-25.html">Open</a></li>
-<li><span>November 24, 2026</span><a href="reports/2026/11/2026-11-24.html">Open</a></li>
-<li><span>November 23, 2026</span><a href="reports/2026/11/2026-11-23.html">Open</a></li>
-<li><span>November 22, 2026</span><a href="reports/2026/11/2026-11-22.html">Open</a></li>
-<li><span>November 21, 2026</span><a href="reports/2026/11/2026-11-21.html">Open</a></li>
-<li><span>November 20, 2026</span><a href="reports/2026/11/2026-11-20.html">Open</a></li>
-<li><span>November 19, 2026</span><a href="reports/2026/11/2026-11-19.html">Open</a></li>
-<li><span>November 18, 2026</span><a href="reports/2026/11/2026-11-18.html">Open</a></li>
-<li><span>November 16, 2026</span><a href="reports/2026/11/2026-11-16.html">Open</a></li>
-<li><span>November 15, 2026</span><a href="reports/2026/11/2026-11-15.html">Open</a></li>
-<li><span>November 13, 2026</span><a href="reports/2026/11/2026-11-13.html">Open</a></li>
-<li><span>November 12, 2026</span><a href="reports/2026/11/2026-11-12.html">Open</a></li>
-<li><span>November 11, 2026</span><a href="reports/2026/11/2026-11-11.html">Open</a></li>
-<li><span>November 10, 2026</span><a href="reports/2026/11/2026-11-10.html">Open</a></li>
-<li><span>November 9, 2026</span><a href="reports/2026/11/2026-11-09.html">Open</a></li>
-<li><span>November 7, 2026</span><a href="reports/2026/11/2026-11-07.html">Open</a></li>
-<li><span>November 6, 2026</span><a href="reports/2026/11/2026-11-06.html">Open</a></li>
-<li><span>November 5, 2026</span><a href="reports/2026/11/2026-11-05.html">Open</a></li>
-<li><span>November 4, 2026</span><a href="reports/2026/11/2026-11-04.html">Open</a></li>
-<li><span>November 3, 2026</span><a href="reports/2026/11/2026-11-03.html">Open</a></li>
-<li><span>November 2, 2026</span><a href="reports/2026/11/2026-11-02.html">Open</a></li>
-<li><span>November 1, 2026</span><a href="reports/2026/11/2026-11-01.html">Open</a></li></ul></details>
-<details><summary>October 2026 <span>17 reports</span></summary><ul class="report-list"><li><span>October 31, 2026</span><a href="reports/2026/10/2026-10-31.html">Open</a></li>
-<li><span>October 30, 2026</span><a href="reports/2026/10/2026-10-30.html">Open</a></li>
-<li><span>October 29, 2026</span><a href="reports/2026/10/2026-10-29.html">Open</a></li>
-<li><span>October 28, 2026</span><a href="reports/2026/10/2026-10-28.html">Open</a></li>
-<li><span>October 27, 2026</span><a href="reports/2026/10/2026-10-27.html">Open</a></li>
-<li><span>October 26, 2026</span><a href="reports/2026/10/2026-10-26.html">Open</a></li>
-<li><span>October 25, 2026</span><a href="reports/2026/10/2026-10-25.html">Open</a></li>
-<li><span>October 24, 2026</span><a href="reports/2026/10/2026-10-24.html">Open</a></li>
-<li><span>October 23, 2026</span><a href="reports/2026/10/2026-10-23.html">Open</a></li>
-<li><span>October 22, 2026</span><a href="reports/2026/10/2026-10-22.html">Open</a></li>
-<li><span>October 21, 2026</span><a href="reports/2026/10/2026-10-21.html">Open</a></li>
-<li><span>October 20, 2026</span><a href="reports/2026/10/2026-10-20.html">Open</a></li>
-<li><span>October 19, 2026</span><a href="reports/2026/10/2026-10-19.html">Open</a></li>
-<li><span>October 18, 2026</span><a href="reports/2026/10/2026-10-18.html">Open</a></li>
-<li><span>October 3, 2026</span><a href="reports/2026/10/2026-10-03.html">Open</a></li>
-<li><span>October 2, 2026</span><a href="reports/2026/10/2026-10-02.html">Open</a></li>
-<li><span>October 1, 2026</span><a href="reports/2026/10/2026-10-01.html">Open</a></li></ul></details>
-<details><summary>September 2026 <span>26 reports</span></summary><ul class="report-list"><li><span>September 30, 2026</span><a href="reports/2026/09/2026-09-30.html">Open</a></li>
-<li><span>September 29, 2026</span><a href="reports/2026/09/2026-09-29.html">Open</a></li>
-<li><span>September 28, 2026</span><a href="reports/2026/09/2026-09-28.html">Open</a></li>
-<li><span>September 27, 2026</span><a href="reports/2026/09/2026-09-27.html">Open</a></li>
-<li><span>September 26, 2026</span><a href="reports/2026/09/2026-09-26.html">Open</a></li>
-<li><span>September 25, 2026</span><a href="reports/2026/09/2026-09-25.html">Open</a></li>
-<li><span>September 24, 2026</span><a href="reports/2026/09/2026-09-24.html">Open</a></li>
-<li><span>September 19, 2026</span><a href="reports/2026/09/2026-09-19.html">Open</a></li>
-<li><span>September 18, 2026</span><a href="reports/2026/09/2026-09-18.html">Open</a></li>
-<li><span>September 17, 2026</span><a href="reports/2026/09/2026-09-17.html">Open</a></li>
-<li><span>September 16, 2026</span><a href="reports/2026/09/2026-09-16.html">Open</a></li>
-<li><span>September 15, 2026</span><a href="reports/2026/09/2026-09-15.html">Open</a></li>
-<li><span>September 14, 2026</span><a href="reports/2026/09/2026-09-14.html">Open</a></li>
-<li><span>September 13, 2026</span><a href="reports/2026/09/2026-09-13.html">Open</a></li>
-<li><span>September 12, 2026</span><a href="reports/2026/09/2026-09-12.html">Open</a></li>
-<li><span>September 11, 2026</span><a href="reports/2026/09/2026-09-11.html">Open</a></li>
-<li><span>September 10, 2026</span><a href="reports/2026/09/2026-09-10.html">Open</a></li>
-<li><span>September 9, 2026</span><a href="reports/2026/09/2026-09-09.html">Open</a></li>
-<li><span>September 8, 2026</span><a href="reports/2026/09/2026-09-08.html">Open</a></li>
-<li><span>September 7, 2026</span><a href="reports/2026/09/2026-09-07.html">Open</a></li>
-<li><span>September 6, 2026</span><a href="reports/2026/09/2026-09-06.html">Open</a></li>
-<li><span>September 5, 2026</span><a href="reports/2026/09/2026-09-05.html">Open</a></li>
-<li><span>September 4, 2026</span><a href="reports/2026/09/2026-09-04.html">Open</a></li>
-<li><span>September 3, 2026</span><a href="reports/2026/09/2026-09-03.html">Open</a></li>
-<li><span>September 2, 2026</span><a href="reports/2026/09/2026-09-02.html">Open</a></li>
-<li><span>September 1, 2026</span><a href="reports/2026/09/2026-09-01.html">Open</a></li></ul></details>
-<details><summary>August 2026 <span>31 reports</span></summary><ul class="report-list"><li><span>August 31, 2026</span><a href="reports/2026/08/2026-08-31.html">Open</a></li>
-<li><span>August 30, 2026</span><a href="reports/2026/08/2026-08-30.html">Open</a></li>
-<li><span>August 29, 2026</span><a href="reports/2026/08/2026-08-29.html">Open</a></li>
-<li><span>August 28, 2026</span><a href="reports/2026/08/2026-08-28.html">Open</a></li>
-<li><span>August 27, 2026</span><a href="reports/2026/08/2026-08-27.html">Open</a></li>
-<li><span>August 26, 2026</span><a href="reports/2026/08/2026-08-26.html">Open</a></li>
-<li><span>August 25, 2026</span><a href="reports/2026/08/2026-08-25.html">Open</a></li>
-<li><span>August 24, 2026</span><a href="reports/2026/08/2026-08-24.html">Open</a></li>
-<li><span>August 23, 2026</span><a href="reports/2026/08/2026-08-23.html">Open</a></li>
-<li><span>August 22, 2026</span><a href="reports/2026/08/2026-08-22.html">Open</a></li>
-<li><span>August 21, 2026</span><a href="reports/2026/08/2026-08-21.html">Open</a></li>
-<li><span>August 20, 2026</span><a href="reports/2026/08/2026-08-20.html">Open</a></li>
-<li><span>August 19, 2026</span><a href="reports/2026/08/2026-08-19.html">Open</a></li>
-<li><span>August 18, 2026</span><a href="reports/2026/08/2026-08-18.html">Open</a></li>
-<li><span>August 17, 2026</span><a href="reports/2026/08/2026-08-17.html">Open</a></li>
-<li><span>August 16, 2026</span><a href="reports/2026/08/2026-08-16.html">Open</a></li>
-<li><span>August 15, 2026</span><a href="reports/2026/08/2026-08-15.html">Open</a></li>
-<li><span>August 14, 2026</span><a href="reports/2026/08/2026-08-14.html">Open</a></li>
-<li><span>August 13, 2026</span><a href="reports/2026/08/2026-08-13.html">Open</a></li>
-<li><span>August 12, 2026</span><a href="reports/2026/08/2026-08-12.html">Open</a></li>
-<li><span>August 11, 2026</span><a href="reports/2026/08/2026-08-11.html">Open</a></li>
-<li><span>August 10, 2026</span><a href="reports/2026/08/2026-08-10.html">Open</a></li>
-<li><span>August 9, 2026</span><a href="reports/2026/08/2026-08-09.html">Open</a></li>
-<li><span>August 8, 2026</span><a href="reports/2026/08/2026-08-08.html">Open</a></li>
-<li><span>August 7, 2026</span><a href="reports/2026/08/2026-08-07.html">Open</a></li>
-<li><span>August 6, 2026</span><a href="reports/2026/08/2026-08-06.html">Open</a></li>
-<li><span>August 5, 2026</span><a href="reports/2026/08/2026-08-05.html">Open</a></li>
-<li><span>August 4, 2026</span><a href="reports/2026/08/2026-08-04.html">Open</a></li>
-<li><span>August 3, 2026</span><a href="reports/2026/08/2026-08-03.html">Open</a></li>
-<li><span>August 2, 2026</span><a href="reports/2026/08/2026-08-02.html">Open</a></li>
-<li><span>August 1, 2026</span><a href="reports/2026/08/2026-08-01.html">Open</a></li></ul></details>
-<details><summary>July 2026 <span>9 reports</span></summary><ul class="report-list"><li><span>July 31, 2026</span><a href="reports/2026/07/2026-07-31.html">Open</a></li>
-<li><span>July 30, 2026</span><a href="reports/2026/07/2026-07-30.html">Open</a></li>
-<li><span>July 29, 2026</span><a href="reports/2026/07/2026-07-29.html">Open</a></li>
-<li><span>July 28, 2026</span><a href="reports/2026/07/2026-07-28.html">Open</a></li>
-<li><span>July 27, 2026</span><a href="reports/2026/07/2026-07-27.html">Open</a></li>
-<li><span>July 26, 2026</span><a href="reports/2026/07/2026-07-26.html">Open</a></li>
-<li><span>July 25, 2026</span><a href="reports/2026/07/2026-07-25.html">Open</a></li>
-<li><span>July 24, 2026</span><a href="reports/2026/07/2026-07-24.html">Open</a></li>
-<li><span>July 23, 2026</span><a href="reports/2026/07/2026-07-23.html">Open</a></li></ul></details></div>
+      <div class="months"><details><summary><strong data-zh="2027年1月">January 2027</strong> <span data-zh="3 期">3 reports</span></summary><ul class="report-list"><li><span data-zh="2027年1月1日 · 第3版">January 1, 2027 - Report 3</span><a href="reports/2027/01/2027-01-01-3.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2027年1月1日 · 第2版">January 1, 2027 - Report 2</span><a href="reports/2027/01/2027-01-01-2.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2027年1月1日">January 1, 2027</span><a href="reports/2027/01/2027-01-01.html" data-zh="阅读（仅英文）">Open</a></li></ul></details>
+<details><summary><strong data-zh="2026年12月">December 2026</strong> <span data-zh="30 期">30 reports</span></summary><ul class="report-list"><li><span data-zh="2026年12月31日">December 31, 2026</span><a href="reports/2026/12/2026-12-31.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月30日">December 30, 2026</span><a href="reports/2026/12/2026-12-30.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月29日">December 29, 2026</span><a href="reports/2026/12/2026-12-29.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月28日">December 28, 2026</span><a href="reports/2026/12/2026-12-28.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月27日">December 27, 2026</span><a href="reports/2026/12/2026-12-27.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月26日">December 26, 2026</span><a href="reports/2026/12/2026-12-26.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月25日">December 25, 2026</span><a href="reports/2026/12/2026-12-25.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月24日">December 24, 2026</span><a href="reports/2026/12/2026-12-24.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月23日">December 23, 2026</span><a href="reports/2026/12/2026-12-23.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月22日">December 22, 2026</span><a href="reports/2026/12/2026-12-22.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月21日">December 21, 2026</span><a href="reports/2026/12/2026-12-21.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月20日">December 20, 2026</span><a href="reports/2026/12/2026-12-20.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月19日">December 19, 2026</span><a href="reports/2026/12/2026-12-19.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月18日">December 18, 2026</span><a href="reports/2026/12/2026-12-18.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月17日">December 17, 2026</span><a href="reports/2026/12/2026-12-17.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月16日">December 16, 2026</span><a href="reports/2026/12/2026-12-16.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月15日">December 15, 2026</span><a href="reports/2026/12/2026-12-15.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月14日">December 14, 2026</span><a href="reports/2026/12/2026-12-14.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月12日">December 12, 2026</span><a href="reports/2026/12/2026-12-12.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月11日">December 11, 2026</span><a href="reports/2026/12/2026-12-11.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月10日">December 10, 2026</span><a href="reports/2026/12/2026-12-10.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月9日">December 9, 2026</span><a href="reports/2026/12/2026-12-09.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月8日">December 8, 2026</span><a href="reports/2026/12/2026-12-08.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月7日">December 7, 2026</span><a href="reports/2026/12/2026-12-07.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月6日">December 6, 2026</span><a href="reports/2026/12/2026-12-06.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月5日">December 5, 2026</span><a href="reports/2026/12/2026-12-05.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月4日">December 4, 2026</span><a href="reports/2026/12/2026-12-04.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月3日">December 3, 2026</span><a href="reports/2026/12/2026-12-03.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月2日">December 2, 2026</span><a href="reports/2026/12/2026-12-02.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年12月1日">December 1, 2026</span><a href="reports/2026/12/2026-12-01.html" data-zh="阅读（仅英文）">Open</a></li></ul></details>
+<details><summary><strong data-zh="2026年11月">November 2026</strong> <span data-zh="25 期">25 reports</span></summary><ul class="report-list"><li><span data-zh="2026年11月28日">November 28, 2026</span><a href="reports/2026/11/2026-11-28.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月27日">November 27, 2026</span><a href="reports/2026/11/2026-11-27.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月26日">November 26, 2026</span><a href="reports/2026/11/2026-11-26.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月25日">November 25, 2026</span><a href="reports/2026/11/2026-11-25.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月24日">November 24, 2026</span><a href="reports/2026/11/2026-11-24.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月23日">November 23, 2026</span><a href="reports/2026/11/2026-11-23.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月22日">November 22, 2026</span><a href="reports/2026/11/2026-11-22.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月21日">November 21, 2026</span><a href="reports/2026/11/2026-11-21.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月20日">November 20, 2026</span><a href="reports/2026/11/2026-11-20.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月19日">November 19, 2026</span><a href="reports/2026/11/2026-11-19.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月18日">November 18, 2026</span><a href="reports/2026/11/2026-11-18.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月16日">November 16, 2026</span><a href="reports/2026/11/2026-11-16.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月15日">November 15, 2026</span><a href="reports/2026/11/2026-11-15.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月13日">November 13, 2026</span><a href="reports/2026/11/2026-11-13.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月12日">November 12, 2026</span><a href="reports/2026/11/2026-11-12.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月11日">November 11, 2026</span><a href="reports/2026/11/2026-11-11.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月10日">November 10, 2026</span><a href="reports/2026/11/2026-11-10.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月9日">November 9, 2026</span><a href="reports/2026/11/2026-11-09.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月7日">November 7, 2026</span><a href="reports/2026/11/2026-11-07.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月6日">November 6, 2026</span><a href="reports/2026/11/2026-11-06.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月5日">November 5, 2026</span><a href="reports/2026/11/2026-11-05.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月4日">November 4, 2026</span><a href="reports/2026/11/2026-11-04.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月3日">November 3, 2026</span><a href="reports/2026/11/2026-11-03.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月2日">November 2, 2026</span><a href="reports/2026/11/2026-11-02.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年11月1日">November 1, 2026</span><a href="reports/2026/11/2026-11-01.html" data-zh="阅读（仅英文）">Open</a></li></ul></details>
+<details><summary><strong data-zh="2026年10月">October 2026</strong> <span data-zh="17 期">17 reports</span></summary><ul class="report-list"><li><span data-zh="2026年10月31日">October 31, 2026</span><a href="reports/2026/10/2026-10-31.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月30日">October 30, 2026</span><a href="reports/2026/10/2026-10-30.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月29日">October 29, 2026</span><a href="reports/2026/10/2026-10-29.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月28日">October 28, 2026</span><a href="reports/2026/10/2026-10-28.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月27日">October 27, 2026</span><a href="reports/2026/10/2026-10-27.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月26日">October 26, 2026</span><a href="reports/2026/10/2026-10-26.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月25日">October 25, 2026</span><a href="reports/2026/10/2026-10-25.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月24日">October 24, 2026</span><a href="reports/2026/10/2026-10-24.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月23日">October 23, 2026</span><a href="reports/2026/10/2026-10-23.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月22日">October 22, 2026</span><a href="reports/2026/10/2026-10-22.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月21日">October 21, 2026</span><a href="reports/2026/10/2026-10-21.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月20日">October 20, 2026</span><a href="reports/2026/10/2026-10-20.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月19日">October 19, 2026</span><a href="reports/2026/10/2026-10-19.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月18日">October 18, 2026</span><a href="reports/2026/10/2026-10-18.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月3日">October 3, 2026</span><a href="reports/2026/10/2026-10-03.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月2日">October 2, 2026</span><a href="reports/2026/10/2026-10-02.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年10月1日">October 1, 2026</span><a href="reports/2026/10/2026-10-01.html" data-zh="阅读（仅英文）">Open</a></li></ul></details>
+<details><summary><strong data-zh="2026年9月">September 2026</strong> <span data-zh="26 期">26 reports</span></summary><ul class="report-list"><li><span data-zh="2026年9月30日">September 30, 2026</span><a href="reports/2026/09/2026-09-30.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月29日">September 29, 2026</span><a href="reports/2026/09/2026-09-29.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月28日">September 28, 2026</span><a href="reports/2026/09/2026-09-28.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月27日">September 27, 2026</span><a href="reports/2026/09/2026-09-27.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月26日">September 26, 2026</span><a href="reports/2026/09/2026-09-26.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月25日">September 25, 2026</span><a href="reports/2026/09/2026-09-25.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月24日">September 24, 2026</span><a href="reports/2026/09/2026-09-24.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月19日">September 19, 2026</span><a href="reports/2026/09/2026-09-19.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月18日">September 18, 2026</span><a href="reports/2026/09/2026-09-18.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月17日">September 17, 2026</span><a href="reports/2026/09/2026-09-17.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月16日">September 16, 2026</span><a href="reports/2026/09/2026-09-16.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月15日">September 15, 2026</span><a href="reports/2026/09/2026-09-15.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月14日">September 14, 2026</span><a href="reports/2026/09/2026-09-14.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月13日">September 13, 2026</span><a href="reports/2026/09/2026-09-13.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月12日">September 12, 2026</span><a href="reports/2026/09/2026-09-12.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月11日">September 11, 2026</span><a href="reports/2026/09/2026-09-11.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月10日">September 10, 2026</span><a href="reports/2026/09/2026-09-10.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月9日">September 9, 2026</span><a href="reports/2026/09/2026-09-09.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月8日">September 8, 2026</span><a href="reports/2026/09/2026-09-08.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月7日">September 7, 2026</span><a href="reports/2026/09/2026-09-07.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月6日">September 6, 2026</span><a href="reports/2026/09/2026-09-06.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月5日">September 5, 2026</span><a href="reports/2026/09/2026-09-05.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月4日">September 4, 2026</span><a href="reports/2026/09/2026-09-04.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月3日">September 3, 2026</span><a href="reports/2026/09/2026-09-03.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月2日">September 2, 2026</span><a href="reports/2026/09/2026-09-02.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年9月1日">September 1, 2026</span><a href="reports/2026/09/2026-09-01.html" data-zh="阅读（仅英文）">Open</a></li></ul></details>
+<details><summary><strong data-zh="2026年8月">August 2026</strong> <span data-zh="31 期">31 reports</span></summary><ul class="report-list"><li><span data-zh="2026年8月31日">August 31, 2026</span><a href="reports/2026/08/2026-08-31.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月30日">August 30, 2026</span><a href="reports/2026/08/2026-08-30.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月29日">August 29, 2026</span><a href="reports/2026/08/2026-08-29.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月28日">August 28, 2026</span><a href="reports/2026/08/2026-08-28.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月27日">August 27, 2026</span><a href="reports/2026/08/2026-08-27.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月26日">August 26, 2026</span><a href="reports/2026/08/2026-08-26.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月25日">August 25, 2026</span><a href="reports/2026/08/2026-08-25.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月24日">August 24, 2026</span><a href="reports/2026/08/2026-08-24.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月23日">August 23, 2026</span><a href="reports/2026/08/2026-08-23.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月22日">August 22, 2026</span><a href="reports/2026/08/2026-08-22.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月21日">August 21, 2026</span><a href="reports/2026/08/2026-08-21.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月20日">August 20, 2026</span><a href="reports/2026/08/2026-08-20.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月19日">August 19, 2026</span><a href="reports/2026/08/2026-08-19.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月18日">August 18, 2026</span><a href="reports/2026/08/2026-08-18.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月17日">August 17, 2026</span><a href="reports/2026/08/2026-08-17.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月16日">August 16, 2026</span><a href="reports/2026/08/2026-08-16.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月15日">August 15, 2026</span><a href="reports/2026/08/2026-08-15.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月14日">August 14, 2026</span><a href="reports/2026/08/2026-08-14.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月13日">August 13, 2026</span><a href="reports/2026/08/2026-08-13.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月12日">August 12, 2026</span><a href="reports/2026/08/2026-08-12.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月11日">August 11, 2026</span><a href="reports/2026/08/2026-08-11.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月10日">August 10, 2026</span><a href="reports/2026/08/2026-08-10.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月9日">August 9, 2026</span><a href="reports/2026/08/2026-08-09.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月8日">August 8, 2026</span><a href="reports/2026/08/2026-08-08.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月7日">August 7, 2026</span><a href="reports/2026/08/2026-08-07.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月6日">August 6, 2026</span><a href="reports/2026/08/2026-08-06.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月5日">August 5, 2026</span><a href="reports/2026/08/2026-08-05.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月4日">August 4, 2026</span><a href="reports/2026/08/2026-08-04.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月3日">August 3, 2026</span><a href="reports/2026/08/2026-08-03.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月2日">August 2, 2026</span><a href="reports/2026/08/2026-08-02.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年8月1日">August 1, 2026</span><a href="reports/2026/08/2026-08-01.html" data-zh="阅读（仅英文）">Open</a></li></ul></details>
+<details><summary><strong data-zh="2026年7月">July 2026</strong> <span data-zh="9 期">9 reports</span></summary><ul class="report-list"><li><span data-zh="2026年7月31日">July 31, 2026</span><a href="reports/2026/07/2026-07-31.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年7月30日">July 30, 2026</span><a href="reports/2026/07/2026-07-30.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年7月29日">July 29, 2026</span><a href="reports/2026/07/2026-07-29.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年7月28日">July 28, 2026</span><a href="reports/2026/07/2026-07-28.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年7月27日">July 27, 2026</span><a href="reports/2026/07/2026-07-27.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年7月26日">July 26, 2026</span><a href="reports/2026/07/2026-07-26.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年7月25日">July 25, 2026</span><a href="reports/2026/07/2026-07-25.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年7月24日">July 24, 2026</span><a href="reports/2026/07/2026-07-24.html" data-zh="阅读（仅英文）">Open</a></li>
+<li><span data-zh="2026年7月23日">July 23, 2026</span><a href="reports/2026/07/2026-07-23.html" data-zh="阅读（仅英文）">Open</a></li></ul></details></div>
     </section>
   </main>
   <script>
-    const reportsByDate = {"2026-07-23": "reports/2026/07/2026-07-23.html", "2026-07-24": "reports/2026/07/2026-07-24.html", "2026-07-25": "reports/2026/07/2026-07-25.html", "2026-07-26": "reports/2026/07/2026-07-26.html", "2026-07-27": "reports/2026/07/2026-07-27.html", "2026-07-28": "reports/2026/07/2026-07-28.html", "2026-07-29": "reports/2026/07/2026-07-29.html", "2026-07-30": "reports/2026/07/2026-07-30.html", "2026-07-31": "reports/2026/07/2026-07-31.html", "2026-08-01": "reports/2026/08/2026-08-01.html", "2026-08-02": "reports/2026/08/2026-08-02.html", "2026-08-03": "reports/2026/08/2026-08-03.html", "2026-08-04": "reports/2026/08/2026-08-04.html", "2026-08-05": "reports/2026/08/2026-08-05.html", "2026-08-06": "reports/2026/08/2026-08-06.html", "2026-08-07": "reports/2026/08/2026-08-07.html", "2026-08-08": "reports/2026/08/2026-08-08.html", "2026-08-09": "reports/2026/08/2026-08-09.html", "2026-08-10": "reports/2026/08/2026-08-10.html", "2026-08-11": "reports/2026/08/2026-08-11.html", "2026-08-12": "reports/2026/08/2026-08-12.html", "2026-08-13": "reports/2026/08/2026-08-13.html", "2026-08-14": "reports/2026/08/2026-08-14.html", "2026-08-15": "reports/2026/08/2026-08-15.html", "2026-08-16": "reports/2026/08/2026-08-16.html", "2026-08-17": "reports/2026/08/2026-08-17.html", "2026-08-18": "reports/2026/08/2026-08-18.html", "2026-08-19": "reports/2026/08/2026-08-19.html", "2026-08-20": "reports/2026/08/2026-08-20.html", "2026-08-21": "reports/2026/08/2026-08-21.html", "2026-08-22": "reports/2026/08/2026-08-22.html", "2026-08-23": "reports/2026/08/2026-08-23.html", "2026-08-24": "reports/2026/08/2026-08-24.html", "2026-08-25": "reports/2026/08/2026-08-25.html", "2026-08-26": "reports/2026/08/2026-08-26.html", "2026-08-27": "reports/2026/08/2026-08-27.html", "2026-08-28": "reports/2026/08/2026-08-28.html", "2026-08-29": "reports/2026/08/2026-08-29.html", "2026-08-30": "reports/2026/08/2026-08-30.html", "2026-08-31": "reports/2026/08/2026-08-31.html", "2026-09-01": "reports/2026/09/2026-09-01.html", "2026-09-02": "reports/2026/09/2026-09-02.html", "2026-09-03": "reports/2026/09/2026-09-03.html", "2026-09-04": "reports/2026/09/2026-09-04.html", "2026-09-05": "reports/2026/09/2026-09-05.html", "2026-09-06": "reports/2026/09/2026-09-06.html", "2026-09-07": "reports/2026/09/2026-09-07.html", "2026-09-08": "reports/2026/09/2026-09-08.html", "2026-09-09": "reports/2026/09/2026-09-09.html", "2026-09-10": "reports/2026/09/2026-09-10.html", "2026-09-11": "reports/2026/09/2026-09-11.html", "2026-09-12": "reports/2026/09/2026-09-12.html", "2026-09-13": "reports/2026/09/2026-09-13.html", "2026-09-14": "reports/2026/09/2026-09-14.html", "2026-09-15": "reports/2026/09/2026-09-15.html", "2026-09-16": "reports/2026/09/2026-09-16.html", "2026-09-17": "reports/2026/09/2026-09-17.html", "2026-09-18": "reports/2026/09/2026-09-18.html", "2026-09-19": "reports/2026/09/2026-09-19.html", "2026-09-24": "reports/2026/09/2026-09-24.html", "2026-09-25": "reports/2026/09/2026-09-25.html", "2026-09-26": "reports/2026/09/2026-09-26.html", "2026-09-27": "reports/2026/09/2026-09-27.html", "2026-09-28": "reports/2026/09/2026-09-28.html", "2026-09-29": "reports/2026/09/2026-09-29.html", "2026-09-30": "reports/2026/09/2026-09-30.html", "2026-10-01": "reports/2026/10/2026-10-01.html", "2026-10-02": "reports/2026/10/2026-10-02.html", "2026-10-03": "reports/2026/10/2026-10-03.html", "2026-10-18": "reports/2026/10/2026-10-18.html", "2026-10-19": "reports/2026/10/2026-10-19.html", "2026-10-20": "reports/2026/10/2026-10-20.html", "2026-10-21": "reports/2026/10/2026-10-21.html", "2026-10-22": "reports/2026/10/2026-10-22.html", "2026-10-23": "reports/2026/10/2026-10-23.html", "2026-10-24": "reports/2026/10/2026-10-24.html", "2026-10-25": "reports/2026/10/2026-10-25.html", "2026-10-26": "reports/2026/10/2026-10-26.html", "2026-10-27": "reports/2026/10/2026-10-27.html", "2026-10-28": "reports/2026/10/2026-10-28.html", "2026-10-29": "reports/2026/10/2026-10-29.html", "2026-10-30": "reports/2026/10/2026-10-30.html", "2026-10-31": "reports/2026/10/2026-10-31.html", "2026-11-01": "reports/2026/11/2026-11-01.html", "2026-11-02": "reports/2026/11/2026-11-02.html", "2026-11-03": "reports/2026/11/2026-11-03.html", "2026-11-04": "reports/2026/11/2026-11-04.html", "2026-11-05": "reports/2026/11/2026-11-05.html", "2026-11-06": "reports/2026/11/2026-11-06.html", "2026-11-07": "reports/2026/11/2026-11-07.html", "2026-11-09": "reports/2026/11/2026-11-09.html", "2026-11-10": "reports/2026/11/2026-11-10.html", "2026-11-11": "reports/2026/11/2026-11-11.html", "2026-11-12": "reports/2026/11/2026-11-12.html", "2026-11-13": "reports/2026/11/2026-11-13.html", "2026-11-15": "reports/2026/11/2026-11-15.html", "2026-11-16": "reports/2026/11/2026-11-16.html", "2026-11-18": "reports/2026/11/2026-11-18.html", "2026-11-19": "reports/2026/11/2026-11-19.html", "2026-11-20": "reports/2026/11/2026-11-20.html", "2026-11-21": "reports/2026/11/2026-11-21.html", "2026-11-22": "reports/2026/11/2026-11-22.html", "2026-11-23": "reports/2026/11/2026-11-23.html", "2026-11-24": "reports/2026/11/2026-11-24.html", "2026-11-25": "reports/2026/11/2026-11-25.html", "2026-11-26": "reports/2026/11/2026-11-26.html", "2026-11-27": "reports/2026/11/2026-11-27.html", "2026-11-28": "reports/2026/11/2026-11-28.html", "2026-12-01": "reports/2026/12/2026-12-01.html", "2026-12-02": "reports/2026/12/2026-12-02.html", "2026-12-03": "reports/2026/12/2026-12-03.html", "2026-12-04": "reports/2026/12/2026-12-04.html", "2026-12-05": "reports/2026/12/2026-12-05.html", "2026-12-06": "reports/2026/12/2026-12-06.html", "2026-12-07": "reports/2026/12/2026-12-07.html", "2026-12-08": "reports/2026/12/2026-12-08.html", "2026-12-09": "reports/2026/12/2026-12-09.html", "2026-12-10": "reports/2026/12/2026-12-10.html", "2026-12-11": "reports/2026/12/2026-12-11.html", "2026-12-12": "reports/2026/12/2026-12-12.html", "2026-12-14": "reports/2026/12/2026-12-14.html", "2026-12-15": "reports/2026/12/2026-12-15.html", "2026-12-16": "reports/2026/12/2026-12-16.html", "2026-12-17": "reports/2026/12/2026-12-17.html", "2026-12-18": "reports/2026/12/2026-12-18.html", "2026-12-19": "reports/2026/12/2026-12-19.html", "2026-12-20": "reports/2026/12/2026-12-20.html", "2026-12-21": "reports/2026/12/2026-12-21.html", "2026-12-22": "reports/2026/12/2026-12-22.html", "2026-12-23": "reports/2026/12/2026-12-23.html", "2026-12-24": "reports/2026/12/2026-12-24.html", "2026-12-25": "reports/2026/12/2026-12-25.html", "2026-12-26": "reports/2026/12/2026-12-26.html", "2026-12-27": "reports/2026/12/2026-12-27.html", "2026-12-28": "reports/2026/12/2026-12-28.html", "2026-12-29": "reports/2026/12/2026-12-29.html", "2026-12-30": "reports/2026/12/2026-12-30.html", "2026-12-31": "reports/2026/12/2026-12-31.html", "2027-01-01": "reports/2027/01/2027-01-01-2.html"};
+    const reportsByDate = {"2026-07-23": "reports/2026/07/2026-07-23.html", "2026-07-24": "reports/2026/07/2026-07-24.html", "2026-07-25": "reports/2026/07/2026-07-25.html", "2026-07-26": "reports/2026/07/2026-07-26.html", "2026-07-27": "reports/2026/07/2026-07-27.html", "2026-07-28": "reports/2026/07/2026-07-28.html", "2026-07-29": "reports/2026/07/2026-07-29.html", "2026-07-30": "reports/2026/07/2026-07-30.html", "2026-07-31": "reports/2026/07/2026-07-31.html", "2026-08-01": "reports/2026/08/2026-08-01.html", "2026-08-02": "reports/2026/08/2026-08-02.html", "2026-08-03": "reports/2026/08/2026-08-03.html", "2026-08-04": "reports/2026/08/2026-08-04.html", "2026-08-05": "reports/2026/08/2026-08-05.html", "2026-08-06": "reports/2026/08/2026-08-06.html", "2026-08-07": "reports/2026/08/2026-08-07.html", "2026-08-08": "reports/2026/08/2026-08-08.html", "2026-08-09": "reports/2026/08/2026-08-09.html", "2026-08-10": "reports/2026/08/2026-08-10.html", "2026-08-11": "reports/2026/08/2026-08-11.html", "2026-08-12": "reports/2026/08/2026-08-12.html", "2026-08-13": "reports/2026/08/2026-08-13.html", "2026-08-14": "reports/2026/08/2026-08-14.html", "2026-08-15": "reports/2026/08/2026-08-15.html", "2026-08-16": "reports/2026/08/2026-08-16.html", "2026-08-17": "reports/2026/08/2026-08-17.html", "2026-08-18": "reports/2026/08/2026-08-18.html", "2026-08-19": "reports/2026/08/2026-08-19.html", "2026-08-20": "reports/2026/08/2026-08-20.html", "2026-08-21": "reports/2026/08/2026-08-21.html", "2026-08-22": "reports/2026/08/2026-08-22.html", "2026-08-23": "reports/2026/08/2026-08-23.html", "2026-08-24": "reports/2026/08/2026-08-24.html", "2026-08-25": "reports/2026/08/2026-08-25.html", "2026-08-26": "reports/2026/08/2026-08-26.html", "2026-08-27": "reports/2026/08/2026-08-27.html", "2026-08-28": "reports/2026/08/2026-08-28.html", "2026-08-29": "reports/2026/08/2026-08-29.html", "2026-08-30": "reports/2026/08/2026-08-30.html", "2026-08-31": "reports/2026/08/2026-08-31.html", "2026-09-01": "reports/2026/09/2026-09-01.html", "2026-09-02": "reports/2026/09/2026-09-02.html", "2026-09-03": "reports/2026/09/2026-09-03.html", "2026-09-04": "reports/2026/09/2026-09-04.html", "2026-09-05": "reports/2026/09/2026-09-05.html", "2026-09-06": "reports/2026/09/2026-09-06.html", "2026-09-07": "reports/2026/09/2026-09-07.html", "2026-09-08": "reports/2026/09/2026-09-08.html", "2026-09-09": "reports/2026/09/2026-09-09.html", "2026-09-10": "reports/2026/09/2026-09-10.html", "2026-09-11": "reports/2026/09/2026-09-11.html", "2026-09-12": "reports/2026/09/2026-09-12.html", "2026-09-13": "reports/2026/09/2026-09-13.html", "2026-09-14": "reports/2026/09/2026-09-14.html", "2026-09-15": "reports/2026/09/2026-09-15.html", "2026-09-16": "reports/2026/09/2026-09-16.html", "2026-09-17": "reports/2026/09/2026-09-17.html", "2026-09-18": "reports/2026/09/2026-09-18.html", "2026-09-19": "reports/2026/09/2026-09-19.html", "2026-09-24": "reports/2026/09/2026-09-24.html", "2026-09-25": "reports/2026/09/2026-09-25.html", "2026-09-26": "reports/2026/09/2026-09-26.html", "2026-09-27": "reports/2026/09/2026-09-27.html", "2026-09-28": "reports/2026/09/2026-09-28.html", "2026-09-29": "reports/2026/09/2026-09-29.html", "2026-09-30": "reports/2026/09/2026-09-30.html", "2026-10-01": "reports/2026/10/2026-10-01.html", "2026-10-02": "reports/2026/10/2026-10-02.html", "2026-10-03": "reports/2026/10/2026-10-03.html", "2026-10-18": "reports/2026/10/2026-10-18.html", "2026-10-19": "reports/2026/10/2026-10-19.html", "2026-10-20": "reports/2026/10/2026-10-20.html", "2026-10-21": "reports/2026/10/2026-10-21.html", "2026-10-22": "reports/2026/10/2026-10-22.html", "2026-10-23": "reports/2026/10/2026-10-23.html", "2026-10-24": "reports/2026/10/2026-10-24.html", "2026-10-25": "reports/2026/10/2026-10-25.html", "2026-10-26": "reports/2026/10/2026-10-26.html", "2026-10-27": "reports/2026/10/2026-10-27.html", "2026-10-28": "reports/2026/10/2026-10-28.html", "2026-10-29": "reports/2026/10/2026-10-29.html", "2026-10-30": "reports/2026/10/2026-10-30.html", "2026-10-31": "reports/2026/10/2026-10-31.html", "2026-11-01": "reports/2026/11/2026-11-01.html", "2026-11-02": "reports/2026/11/2026-11-02.html", "2026-11-03": "reports/2026/11/2026-11-03.html", "2026-11-04": "reports/2026/11/2026-11-04.html", "2026-11-05": "reports/2026/11/2026-11-05.html", "2026-11-06": "reports/2026/11/2026-11-06.html", "2026-11-07": "reports/2026/11/2026-11-07.html", "2026-11-09": "reports/2026/11/2026-11-09.html", "2026-11-10": "reports/2026/11/2026-11-10.html", "2026-11-11": "reports/2026/11/2026-11-11.html", "2026-11-12": "reports/2026/11/2026-11-12.html", "2026-11-13": "reports/2026/11/2026-11-13.html", "2026-11-15": "reports/2026/11/2026-11-15.html", "2026-11-16": "reports/2026/11/2026-11-16.html", "2026-11-18": "reports/2026/11/2026-11-18.html", "2026-11-19": "reports/2026/11/2026-11-19.html", "2026-11-20": "reports/2026/11/2026-11-20.html", "2026-11-21": "reports/2026/11/2026-11-21.html", "2026-11-22": "reports/2026/11/2026-11-22.html", "2026-11-23": "reports/2026/11/2026-11-23.html", "2026-11-24": "reports/2026/11/2026-11-24.html", "2026-11-25": "reports/2026/11/2026-11-25.html", "2026-11-26": "reports/2026/11/2026-11-26.html", "2026-11-27": "reports/2026/11/2026-11-27.html", "2026-11-28": "reports/2026/11/2026-11-28.html", "2026-12-01": "reports/2026/12/2026-12-01.html", "2026-12-02": "reports/2026/12/2026-12-02.html", "2026-12-03": "reports/2026/12/2026-12-03.html", "2026-12-04": "reports/2026/12/2026-12-04.html", "2026-12-05": "reports/2026/12/2026-12-05.html", "2026-12-06": "reports/2026/12/2026-12-06.html", "2026-12-07": "reports/2026/12/2026-12-07.html", "2026-12-08": "reports/2026/12/2026-12-08.html", "2026-12-09": "reports/2026/12/2026-12-09.html", "2026-12-10": "reports/2026/12/2026-12-10.html", "2026-12-11": "reports/2026/12/2026-12-11.html", "2026-12-12": "reports/2026/12/2026-12-12.html", "2026-12-14": "reports/2026/12/2026-12-14.html", "2026-12-15": "reports/2026/12/2026-12-15.html", "2026-12-16": "reports/2026/12/2026-12-16.html", "2026-12-17": "reports/2026/12/2026-12-17.html", "2026-12-18": "reports/2026/12/2026-12-18.html", "2026-12-19": "reports/2026/12/2026-12-19.html", "2026-12-20": "reports/2026/12/2026-12-20.html", "2026-12-21": "reports/2026/12/2026-12-21.html", "2026-12-22": "reports/2026/12/2026-12-22.html", "2026-12-23": "reports/2026/12/2026-12-23.html", "2026-12-24": "reports/2026/12/2026-12-24.html", "2026-12-25": "reports/2026/12/2026-12-25.html", "2026-12-26": "reports/2026/12/2026-12-26.html", "2026-12-27": "reports/2026/12/2026-12-27.html", "2026-12-28": "reports/2026/12/2026-12-28.html", "2026-12-29": "reports/2026/12/2026-12-29.html", "2026-12-30": "reports/2026/12/2026-12-30.html", "2026-12-31": "reports/2026/12/2026-12-31.html", "2027-01-01": "reports/2027/01/2027-01-01-3.html"};
     const form = document.getElementById('date-jump');
     const input = document.getElementById('report-date');
-    const status = document.getElementById('jump-status');
+    const jumpStatus = document.getElementById('jump-status');
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const target = reportsByDate[input.value];
-      if (target) { window.location.href = target; return; }
-      status.textContent = 'No report is available for that date.';
+      const chinese = document.documentElement.lang === 'zh-CN';
+      if (target) {
+        const link = document.querySelector('.report-list a[href^="' + target + '"]');
+        window.location.href = link ? link.href : target;
+        return;
+      }
+      jumpStatus.textContent = chinese ? jumpStatus.dataset.missingZh : jumpStatus.dataset.missingEn;
     });
+    
+(() => {
+  const root = document.documentElement;
+  const control = document.querySelector('.edition-language');
+  const buttons = control.querySelectorAll('button');
+  const text = Array.from(document.querySelectorAll('[data-zh]'),
+    node => [node, Array.from(node.childNodes)]);
+  const attrs = ['aria-label', 'placeholder'].flatMap(name => {
+    const data = name === 'aria-label' ? 'data-zh-aria' : 'data-zh-placeholder';
+    return Array.from(document.querySelectorAll('[' + data + ']'),
+      node => [node, name, node.getAttribute(name), node.getAttribute(data)]);
+  });
+  const links = Array.from(document.querySelectorAll('a[data-bilingual]'),
+    link => [link, link.getAttribute('href')]);
+  const search = document.getElementById('textFilter');
+  const queries = {en: '', 'zh-CN': ''};
+  function selectLanguage(lang) {
+    if (lang === root.lang) return;
+    const chinese = lang === 'zh-CN';
+    if (search) queries[root.lang] = search.value;
+    root.lang = lang;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.lang === lang));
+    for (const [node, original] of text) {
+      if (chinese) node.textContent = node.dataset.zh;
+      else node.replaceChildren(...original);
+    }
+    for (const [node, name, en, zh] of attrs) node.setAttribute(name, chinese ? zh : en);
+    for (const [link, path] of links) link.setAttribute('href', path + (chinese ? '?lang=zh-CN' : ''));
+    if (search) {
+      search.value = queries[lang];
+      search.dispatchEvent(new Event('input'));
+    }
+    const status = document.getElementById('jump-status');
+    if (status && status.textContent) status.textContent = chinese ? status.dataset.missingZh : status.dataset.missingEn;
+  }
+  for (const button of buttons) button.addEventListener('click', () => {
+    selectLanguage(button.lang);
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      const url = new URL(location.href);
+      if (button.lang === 'zh-CN') url.searchParams.set('lang', button.lang);
+      else url.searchParams.delete('lang');
+      history.replaceState(history.state, '', url);
+    }
+  });
+  control.hidden = false;
+  if (new URLSearchParams(location.search).get('lang') === 'zh-CN') selectLanguage('zh-CN');
+})();
+
   </script>
 </body>
 </html>
