@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily News and Science Report - 2027-01-02</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d252c;
+      --muted: #60717f;
+      --line: #d9e2e8;
+      --surface: #f7f9fb;
+      --accent: #245c73;
+      --badge: #e8f2f4;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.5;
+    }
+    header {
+      padding: 24px clamp(16px, 5vw, 56px);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 40px);
+      letter-spacing: 0;
+    }
+    main {
+      padding: 20px clamp(16px, 5vw, 56px) 48px;
+    }
+    section.report-section {
+      margin: 24px 0 34px;
+    }
+    section.report-section h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .story-group {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+    .related-stories {
+      margin-left: 16px;
+    }
+    .related-stories > h3 {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    select, input {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 10px;
+      background: white;
+    }
+    details.story {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    details.story:last-of-type {
+      border-bottom: 1px solid var(--line);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--badge);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .source-list a {
+      display: inline-block;
+      margin: 0 10px 6px 0;
+      color: var(--accent);
+    }
+    .field-label {
+      margin-top: 12px;
+      font-weight: 700;
+    }
+    .story-body {
+      max-width: 78ch;
+    }
+    .story-body .standfirst {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .story-body h3 {
+      margin: 20px 0 6px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .story-body p {
+      margin: 0 0 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-top: 1px solid var(--line);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily News and Science Report - 2027-01-02</h1>
+  </header>
+  <main>
+    <div class="toolbar" aria-label="Report filters">
+      <label>Section <select id="sectionFilter"><option value="">All sections</option><option value="global_front_page">Global Front Page</option><option value="global_south_and_exploited">Global South And Exploited</option><option value="china_domestic">China Domestic</option><option value="politics_and_power">Politics And Power</option><option value="economy_and_business">Economy And Business</option><option value="technology_and_ai_society">Technology And Ai Society</option><option value="automotive">Automobiles and electric vehicles</option><option value="science_cs_ai">Science Cs Ai</option><option value="science_general">Science General</option></select></label>
+      <label>Source <select id="sourceFilter"><option value="">All sources</option><option value="guardian">The Guardian</option><option value="reuters">Reuters</option><option value="afp">Agence France-Presse</option><option value="nyt">The New York Times</option><option value="bbc">BBC News</option><option value="xinhua_en">Xinhua News Agency</option><option value="scmp">South China Morning Post</option><option value="cnn">CNN</option><option value="politico">POLITICO</option><option value="axios">Axios</option><option value="atlantic">The Atlantic</option><option value="el_pais">El País</option><option value="economist">The Economist</option><option value="al_jazeera_en">Al Jazeera English</option><option value="le_monde">Le Monde</option><option value="indian_express">The Indian Express</option><option value="dawn">Dawn</option><option value="daily_star_bangladesh">The Daily Star Bangladesh</option><option value="cna">CNA</option><option value="straits_times">The Straits Times</option><option value="nikkei_asia">Nikkei Asia</option><option value="yonhap">Yonhap News Agency</option><option value="korea_herald">The Korea Herald</option><option value="bangkok_post">Bangkok Post</option><option value="rappler">Rappler</option><option value="jakarta_post">The Jakarta Post</option><option value="kompas">Kompas</option><option value="tempo">Tempo English</option><option value="peoples_daily_en">People&#x27;s Daily English</option><option value="daily_maverick">Daily Maverick</option><option value="mail_guardian">Mail &amp; Guardian</option><option value="nation_africa">Nation Africa</option><option value="premium_times">Premium Times</option><option value="vanguard_ng">Vanguard Nigeria</option><option value="middle_east_eye">Middle East Eye</option><option value="al_monitor">Al-Monitor</option><option value="haaretz_news">Haaretz news sections</option><option value="agencia_brasil">Agencia Brasil</option><option value="folha">Folha de S.Paulo</option><option value="la_jornada">La Jornada</option><option value="pagina_12">Pagina/12</option><option value="el_universal_mx">El Universal Mexico</option><option value="telesur_en">Telesur English</option><option value="project_syndicate">Project Syndicate</option><option value="global_voices">Global Voices</option><option value="reliefweb">ReliefWeb</option><option value="ocha">UN OCHA updates</option><option value="arxiv">arXiv</option><option value="semantic_scholar">Semantic Scholar</option><option value="openalex">OpenAlex</option><option value="nature">Nature</option><option value="science_aaas">Science/AAAS</option><option value="sciencedaily">ScienceDaily</option><option value="carnewschina">CarNewsChina</option><option value="eletric_vehicles">EV (Eletric Vehicles)</option><option value="laborinfo">工劳网</option><option value="electrive">electrive</option><option value="nordic_labour_journal">Nordic Labour Journal</option><option value="indian_psu">Indian PSU</option><option value="opendemocracy">openDemocracy</option><option value="africanews">Africanews</option></select></label>
+      <label>Text <input id="textFilter" type="search" placeholder="Filter stories"></label>
+    </div>
+    <section id="stories">
+      
+<section class="report-section" data-section="global_front_page">
+  <h2>Global Front Page</h2>
+  
+<details class="story" data-cluster-id="cluster-0056" data-section="global_front_page" data-original-section="global_front_page" data-sources="bbc,cnn">
+  <summary>Kashmir villagers tell BBC they dug for avalanche survivors for days</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Villagers in Indian-administered Kashmir spent four days searching for avalanche survivors before authorities learned of the disaster, as heavy snow, blocked roads and failed mobile networks cut off the affected settlement. The delay left residents leading the first rescue efforts while families struggled to learn who had survived.</p>
+<p>Residents said the avalanche struck GG Sheikh village in the Gurez Valley on 27 December. Abdul Qayoom, from nearby Hussangam, described seeing snow and ice descend before dawn; after reaching the buried village, he and others heard people calling for help and dug with bare hands and a few shovels. They pulled people out, gave them hot water and blankets, and moved them to accessible buildings for shelter.</p>
+<p>Qayoom said villagers recruited more helpers when they realized they needed additional hands. He said more than 50 people joined the effort, and he and other residents travelled between Hussangam and GG Sheikh for two days. Another resident, Farooq Ahmad, joined on 29 December. Local medical teams and rescuers gave first aid to injured people.</p>
+<p>Accounts of the toll differed. Police said on Friday that 72 people had died in avalanches across the region, including 47 in GG Sheikh; the BBC account also put the official death toll at 40 and said ten people remained missing. Separately, federal minister Jitendra Singh said at least 65 people were feared dead, while Chief Minister Omar Abdullah said about 30 bodies had been recovered and 25 to 28 people were missing. Abdullah said the final toll would not be known until recovery work was complete.</p>
+<p>Authorities were alerted on Thursday after Qayoom reached a mobile signal and contacted a local lawmaker. The Indian army later said it had reopened a road toward the village; more than 100 people had been evacuated, and the air force was airlifting people to safety. For Lateef Ahmad, a student away from home, the search remained personal: he had been unable to contact his parents and sister for three days and had lost other relatives.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Kashmir villagers tell BBC they dug for avalanche survivors for days">Lead · BBC #1</a><a href="https://www.cnn.com/2027/01/01/asia/avalanche-kashmir-search-survivors-intl" target="_blank" rel="noopener noreferrer" title="CNN / Rescuers search for survivors after avalanche buries village in Kashmir, killing at least 65">Supporting · CNN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0007" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_jazeera_en">
+  <summary>Rescues continue as 72 die in two avalanches in Indian-administered Kashmir</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Rescue teams were searching for survivors after two avalanches in Indian-administered Kashmir killed a reported 72 people. In Abdulahan village, Bandipora district, officials said 13 people died and one was missing; police later said all 13 bodies had been recovered. The second avalanche struck nearby Gund Gul Sheikh, where authorities reported at least 59 deaths. Federal minister Jitendra Singh had said on Thursday that at least 65 people were feared dead there. Police said ten people remained missing across the response and 120 civilians had been evacuated.</p>
+<p>The exact date of the Abdulahan avalanche is unknown; police said the village had been out of contact since December 26. Chief Minister Omar Abdullah said authorities had been unable to reach it for days. Army teams and residents of neighbouring villages joined the search. Police said operations had halted for the day on Friday as agencies evacuated stranded residents and provided relief. The local weather bureau reported that snow and rain in the region exceeded 37 centimetres, the largest such total in 56 years; snow, landslides and avalanches had cut off access to remote communities.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2027/1/1/rescues-continue-as-72-die-in-two-avalanches-in-indian-administered-kashmir?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Rescues continue as 72 die in two avalanches in Indian-administered Kashmir">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0010" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_jazeera_en,el_pais,folha,scmp">
+  <summary>U.S. moves military equipment for possible new attack on Cuba, newspaper says</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The United States is moving military equipment in preparation for a possible second attack on Cuba, but President Donald Trump has not authorized one; the reported preparations come as Cubans face heightened security and fears of another offensive after a recent U.S. strike.</p>
+<p>U.S. officials interviewed by <em>The Wall Street Journal</em> said the equipment was being moved in case Trump approves another operation. He had not made that decision, and officials had not settled on possible targets or timing, according to the account reported by Folha de S.Paulo.</p>
+<p>The Pentagon has also directed the military to revise contingency plans for a potential Cuban response targeting U.S. facilities in the region. This shift supplements the December dispatch of hundreds of Marines and special operations personnel to Guantánamo and locations close to the island.</p>
+<p>Folha reported that Cubans entered 2027 on alert, with heightened security, and that Havana was tense amid fears of another U.S. offensive. It also reported, citing <em>The Washington Post</em>, that Cuban forces placed soldiers and armored vehicles at strategic points in the city.</p>
+<p>The buildup follows the U.S. attack on a naval shipyard and military facility in Havana on December 28. Trump said the strike targeted a Cuban drone and missile program that threatened the United States; Cuba rejected Washington’s allegation and said its drones were defensive.</p>
+<p>A U.S. intelligence assessment sent to Congress described Cuban efforts to develop drones and obtain foreign components and technical support, including from China and possibly Russia. The assessment did not identify an imminent Cuban threat before the U.S. operation, while warning that Havana could consider actions against U.S. interests if it believed its government’s stability was endangered.</p></div>
+  <div class="source-list"><a href="https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mundo/2027/01/eua-deslocam-equipamentos-militares-para-possivel-novo-ataque-a-cuba-diz-jornal.shtml" target="_blank" rel="noopener noreferrer" title="Folha de S.Paulo / U.S. moves military equipment for possible new attack on Cuba, newspaper says">Lead · Folha de S.Paulo #1</a><a href="https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Cuba relying on China to develop drones, US intel assessment claims">Supporting · AJ #1</a><a href="https://elpais.com/us/2027-01-01/cuba-amplio-su-programa-de-drones-tras-la-captura-de-maduro-dicen-jefes-de-inteligencia-sin-dar-pruebas-de-un-ataque-inminente.html" target="_blank" rel="noopener noreferrer" title="El País / Cuba expanded its drone program after Maduro’s capture, intelligence chiefs say, without evidence of an imminent attack">Supporting · El Pais #1</a><a href="https://www.scmp.com/news/world/americas/article/3380098/cuba-and-nicaragua-depending-china-drone-systems-us-intelligence-says" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Cuba and Nicaragua depending on China for drone systems, US intelligence says">Supporting · SCMP #1</a><a href="https://www.scmp.com/news/china/diplomacy/article/3380078/china-keep-energy-aid-cuba-aftermath-us-air-strikes" target="_blank" rel="noopener noreferrer" title="South China Morning Post / China to keep up energy aid to Cuba in aftermath of US air strikes">Supporting · SCMP #2</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0201" data-section="global_front_page" data-original-section="global_front_page" data-sources="telesur_en">
+  <summary>El Salvador Closes 2026 With 93,900 Detentions Under State of Exception</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">El Salvador’s state of exception had produced 93,900 detentions by the latest extension approved on December 23, including at least 3,056 during 2026, according to official figures cited in the account. Security authorities recorded 90,844 arrests at the end of 2025. The measure, introduced in late March 2022 after a weekend of more than 80 gang-attributed homicides, suspends constitutional guarantees and is renewed monthly by the Legislative Assembly.</p>
+<p>Legislative figures show at least 15,066 people accused of gang membership were convicted during the period, mostly in collective trials. Human rights organizations have documented more than 6,400 complaints alleging violations of fundamental guarantees and more than 500 deaths in state-security custody with alleged signs of violence. The account also says 60,000 people were detained without gang links.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/el-salvador-closes-2026-with-93900-detentions-under-state-of-exception" target="_blank" rel="noopener noreferrer" title="Telesur English / El Salvador Closes 2026 With 93,900 Detentions Under State of Exception">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0202" data-section="global_front_page" data-original-section="global_front_page" data-sources="telesur_en">
+  <summary>Brazil Storms Affect Over 881,000 in Rio Grande do Sul</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Severe storms have affected more than 881,000 people in Rio Grande do Sul, southern Brazil, since December 30, leaving two dead and at least 17 injured, according to local media. Windstorms, torrential rain, floods, flash floods and landslides struck the region. Porto Alegre bore the heaviest impact, with about 600,000 residents affected—nearly 70% of the state total. The ten most damaged localities together accounted for 772,274 people, close to 87% of that total.</p>
+<p>Official records listed 443 people forced from their homes, 21 residences destroyed and 2,288 dwellings damaged. Roofs were partly lost on 1,593 buildings, while 272 properties flooded. At the storm&#x27;s peak, electricity service was cut to over one million consumer units, and crews have been working to restore it as blocked routes and continued rain hamper repairs. Authorities declared a state of emergency to speed assistance and restoration, and forecasts warned of more rain that could renew flooding in already saturated areas.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/brazil-storms-affect-over-881000" target="_blank" rel="noopener noreferrer" title="Telesur English / Brazil Storms Affect Over 881,000 in Rio Grande do Sul">TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0066" data-section="global_front_page" data-original-section="global_front_page" data-sources="bbc,cnn,el_pais">
+  <summary>Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Israeli air strikes and artillery killed 20 Palestinians across Gaza as 2027 began, according to medical sources, including seven members of one family killed in a Gaza City home; the attacks came amid near-daily strikes despite a ceasefire.</p>
+<p>Gaza’s health ministry reported deaths of 10 people in the central Strip, plus eight in the north and two in the south. Relatives said the seven killed in the Gaza City home included two children, aged five and 14, and a 37-year-old woman. Al-Shifa Hospital said it received seven bodies from the strike.</p>
+<p>The Palestinian Medical Relief Society said the dead included ambulance driver Walid al-Khalili, his wife, their two children, his father and two brothers. The organization called the strike a violation of international humanitarian law and said medical teams across Gaza faced grave dangers.</p>
+<p>The health ministry attributed two deaths to an attack in Deir al-Balah and three more to a strike on a Coastal Municipalities Water Utility vehicle in central Gaza. One person was killed close to Anwar Aziz Square in Jabalia refugee camp, and another died in a separate vehicle strike targeting the son of Deir al-Balah’s mayor. Gaza’s Civil Defence spokesman said rescue teams could not reach the Gaza City family’s home for several hours because of the bombardment.</p>
+<p>The Israeli military described more than five people as militants and said it had targeted them, including a sniper it said had entered Israel during the Hamas-led 7 October 2023 attacks; it identified five of the dead as members of Hamas’s military wing. El País reported that attacks continued daily after Israel’s new government took office, despite a ceasefire in force in Gaza since October 2025.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say">Lead · BBC #1</a><a href="https://www.cnn.com/2027/01/01/middleeast/gaza-eisenkot-new-year-intl" target="_blank" rel="noopener noreferrer" title="CNN / Israeli strikes kill at least 20 in Gaza in highest daily toll since Eisenkot took office, health officials say">Supporting · CNN #1</a><a href="https://elpais.com/internacional/2027-01-01/al-menos-nueve-gazaties-entre-ellos-un-nino-mueren-en-un-bombardeo-israeli.html" target="_blank" rel="noopener noreferrer" title="El País / Several Israeli attacks kill at least 20 Gazans, including seven members of the same family">Supporting · El Pais #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0078" data-section="global_front_page" data-original-section="global_front_page" data-sources="cnn,el_pais,telesur_en">
+  <summary>Colombia: De la Espriella announces a bombing against the Conquering Self-Defense Forces of the Sierra Nevada that leaves at least “31 narcoterrorists dead” in La Guajira</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">major supplement</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A Colombian military bombing targeting the Conquering Self-Defense Forces of the Sierra Nevada (ACSN) in La Guajira left President Abelardo de la Espriella claiming 31 dead, two captured and 26 long guns seized. The operation’s reported toll raises the stakes of his campaign against armed groups in the country’s far north.</p>
+<p>De la Espriella said the strike took place at 1:30 a.m. on January 1. He first reported about 29 casualties, then later gave the tally of 31 deaths, two captures and 26 weapons seized. He named the operation “Elías” and presented it as a major military success. The figures are his account of the operation.</p>
+<p>The target, the ACSN, is a paramilitary-origin armed group concentrated in La Guajira and neighboring Magdalena. It controls tourist corridors in both departments, according to El País. Its peace negotiations with the government of Gustavo Petro collapsed in 2025; they formally ended after De la Espriella took office in August. The president has made the group a focus of military action, including earlier operations against its members in September.</p>
+<h3>A separate bombing in Pamplona</h3>
+<p>During the same early-morning hours, bombs exploded at a military battalion in Pamplona, Norte de Santander. Two civilians—a girl and an elderly woman—were killed. The Army attributed that attack to the National Liberation Army (ELN). De la Espriella said three civilians and one service member were wounded; Telesur reported four injured. The Pamplona attack was separate from the La Guajira strike, but formed part of the violence cited by the president as he pledged to pursue those responsible.</p></div>
+  <div class="source-list"><a href="https://elpais.com/america-colombia/2027-01-01/de-la-espriella-anuncia-un-bombardeo-contra-las-autodefensas-conquistadoras-de-la-sierra-nevada-que-deja-aproximadamente-29-bajas.html" target="_blank" rel="noopener noreferrer" title="El País / De la Espriella announces a bombing against the Conquering Self-Defense Forces of the Sierra Nevada that leaves at least “31 narcoterrorists dead” in La Guajira">Lead · El Pais #1</a><a href="https://www.cnn.com/2027/01/01/americas/colombia-strike-armed-group-latam-intl" target="_blank" rel="noopener noreferrer" title="CNN / 29 dead or wounded as Colombia strikes ‘narco-terrorist’ targets, president says">Supporting · CNN #1</a><a href="https://www.telesurenglish.net/at-least-two-killed-in-colombias-first-reported-bomb-attack-of-2027" target="_blank" rel="noopener noreferrer" title="Telesur English / At Least Two Killed in Colombia’s First Reported Bomb Attack of 2027">Supporting · TE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0120" data-section="global_front_page" data-original-section="global_front_page" data-sources="middle_east_eye">
+  <summary>Somalia warns of humanitarian crisis after Trump bans US remittances to the country</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Somalia’s embassy in Washington is seeking diplomatic action after President Donald Trump signed an order banning remittances from the United States, warning that disrupted family transfers could deepen hardship as millions are projected to face severe food insecurity.</p>
+<p>Trump signed the order on Wednesday. In a statement the following day, the embassy said it would pursue diplomatic channels and called for safeguards for family remittances and immediate consultations with Somali authorities. It argued that measures addressing financial crime should not penalize law-abiding people. The embassy said families rely on these transfers for food, shelter, health care and education.</p>
+<p>Somalia’s Central Bank reported in 2025 that global remittances accounted for about 46 percent of the country’s total inflows, with more than $3.1 billion flowing into the economy last year. The amount sent specifically from the United States is not known. The embassy warned that any disruption could worsen conditions while more than five million Somalis are projected to face crisis-level food insecurity, humanitarian assistance is declining and Ramadan is approaching.</p>
+<h3>The order’s stated rationale and the risks to families</h3>
+<p>The order refers to earlier US emergency declarations concerning al-Shabaab and the risk of terrorist financing linked to economic activity in Somalia. Somalia’s government called for targeted measures and consultations. The article also reported that Trump had called Somalis “terrorists” and “scammers” in a social media post, without providing evidence for claims behind the blanket ban.</p>
+<p>Somalia’s banking system is not linked to international financial institutions, and Oxfam says Somali money-transfer operators carry funds to communities across the country, including insecure areas. The account suggests transfers from the US could move underground rather than stop, but gives no estimate of how much might continue.</p>
+<p>Separately, Somali MP Abdillahi Hashi Abib said he had raised concerns about financial misconduct with parliament and President Hassan Sheikh Mohamud, but no investigation followed. He urged Washington to investigate officials and protect family remittances and humanitarian assistance.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/somalia-warns-humanitarian-crisis-after-trump-bans-us-remittances-country" target="_blank" rel="noopener noreferrer" title="Middle East Eye / Somalia warns of humanitarian crisis after Trump bans US remittances to the country">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0045" data-section="global_front_page" data-original-section="global_front_page" data-sources="axios,bbc">
+  <summary>Burnham urged alternative to Iran strikes in Trump call, No 10 says</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">British Prime Minister Andy Burnham urged Donald Trump to consider alternatives to military action in a Friday-evening call, Downing Street said, as US strikes on Iran were under way; Burnham also described the conflict’s effects on people in Britain and the region.</p>
+<p>Downing Street said Burnham stressed the need for restraint on all sides, and the leaders agreed to remain in close contact.</p>
+<p>Trump said Friday night that the United States had struck Iran with missiles, aircraft and drones, while explosions were reported across the country.</p>
+<p>The BBC was told that British bases were not used in the US strikes.</p>
+<p>The department said embassy personnel in Iran had been moved out for a limited period because of security concerns and would carry on working remotely.</p>
+<p>The call came amid earlier US deliberations: Trump met senior advisers on Wednesday to discuss options including new strikes, and a US official said he made no decision at that meeting; on Thursday, Trump said nothing was imminent.</p>
+<p>Separately, Qatar’s emir urged dialogue and diplomatic means to avoid escalation, his office said. Foreign ministers from Qatar, Turkey, Saudi Arabia, Egypt and Pakistan planned to visit Tehran on Sunday to try to break the US-Iran negotiating deadlock and prevent escalation, Arab officials said.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Burnham urged alternative to Iran strikes in Trump call, No 10 says">Lead · BBC #1</a><a href="https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes" target="_blank" rel="noopener noreferrer" title="Axios / Scoop: Trump, Eisenkot speak ahead of New Year&#x27;s Day U.S. meeting on Iran">Supporting · Axios #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0083" data-section="global_front_page" data-original-section="global_front_page" data-sources="daily_star_bangladesh">
+  <summary>Ethiopians flee border town after Sudan bombardments</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Residents reported fleeing Metema, an Ethiopian border town with an official population of 178,000, after heavy bombardments this week; four residents told AFP the town was deserted. One father said several houses had been hit and an unknown number of people killed. Ethiopia accused Sudan of shelling and drone strikes that killed civilians and damaged public utilities; Sudan denied the accusation. Sudan’s army has said Rapid Support Forces fighters crossed from Ethiopia to attack its positions in Sudan’s Gedaref state. Ethiopia denies helping the RSF.</p>
+<p>Many residents fled about 16 kilometres southeast to Kokit, but witnesses said that town and nearby areas had also been hit by drone strikes. Displaced people were taking refuge on balconies and in business premises, according to one resident. Residents described difficult, costly journeys: one said drivers were charging 30,000 birr for a trip from Metema to Kokit, compared with about 100 birr previously.</p></div>
+  <div class="source-list"><a href="https://www.thedailystar.net/news/world/news/ethiopians-flee-border-town-after-sudan-bombardments-4375571" target="_blank" rel="noopener noreferrer" title="The Daily Star Bangladesh / Ethiopians flee border town after Sudan bombardments">TDSB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0009" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_jazeera_en">
+  <summary>Blasts heard in Tehran, Mashhad and other Iranian cities</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Explosions were heard in Tehran and several other Iranian cities. A reporter in Tehran said he heard blasts while driving, and Iranian state media confirmed them. Iran’s Fars news agency reported three explosions late Friday in Mashhad; blasts were also reported in Qazvin, Marivan and Ilam. The precise locations and nature of the explosions were unclear.</p>
+<p>Iranian state television said the country’s armed forces had begun launching missiles toward an adversary. Sirens sounded in Jerusalem and elsewhere in Israel, while Israeli Army Radio said authorities had issued an alert urging the public to be ready in case missiles were launched. Separately, the Wall Street Journal, citing US officials, reported that President Donald Trump held meetings on Friday to consider attacks on Iran. On New Year’s Eve, Trump had said that no attack was planned for the immediate future.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / Blasts heard in Tehran, Mashhad and other Iranian cities">AJ #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0021" data-section="global_front_page" data-original-section="global_front_page" data-sources="al_monitor,axios,el_pais,middle_east_eye,scmp">
+  <summary>U.S. and Israel launch major strikes against Iran</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">anchor</span><span class="badge">major supplement</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">U.S. and Israeli officials said their forces struck multiple targets in Iran on Friday, resuming major hostilities; Iranian media reported explosions in several cities, as President Donald Trump warned that an Iranian attack on regional energy would bring strikes on Iran’s infrastructure and economy.</p>
+<p>Trump described the U.S. attack as involving missiles, aerial forces and drones. Iranian media reported explosions in Tehran, Mashhad, Tabriz, Karaj, Isfahan, Marivan, Qazvin and Ilam. A U.S. defense official said B-1 strategic bombers flew secretly from the United States for more than 15 hours to take part.</p>
+<p>Iran also responded with attacks on Israel, and Israel closed its airspace, El País reported. The strikes followed months of deadlocked talks over the Strait of Hormuz and Iran’s nuclear program and broke several months of relative quiet. Trump said diplomacy had been given repeated chances and accused Iran’s Supreme Leader and the Islamic Revolutionary Guard Corps of abandoning negotiations and breaking commitments.</p></div>
+  <div class="source-list"><a href="https://www.axios.com/2027/01/01/us-strikes-iran-major-combat" target="_blank" rel="noopener noreferrer" title="Axios / U.S. and Israel launch major strikes against Iran">Lead · Axios #1</a><a href="https://www.al-monitor.com/originals/2027/01/us-israel-launch-new-strikes-against-iran-explosions-heard-nationwide" target="_blank" rel="noopener noreferrer" title="Al-Monitor / US, Israel launch new strikes against Iran, explosions heard nationwide">Supporting · AM #1</a><a href="https://www.al-monitor.com/originals/2027/01/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-fighting" target="_blank" rel="noopener noreferrer" title="Al-Monitor / US, Israel launch new airstrikes against Iran after months-long lull in fighting">Supporting · AM #2</a><a href="https://www.al-monitor.com/originals/2027/01/trump-says-us-struck-iran-missile-aerial-and-drone-attack" target="_blank" rel="noopener noreferrer" title="Al-Monitor / Trump says US struck Iran in missile, aerial and drone attack">Supporting · AM #3</a><a href="https://www.axios.com/2027/01/01/trump-iran-war-new-strikes" target="_blank" rel="noopener noreferrer" title="Axios / Trump threatens Iran obliteration as war reignites">Supporting · Axios #2</a><a href="https://www.axios.com/2027/01/01/trump-iran-strikes-congress-reaction-war-powers" target="_blank" rel="noopener noreferrer" title="Axios / Democrats, poised for new power, slam fresh Iran strikes">Supporting · Axios #3</a><a href="https://elpais.com/internacional/2027-01-01/se-registran-explosiones-en-teheran-y-en-la-ciudad-irani-de-mashad.html" target="_blank" rel="noopener noreferrer" title="El País / US and Israel launch a new wave of attacks against Iran">Supporting · El Pais #1</a><a href="https://www.middleeasteye.net/news/us-israel-attack-iran-trump-threatens-obliterate-infrastructure" target="_blank" rel="noopener noreferrer" title="Middle East Eye / US and Israel launch new strikes on Iran as Trump threatens to obliterate infrastructure">Supporting · MEE #1</a><a href="https://www.scmp.com/news/us/diplomacy/article/3380099/explosions-reported-iran-including-tehran-tensions-us-spike" target="_blank" rel="noopener noreferrer" title="South China Morning Post / US and Israel launch heavy strikes on Iran, Trump says">Supporting · SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0001" data-section="global_front_page" data-original-section="global_front_page" data-sources="agencia_brasil">
+  <summary>Brazil: Rio begins 2027 with 40,000 homes without power and temperatures of 40°C</summary>
+  <div class="meta"><span class="badge">global_front_page</span><span class="badge">material_harm</span><span class="badge">technology_and_ai_society</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Nearly 40,000 Light customers in Rio de Janeiro were without electricity on January 1, 2027, with some outages lasting more than 48 hours. The interruptions affected more than 130 neighborhoods as the city faced extreme heat, leaving residents coping with power cuts during dangerous conditions.</p>
+<p>The outages had begun before Christmas. Light’s outage map showed disruptions across the city, including Copacabana, Ipanema, Gávea, Barra da Tijuca, Gardênia Azul, Grajaú and Rio Comprido. At Christmas, Rio reached Heat Level 5 for the first time, with temperatures persistently above 44°C. The city government urged people to drink water, seek cool places and watch for signs of heat stress.</p>
+<p>Light said it had deployed 174 teams and installed 350 generators in recent days. Generators powered New Year’s Eve stages on Copacabana Beach, but some public lighting was switched off in Leme. After initially citing overload and illegal connections, the utility acknowledged it had not adequately prepared for higher demand associated with El Niño. It plans to invest R$10 billion to renew and reinforce its high-voltage network, while saying the main difficulties are in the medium- and low-voltage networks serving consumers.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/geral/noticia/2027-01/rio-inicia-2027-com-40-mil-casas-sem-energia-e-temperatura-de-40oc" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / Rio begins 2027 with 40,000 homes without power and temperatures of 40°C">AB #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="global_south_and_exploited">
+  <h2>Global South And Exploited</h2>
+  
+<details class="story" data-cluster-id="cluster-0157" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="pagina_12">
+  <summary>Amnesty International report analyzes Argentine programs on sexuality education, reproductive health and sexual abuse</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">public_health</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In Argentina, Amnesty International’s report examines the dismantling of comprehensive sexuality education, sexual and reproductive health, and sexual-abuse programs under Javier Milei’s government. Página/12 says the government’s actions have deepened violations of children’s rights nationwide.</p></div>
+  <div class="source-list"><a href="https://www.pagina12.com.ar/2027/01/01/que-infancias-planea-milei-para-2027" target="_blank" rel="noopener noreferrer" title="Pagina/12 / Página|12">Pagina/12 #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0172" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="rappler">
+  <summary>Philippines: In 2027, higher PhilHealth benefit package for HIV takes effect</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In the Philippines, PhilHealth’s expanded benefit package for people living with HIV took effect on January 1, raising the annual benefit to P58,500 from P30,000 under Circular 2026-0024. The package, now called the HIV Outpatient Treatment Benefits (HOPE-Treat Benefits), widens the previous Outpatient HIV/AIDS Treatment (OHAT) package. It covers existing and newly diagnosed people living with HIV, people who have yet to start treatment, and former OHAT beneficiaries. PhilHealth said the old package could not cover all services needed to begin and remain in treatment.</p>
+<p>Covered services include screening, confirmatory tests, baseline and monitoring laboratory work, up to six months of antiretroviral drugs, treatment for co-infections and opportunistic infections, and support such as case management, consultations and counseling. PhilHealth said the expansion will ensure comprehensive lifelong care. The insurer told beneficiaries to seek the package at accredited HIV treatment hubs or Department of Health-certified primary HIV care clinics. PhilHealth said people who are not living with HIV but have risk factors may only use separate HIV combination-prevention benefits.</p></div>
+  <div class="source-list"><a href="https://www.rappler.com/philippines/hiv-higher-philhealth-benefit-package-takes-effect" target="_blank" rel="noopener noreferrer" title="Rappler / In 2027, higher PhilHealth benefit package for HIV takes effect">Rappler #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0087" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="dawn">
+  <summary>Probe ordered into newborn’s death in ‘rat attack’ at Khairpur hospital</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">An inquiry was opened Thursday into the death of a newborn at Lady Willingdon Hospital in Khairpur. The baby died in the hospital’s neonatal intensive care unit on Tuesday, Dec. 29. The parents and relatives alleged that rats had bitten the infant to death, saying hospital staff had told them the baby was attacked in the unit; they did not identify those staff members. After the body was handed over, the family protested and claimed there were stitching marks on one arm.</p>
+<p>The hospital’s medical superintendent ordered a four-member committee on the instruction of Teaching Hospital Management Board chairman Prof. Dr. Javed Ahmed Phulpoto. Led by surgical department head Prof. Dr. Zulfiqar Ali Shah, the committee was given two days to submit its findings. Sukkur Division health director Dr. Farrukh Imtiaz Bhanbhro had written to his department’s director general on Dec. 30 seeking guidance on action against anyone found responsible and recommending a probe.</p></div>
+  <div class="source-list"><a href="https://www.dawn.com/news/2055094/probe-ordered-into-newborns-death-in-rat-attack-at-khairpur-hospital" target="_blank" rel="noopener noreferrer" title="Dawn / Probe ordered into newborn’s death in ‘rat attack’ at Khairpur hospital">Dawn #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0020" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_monitor">
+  <summary>Yemen&#x27;s Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Yemen’s Houthi-run Al Masirah TV said a Saudi airstrike hit housing at a cement factory north of Sanaa on Friday, killing 11 people and wounding 17. Reuters-verified video from Amran showed the aftermath, with damaged structures and people searching rubble and rescuing survivors. Saudi Arabia’s government media office had not immediately responded to a request for comment.</p></div>
+  <div class="source-list"><a href="https://www.al-monitor.com/originals/2027/01/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa" target="_blank" rel="noopener noreferrer" title="Al-Monitor / Yemen&#x27;s Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa">AM #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0059" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="bbc,el_pais,telesur_en">
+  <summary>Cuba Shows Bombed Drone Site, Affirms Devices Were Purely Defensive</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">technology_and_ai_society</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Cuban authorities opened the Granma military-industrial complex in Havana to international journalists after a U.S. strike, saying drones made there were defensive; the attack destroyed the drone-manufacturing building and left about 220 of the complex’s roughly 900 employees temporarily out of work, according to the account of the visit.</p>
+<p>The tour took place on January 1, after the December 28 attack, and gave international media their first view of the damaged military buildings near Havana’s port, in Casablanca. Granma director Lázaro Hernández said two buildings were destroyed and two others partly damaged; he also reported that 16 bombs hit the complex.</p>
+<p>The accounts of the strike’s scale differ: Telesur reported Cuba’s figure of 16 explosive devices and said U.S. officials cited 32. One employee was wounded, according to Telesur; it also reported that workshops had been closed for the holidays since December 24.</p>
+<p>Hernández said the facility had previously accommodated up to 30 drones for aerial use and 50 for naval operations. Cuban officials described the devices as defensive and said their range was about 10 kilometers. U.S. President Donald Trump, by contrast, said he ordered the strike because the site was being used to develop offensive weapons.</p>
+<p>A U.S. intelligence letter sent to congressional intelligence committees said Cuba had been developing unmanned systems since at least 2019, and had tested and produced unmanned underwater vehicles since at least 2024. The assessment also said Cuba had tested systems that could be modified for one-way attacks.</p>
+<p>Cuban President Miguel Díaz-Canel rejected the U.S. characterization, denying that Havana had acquired or developed weapons to target the United States. Separately, U.S. media reported that intelligence assessments found Cuban weapons could not reach the United States; the CIA criticized the leaked information and said it had provided Congress with intelligence products on Cuba’s drone capabilities.</p></div>
+  <div class="source-list"><a href="https://www.telesurenglish.net/cuba-shows-bombed-drone-site-defensive" target="_blank" rel="noopener noreferrer" title="Telesur English / Cuba Shows Bombed Drone Site, Affirms Devices Were Purely Defensive">Lead · TE #1</a><a href="https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Cuba says drones targeted in US strikes were for &#x27;defensive&#x27; use">Supporting · BBC #1</a><a href="https://elpais.com/america/2027-01-01/cuba-admite-que-fabricaba-drones-en-la-base-atacada-por-ee-uu-pero-solo-de-caracter-defensivo.html" target="_blank" rel="noopener noreferrer" title="El País / Cuba admits it was making drones at the base attacked by the US, but says they were strictly “defensive”">Supporting · El Pais #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0003" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="agencia_brasil">
+  <summary>Brazil: Paternity benefit applications open this Friday; find out how</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In Brazil, insured workers can apply for the paternity benefit from January 1, 2027, through the National Institute of Social Security (INSS). It provides income while a recipient takes time away from work to care for a child after a birth, adoption or court-ordered custody for adoption. Applications are available through the Meu INSS website or app, or by calling 135.</p>
+<p>Eligibility includes formal employees, domestic and casual workers, self-employed contributors, rural workers, voluntary contributors and unemployed people who retain insured status. There is no minimum contribution period, but applicants must remain covered by Social Security and stop working or doing other paid activities while receiving the benefit. A birth certificate, adoption order or qualifying custody document is required.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-paternidade-pode-ser-pedido-partir-desta-sexta-entenda" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / Paternity benefit applications open this Friday; find out how">AB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0002" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="agencia_brasil">
+  <summary>Brazil: Fiscal package: see the changes taking effect this Friday</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Brazil began applying a fiscal package on Jan. 1, 2027, changing tax benefits, federal spending controls and transfers to states and municipalities. Some provisions take effect immediately, while others depend on debt levels, statutory conditions or further rules.</p>
+<p>Congress approved the three measures behind the package—Complementary Law 239/2026, Constitutional Amendment 143/2026 and Law 15,888—at the end of 2026. The government estimates that the complementary law’s initial phase could generate savings of a maximum of R$56 billion for the 2027 Budget; ordinary-law tax increases are projected to bring in R$15.1 billion that year.</p>
+<p>The complementary law increases cuts to federal tax incentives: an additional 10 percentage points brings the reduction to 20%, subject to legal exceptions. Income-tax changes began on Jan. 1; changes to taxes including PIS, Cofins, CSLL and IPI begin on March 1 because they are subject to a 90-day waiting period. The Manaus Free Trade Zone and Simples Nacional are among the regimes left intact.</p>
+<p>Revenue measures include a 5% Cide-Digital on large technology companies’ domestic digital-services revenue, expected to raise R$7 billion, and an increase in banks’ CSLL rate from 20% to 25%, forecast to raise R$4 billion. The National Confederation of Industry says the increased federal share of some Sistema S contributions could eliminate 300,000 Senai course places.</p>
+<p>Spending growth will be reduced from 2.5% to 2% above inflation if the projected primary balance falls below the fiscal target’s lower limit. A separate debt trigger can lower the limit to 1.8% above inflation; for the 2027 Budget, the reference is whether public debt rose relative to GDP in 2025.</p>
+<p>States and municipalities will receive a maximum of R$2 billion annually, rather than R$4 billion, in transfers compensating for export-tax exemptions from 2027 through 2030. The remaining balance is to be restored in equal installments from 2028 to 2030.</p></div>
+  <div class="source-list"><a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-veja-mudancas-que-comecam-valer-nesta-sexta-feira" target="_blank" rel="noopener noreferrer" title="Agencia Brasil / Fiscal package: see the changes taking effect this Friday">AB #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0008" data-section="global_south_and_exploited" data-original-section="global_south_and_exploited" data-sources="al_jazeera_en">
+  <summary>UN peacekeepers begin withdrawal from Lebanon after mandate ends</summary>
+  <div class="meta"><span class="badge">global_south_and_exploited</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">UNIFIL has begun a phased withdrawal from southern Lebanon after its mandate ended on Thursday. The force says the pull-out is expected to finish by the end of 2027, with personnel, equipment and facilities removed or transferred in stages. It has been authorized to continue operating until year-end to avoid security risks from a sudden departure. UNIFIL has about 7,500 personnel.</p>
+<p>During the transition, the force says it will assist the Lebanese army with mine clearance, support the navy, provide information to the UN Security Council and maintain contacts between Lebanese and Israeli militaries. It also says it is working with Lebanese authorities and armed forces to extend state authority, and calls on Lebanon and Israel to implement UN Resolution 1701 for civilians on both sides of the Blue Line. Israeli air attacks and shelling in southern Lebanon continued on Friday despite a ceasefire agreement; Lebanese media reported strikes in several towns, and local authorities said Qabrikha was hit by Israeli drone strikes.</p></div>
+  <div class="source-list"><a href="https://www.aljazeera.com/news/2027/1/1/un-peacekeepers-begin-phased-withdrawal-from-lebanon-after-mandate-ends?traffic_source=rss" target="_blank" rel="noopener noreferrer" title="Al Jazeera English / UN peacekeepers begin withdrawal from Lebanon after mandate ends">AJ #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="china_domestic">
+  <h2>China Domestic</h2>
+  
+<details class="story" data-cluster-id="cluster-0181" data-section="china_domestic" data-original-section="china_domestic" data-sources="scmp">
+  <summary>China: Luxury rebound? Western brands face challenges from local peers, changing consumer habits</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">economy_and_business</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">At Beijing’s China World Mall, hoardings cover a future Alo Yoga store, and a large space has been vacant since three nearby boutiques—Givenchy, Maison Margiela and Jil Sander—closed three months ago, the account reports. On workdays, crowds come for food and coffee, but few enter the luxury shops.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/business/article/3378792/luxury-rebound-western-brands-face-challenges-local-peers-changing-consumer-habits" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Luxury rebound? Western brands face challenges from local peers, changing consumer habits">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0168" data-section="china_domestic" data-original-section="china_domestic" data-sources="peoples_daily_en">
+  <summary>China: Don&#x27;t buy them casually! “Squeezy” and other stress-relief toys hide risks</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Stress-relief toys including homemade wax-based squeezies, perler beads and soft squeezies have become popular among Chinese schoolchildren, with adults also taking them up. Two experiments by the Wuxi Fire and Rescue Detachment in Jiangsu found that melted wax used to make homemade toys exceeds 210°C and can spray if it contacts water, risking scalds. In November this year, a six-year-old girl in Wuhan, Hubei, burned her right hand with an electric iron while playing with perler beads; she was treated in hospital for 10 days before the wound healed.</p>
+<p>During October this year, the Beijing Consumers Association assessed 38 stress-relief toys and carried out an initial screen for total volatile organic compounds (TVOC); most tested crystal slime and squeezy toy samples released relatively high amounts in sealed conditions and had a strong odor when opened. The association said one squeezy toy contained phthalate plasticizers at 22.8% by total content; an association official said these substances can enter the body through skin contact or inhalation, and long-term exposure may pose risks to children’s development. Consumer-rights researcher Chen Yinjiang urged parents to buy from reputable retailers or official online stores and be wary of prices far below comparable products.</p></div>
+  <div class="source-list"><a href="http://health.people.com.cn/n1/2027/0101/c14739-40861891.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Don&#x27;t buy them casually! “Squeezy” and other stress-relief toys hide risks">PDE #1 · 工人日报</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0118" data-section="china_domestic" data-original-section="china_domestic" data-sources="laborinfo">
+  <summary>Revision of the Teachers Law strengthens protections for teachers’ rights and interests: improves guarantees for compensation and reduces non-teaching burdens</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In China, a proposed Teachers Law revision has gone to the 26th meeting of the Standing Committee of the 14th National People’s Congress for consideration; it is a draft, not an implemented change. It would put funding for salaries and related costs of teachers in public schools and kindergartens into corresponding governments’ budgets, while requiring private-school operators to safeguard their teachers’ pay and benefits under the law. The draft also provides for stronger public services, training, regular health care, psychological support and retirement-related safeguards for teachers.</p>
+<p>To address complaints about heavy non-teaching workloads, the draft calls for reducing those tasks so teachers can focus on teaching and students. At a Ministry of Education media briefing held on September 4, 2026, Wang Lei, director of its Teacher Work Department, urged officials to vet requests for outside social activities at schools through a whitelist and reduce unnecessary inspections, evaluations and paperwork. The draft also specifies teachers’ authority to praise and criticize students and use educational discipline, while supporting lawful discipline and action against conduct that harms students or infringes their rights.</p></div>
+  <div class="source-list"><a href="https://laborinfocn3.com/articles/115712" target="_blank" rel="noopener noreferrer" title="21世纪经济报道 / Revision of the Teachers Law strengthens protections for teachers’ rights and interests: improves guarantees for compensation and reduces non-teaching burdens">21世纪经济报道 #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0182" data-section="china_domestic" data-original-section="china_domestic" data-sources="scmp">
+  <summary>Death of doctor arrested over ‘poison’ liquor post revives rule-of-law debate in China</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">material_harm</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In China, Tan Qindong, a 47-year-old former anaesthesiologist arrested over a social-media post about “poison” liquor, died on Monday, reviving debate over the rule of law after his arrest sparked nationwide discussion of police powers and free speech. His wife, Liu Xuan, wrote on Tuesday that he had spent weeks in intensive care in December because of heart failure and had struggled for years with multiple illnesses.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/china/politics/article/3380027/death-doctor-arrested-over-poison-liquor-post-revives-rule-law-debate-china" target="_blank" rel="noopener noreferrer" title="South China Morning Post / Death of doctor arrested over ‘poison’ liquor post revives rule-of-law debate in China">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0159" data-section="china_domestic" data-original-section="china_domestic" data-sources="peoples_daily_en">
+  <summary>Not just for pandas: Sichuan&#x27;s bamboo powers county economies</summary>
+  <div class="meta"><span class="badge">china_domestic</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Sichuan’s bamboo industry has grown from basic fuel and basket-making into a network of manufacturing, food processing and tourism, generating more than 146.6 billion yuan in output in 2025. The expansion is creating work and new markets in bamboo-rich counties, while some planned projects aim to bring more processing close to where the bamboo is grown.</p>
+<p>The province had 18.6 million mu of bamboo forest—about 1.24 million hectares—by the end of 2025. In Qingshen County, weaving now supplies products in six categories and more than 4,500 varieties; county authorities say exports reach over 60 countries and regions. The craft also feeds tourism: routes include weaving workshops and study tours, and the county attracts more than 100,000 visitors a year. Lin Li, who directs the county forestry and parks bureau, said free training and subsidies have helped train nearly 10,000 craftspeople. More than 2,000 local craftspeople work in weaving year-round.</p>
+<p>Qingshen’s bamboo industry output exceeded 10 billion yuan in 2025, and the county expects it to surpass 11 billion yuan in 2026. To support further growth, the county is developing a high-yield bamboo forest base spanning 100,000 mu and working toward starting up a 500,000-tonne bamboo pulp project. It is also expanding an industrial park and attracting businesses in bamboo fiber and machinery.</p>
+<p>In Xingwen County, 139 bamboo-processing businesses work across five areas, including bamboo fiber, molded pulp, everyday goods and food. A newly signed bamboo-board processing project is intended to fill a gap in local deep processing and enable downstream production, said Zhou Yongchao, a county forestry and bamboo-industry official. One company already turns discarded bamboo into activated carbon for water and air purification; its representative said the firm is exploring other uses, including synthetic methanol and aviation kerosene.</p>
+<p>The expansion also reaches farms and food businesses. Bowang Village farmer Zhao Guangwei sells fresh bamboo shoots for up to 10 yuan per 500 grams and has opened a restaurant serving bamboo-based meals. A processor’s workshop makes more than 30 bamboo-shoot products sold in over 100 Chinese cities. Xingwen is also developing study tours, cultural activities and hiking routes, extending its business beyond products to visitor experiences.</p></div>
+  <div class="source-list"><a href="https://en.people.cn/n3/2027/0101/c90000-20535700.html" target="_blank" rel="noopener noreferrer" title="People&#x27;s Daily English / Not just for pandas: Sichuan&#x27;s bamboo powers county economies">PDE #1 · Xinhua</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="politics_and_power">
+  <h2>Politics And Power</h2>
+  
+<details class="story" data-cluster-id="cluster-0074" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="cna">
+  <summary>US chip curbs on China set to become law, risking renewed trade tensions</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">technology_and_ai_society</span><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Sweeping US restrictions on China’s access to advanced chips and chipmaking equipment are poised to become law, risking renewed trade tensions. Congress unanimously passed the bill in December. President Donald Trump has criticized it; after previously saying he would sign it, he said on December 27 that he would let it take effect without his signature. If he does not veto it, the bill will become law on Friday.</p>
+<p>The measure would require companies to track chips to deter smuggling and tighten restrictions on US allies’ exports of chipmaking equipment to China. Beijing has warned it will take countermeasures and said the legislation would severely damage bilateral relations. The rules may also affect semiconductor firms such as Advanced Micro Devices, Broadcom and ASML. A Reuters review of corporate records found Chinese chipmakers rely heavily on foreign machinery and technical expertise; industry experts say disruptions to support for equipment already in Chinese factories could reduce production, interrupt factory operations and delay expansion plans.</p></div>
+  <div class="source-list"><a href="https://www.channelnewsasia.com/world/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-6745901" target="_blank" rel="noopener noreferrer" title="CNA / US chip curbs on China set to become law, risking renewed trade tensions">CNA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0186" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="scmp">
+  <summary>How the US Porcupine Act will fast-track Taiwan arms sales and allied transfers</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">economy_and_business</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">US President Donald Trump signed the bipartisan Porcupine Act into law on December 30, giving Taiwan the same top-tier status in US arms transfers as Washington’s closest allies. The law is expected to add tension to already fragile relations between Beijing and Washington over arms sales to Taiwan.</p></div>
+  <div class="source-list"><a href="https://www.scmp.com/news/china/diplomacy/article/3380031/how-us-porcupine-act-will-fast-track-taiwan-arms-sales-and-allied-transfers" target="_blank" rel="noopener noreferrer" title="South China Morning Post / How the US Porcupine Act will fast-track Taiwan arms sales and allied transfers">SCMP #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0067" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="bbc,cnn">
+  <summary>Turning 18 in the UK this year? You’ll never be able to buy cigarettes</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A UK law that took effect on 1 January 2027 bars tobacco sales to people born on or after 1 January 2009, extending the restriction beyond their 18th birthdays; the government projects future health benefits, while enforcement may be challenging.</p>
+<p>The cutoff does not rise with a person’s age: those covered will never be able to buy cigarettes or tobacco legally. The law also makes it an offence for anyone aged 18 or over to buy the products for someone covered by the restriction; retailers found breaking the rules face fines of up to £2,500, according to the British government.</p>
+<p>The government says the policy will prevent smoking-related illness and deaths. It forecasts that raising the tobacco sales age each year will mean 155,000 fewer deaths by 2100 and save billions of pounds for health and care services. The latest figures cited from the Annual Population Survey put adult smoking in the UK at about 9.8% in 2025, down from around 20% in 2011; smoking was nevertheless associated with 64,000 deaths per year in England.</p>
+<p>The restriction does not cover vapes or nicotine pouches. At Sheldon School in Wiltshire, six pupils over 18 can access tobacco products legally, while 13 classmates aged 17 cannot. Ross, one of the students, questioned why a classmate could buy cigarettes while he could not.</p>
+<p>Criticism includes the Institute for Economic Affairs’ argument that the ban overturns adults’ autonomy and could drive a black market. Enforcement concerns are practical as well: illegal tobacco supplies are described as abundant, some retailers are struggling to update signs and train staff, and trading-standards officers have been visiting shops.</p></div>
+  <div class="source-list"><a href="https://www.cnn.com/2027/01/01/uk/uk-generational-smoking-ban-intl" target="_blank" rel="noopener noreferrer" title="CNN / Turning 18 in the UK this year? You’ll never be able to buy cigarettes">Lead · CNN #1</a><a href="https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Lifelong smoking ban for under-18s starts in UK">Supporting · BBC #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0119" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="middle_east_eye">
+  <summary>Palestinian American held at notorious Ofer prison begins hunger strike</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">After four days in Israeli detention without being charged, given a lawyer or allowed to contact relatives, Palestinian American Hatem Mohtaseb has started a hunger strike, while his family seeks details about his treatment at Ofer prison in the occupied West Bank.</p>
+<p>On Sunday, Israeli troops intercepted Mohtaseb at Allenby Bridge, the crossing between Jordan and the occupied West Bank, as he sought to return to the United States after visiting relatives in Jerusalem. His family says he has been held at Ofer, near Ramallah, and interrogated for long periods in a small cell.</p>
+<p>Jenna Hassan, Mohtaseb&#x27;s wife and five months pregnant with their second child, said a call lasting 15 seconds from him to his sister alerted her to his detention just before he was taken into custody. Hassan said she contacted the embassy and was initially told it would not intervene in Israeli affairs or the judicial system; the embassy has since requested permission to check on his well-being.</p>
+<p>Speaking to the Guardian, Israel&#x27;s embassy in London described Mohtaseb as a Popular Front for the Liberation of Palestine activist and said he had been detained over suspected security-related activity. It said his case was being handled according to law and was subject to judicial review. Mohtaseb&#x27;s family disputes the claims, and attorney Jad Qamani said they were unsupported by evidence; Qamani too has been prevented from seeing him.</p>
+<p>On Thursday, a civilian court allowed Israeli security agencies six additional days to question Mohtaseb but turned down a request to extend the period further. His family says Mohtaseb is due to attend another hearing on Monday. Dozens of US elected officials and lawmakers have urged the Trump administration to demand that Israel release him.</p>
+<p>Relatives say Mohtaseb has had no communication with the outside world since being arrested. Ofer has for years faced abuse allegations from Palestinian detainees and human rights groups; people formerly held there have recounted torture and beatings, poor food and a lack of basic hygiene.</p></div>
+  <div class="source-list"><a href="https://www.middleeasteye.net/news/palestinian-american-held-notorious-ofer-prison-begins-hunger-strike" target="_blank" rel="noopener noreferrer" title="Middle East Eye / Palestinian American held at notorious Ofer prison begins hunger strike">MEE #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0047" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="axios">
+  <summary>Sick people face stress test from Medicaid work rules</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Medicaid work requirements are set to begin Jan. 1 in the United States, but state decisions and court rulings have left medical exemptions unsettled. Patient advocates warn that people with serious illnesses or disabilities may not qualify—or may struggle to prove they do—and could lose coverage.</p>
+<p>The law generally requires at least 80 hours a month of work or other qualifying activities, while exempting people considered medically frail. That category includes people who are blind or disabled, have a substance-use disorder or disabling mental-health condition, or have a serious medical condition or disability that limits daily activities. States must identify eligible people rather than wait for them to apply, and are developing diagnostic-code lists to flag qualifying conditions. Experts studying implementation say states are not using identical lists.</p>
+<h3>Exemptions may vary by state</h3>
+<p>Advocates say the criteria may miss people whose conditions fluctuate or whose support needs do not fit the rules. A person with rheumatoid arthritis might manage daily activities until a medication change leaves them unable to get out of bed, said Melissa Horn of the Arthritis Foundation. Greg Robinson of the Autistic Self Advocacy Network said some autistic people can eat, bathe and dress independently but still need in-person support to work. Obtaining medical records or navigating Medicaid paperwork may also pose barriers, advocates warn.</p>
+<p>Two federal rulings have struck down parts of the administration’s rules on proving medical disability. A court ruled on Dec. 28 against a requirement to prove someone was too sick to work and other provisions, including a limit on self-attesting to a condition. In a separate October case, a judge also rejected the proof requirement; the administration appealed that ruling this month. It had not said whether it would appeal the Dec. 28 decision. Questions about how severe a condition must be remain.</p>
+<p>State timelines also differ. KFF says 31 states chose a six-month “hold harmless” period through June, during which they must assess eligibility but suspend denials or disenrollment based only on unmet work requirements. Twelve states did not choose it, and Alaska had not decided. CMS said people in those states could still be contacted about compliance or exemptions. Separately, 22 states applied for waivers that could delay implementation, possibly into 2028. CMS has not said whether it will issue a national list of qualifying conditions or publish data on exemption decisions.</p></div>
+  <div class="source-list"><a href="https://www.axios.com/2027/01/01/medicaid-work-rules-illness-stress-test" target="_blank" rel="noopener noreferrer" title="Axios / Sick people face stress test from Medicaid work rules">Axios #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0075" data-section="politics_and_power" data-original-section="politics_and_power" data-sources="cnn">
+  <summary>Norfolk Southern settles with Ohio and Pennsylvania over 2023 East Palestine train derailment</summary>
+  <div class="meta"><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">economy_and_business</span><span class="badge">major supplement</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Norfolk Southern has agreed to settlements with Ohio and Pennsylvania over the 2023 East Palestine derailment in the United States. Ohio’s agreement totals $160 million, including at least $111 million for healthcare programs for affected people, such as treatment, long-term health monitoring and reimbursement for eligible medical expenses, the Ohio Attorney General’s Office said. The deal still requires federal court approval. Under the Pennsylvania agreement, the company will pay for a MetLife insurance policy covering 1,500 state residents and 150 emergency responders who responded to the derailment, the state Attorney General’s Office said. Norfolk Southern will also contribute $5 million to a water restoration project in Beaver County.</p>
+<p>Residents expressed both hope and concern about whether the agreements will deliver help. East Palestine resident Misti Allison welcomed attention to health concerns but said the states should ensure assistance comes with a clear timeline. Jami Wallace, a former East Palestine resident, questioned how the money would be distributed and whether residents would have a say. Pennsylvania resident Christina Siceloff argued that the state’s settlement may not adequately address potential health problems among people exposed to the chemical plume.</p></div>
+  <div class="source-list"><a href="https://www.cnn.com/2026/12/31/us/east-palestine-train-derailment-settlement" target="_blank" rel="noopener noreferrer" title="CNN / Norfolk Southern settles with Ohio and Pennsylvania over 2023 East Palestine train derailment">CNN #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="economy_and_business">
+  <h2>Economy And Business</h2>
+  
+<details class="story" data-cluster-id="cluster-0114" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="korea_herald,yonhap">
+  <summary>S. Korea&#x27;s monthly exports hit US$141.3 bln in Dec. on record chip sales</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">technology_and_ai_society</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">South Korea’s exports reached a monthly record of US$141.3 billion in December, more than twice the level a year earlier, as semiconductor shipments surged. The result produced a US$61.58 billion monthly trade surplus, while also highlighting the country’s reliance on chips and other major export industries.</p>
+<p>The Ministry of Trade, Industry and Resources said exports rose 103.3 percent year on year, extending their growth streak to 19 months. Semiconductor exports climbed 258 percent to US$74.45 billion, accounting for more than half of December’s total. Other gains included petroleum products, up 53.6 percent to US$6.42 billion; petrochemicals, up 20.2 percent to US$4.27 billion; and automobiles, up 5.1 percent to US$6.26 billion. Cosmetics exports increased 57 percent to US$1.67 billion, with demand rising in China, the United States and the European Union.</p>
+<h3>Growth spread across key markets, but risks remain</h3>
+<p>Exports rose across several major destinations. Shipments to China grew 146.7 percent to US$31.98 billion, while exports to the United States increased 163 percent to US$32.44 billion. The ministry also reported gains of 111 percent to Southeast Asia and 62 percent to the EU, citing strong semiconductor and display shipments in both markets. Imports rose 39 percent to US$79.72 billion.</p>
+<p>For all of 2026, exports increased 68 percent to a record US$1.19 trillion, surpassing US$1 trillion for the first time, the ministry said. Imports rose 25 percent to US$788.3 billion, leaving an annual trade surplus of US$404.8 billion.</p>
+<p>The ministry warned that exporters could face rising protectionism in the United States and EU, supply-chain realignment and geopolitical uncertainty in 2027. Industry Minister Kim Jung-kwan said the government planned to strengthen key industries, including automobiles and shipbuilding, maintain the semiconductor sector’s technological edge, and develop consumer goods as additional export drivers to diversify the country’s portfolio.</p></div>
+  <div class="source-list"><a href="https://en.yna.co.kr/view/AEN20270101001453320" target="_blank" rel="noopener noreferrer" title="Yonhap News Agency / S. Korea&#x27;s monthly exports hit US$141.3 bln in Dec. on record chip sales">Lead · YNA #1</a><a href="https://www.koreaherald.com/article/10985947" target="_blank" rel="noopener noreferrer" title="The Korea Herald / Korea&#x27;s monthly exports hit $141.3b in December on record chip sales">Supporting · TKH #1</a></div>
+  
+</details>
+
+<div class="story-group">
+<details class="story" data-cluster-id="cluster-0062" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="bbc,nyt,telesur_en">
+  <summary>Trump raises US auto tariffs on Canada in trade war escalation</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">President Donald Trump has signed a measure raising US tariffs on Canadian passenger vehicles and core auto parts from 25% to 35%, with implementation expected within a week. The increase threatens further disruption to a deeply integrated North American industry and has prompted Canadian Prime Minister Mark Carney to warn of retaliation.</p>
+<p>The proclamation, signed on Thursday, comes after trade talks between Washington and Ottawa failed to resolve key disputes. For vehicles and parts that meet Canada–United States–Mexico Agreement (CUSMA) rules, the higher tariff will apply only to their non-US content, Telesur English reported.</p>
+<p>Trump said he raised the tariffs because Canada had treated the United States unfairly, while also predicting the countries would probably reach a deal. The White House framed the measure as a response to Canadian tariffs on US autos and as a way to protect US national security. Carney called the increase unjustified and said it violated US obligations under CUSMA. He warned Canada would retaliate if the tariffs took effect.</p>
+<p>Carney said the measures could harm the North American auto industry, which he cited as directly employing 125,000 people in Canada, 800,000 in Mexico and one million in the United States. Those figures describe industry employment, not projected job losses.</p>
+<p>The new measure adds to pressure already felt across the sector from earlier tariffs. US automakers depend on parts made in Canada, and vehicles can cross the US, Canadian and Mexican borders multiple times during production. A Canadian bank report cited by BBC News found that Canadian auto production fell 5.4% in 2025, the first year of tariffs; US car sales were down 2% in the year covered by the article. Stellantis had paused production at factories across the three countries and idled a plant in Brampton, Ontario, shifting production to the United States amid tariff pressures.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Trump raises US auto tariffs on Canada in trade war escalation">Lead · BBC #1</a><a href="https://www.nytimes.com/2027/01/01/world/americas/carney-trump-canada-tariffs.html" target="_blank" rel="noopener noreferrer" title="The New York Times / Carney Weighs Pushing Back, as Trump Escalates Trade War With Canada">Supporting · NYT #1</a><a href="https://www.telesurenglish.net/canada-warns-of-retaliation-as-trump-raises-auto-tariffs-to-35" target="_blank" rel="noopener noreferrer" title="Telesur English / Canada Warns of Retaliation as Trump Raises Auto Tariffs to 35%">Supporting · TE #1</a></div>
+  
+</details>
+<div class="related-stories"><h3>Related coverage</h3>
+<details class="story" data-cluster-id="cluster-0099" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="el_pais">
+  <summary>Trump ramps up trade pressure on the eve of losing control of Congress</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The United States announced plans to raise tariffs on Canadian cars and components from 25% to 35%, escalating pressure on a cross-border industry that employs workers in all three USMCA countries. The increase is not yet in effect, and Canada’s prime minister has promised a response to protect workers and businesses.</p>
+<p>Donald Trump announced the increase hours before the end of 2026. For vehicles and parts covered by the United States-Mexico-Canada Agreement, the tariff would apply only to the value of parts not made in the United States. The White House said it would take effect one week after the measure’s details are published in the Federal Register.</p>
+<p>Carney warned that, if enacted, the measure would affect the industry, with 125,000 workers employed in Canada, 800,000 in Mexico, and one million in the United States. Ontario Premier Doug Ford urged Canada to match the 35% rate. The White House cited Canadian tariffs on US products; Trump invoked national security but gave no specific reason for the increase.</p>
+<p>Democrats, set to take majorities in both congressional chambers on January 3, have said they will try to curb Trump’s tariff powers. Separately, Trump signed a law banning Chinese cars in the United States for 15 years; China’s Commerce Ministry said it was preparing countermeasures.</p></div>
+  <div class="source-list"><a href="https://elpais.com/us/2027-01-01/trump-intensifica-la-presion-comercial-en-visperas-de-perder-el-control-del-congreso.html" target="_blank" rel="noopener noreferrer" title="El País / Trump ramps up trade pressure on the eve of losing control of Congress">El Pais #1</a></div>
+  
+</details>
+</div></div>
+
+<details class="story" data-cluster-id="cluster-0209" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="vanguard_ng">
+  <summary>EU ban on Russian LNG imports comes into effect</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">politics_and_power</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The European Union’s ban on Russian liquefied natural gas (LNG) imports took effect at midnight on Friday, ending imports of Russian LNG into the 27-country bloc. Russian gas can still enter by pipeline until the end of 2027. Separate exemptions allow several landlocked EU countries, including Slovakia and Hungary, to buy Russian oil transported by pipeline.</p>
+<p>Russian LNG accounted for around 12% of EU imports in 2026, making it the bloc’s second-largest source after the United States. Russian fossil fuels met 4% of Europe’s needs that year, down from 30% in 2021. Eurostat figures put EU purchases from Russian suppliers at about €210 billion from March 2022 to September 2026; EU aid to Ukraine over the same period reached €229 billion. European Energy Commissioner Dan Jorgensen said the ban would strengthen Europe’s security and support Ukraine.</p></div>
+  <div class="source-list"><a href="https://www.vanguardngr.com/2027/01/eu-ban-on-russian-lng-imports-comes-into-effect" target="_blank" rel="noopener noreferrer" title="Vanguard Nigeria / EU ban on Russian LNG imports comes into effect">VN #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0061" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="bbc">
+  <summary>Energy bills rise for millions as price cap jumps by 26%</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">material_harm</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">From 1 January 2027, Ofgem’s price cap raised energy costs by 26% for households on variable tariffs in England, Scotland and Wales, increasing bills for millions through the winter; a government payment is due to reach more than 20 million households, but debt advisers warn many may still struggle.</p>
+<p>The cap limits the price charged for each unit of energy, not a household’s total bill. Ofgem estimates that a typical household paying by direct debit would face an annual bill of £2,166, up from £1,723, if the increase lasted a full year; actual costs depend on usage. Higher wholesale gas prices are driving the rise, which the coverage attributes primarily to the Iran war. Cornwall Insight forecasts the cap may fall by less than 1% in April.</p>
+<p>The government’s one-off £100 payments are due to begin on Monday. Most recipients in England will be in council tax bands A to D, with similar schemes in Wales and a somewhat expanded scheme in Scotland. Energy UK has criticized the payment as poorly targeted, while National Debtline says clients behind on energy bills typically owe £2,505—12% more than a year earlier. The charity warns that households face further pressure during the remaining cold months.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / Energy bills rise for millions as price cap jumps by 26%">BBC #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0173" data-section="economy_and_business" data-original-section="economy_and_business" data-sources="rappler">
+  <summary>Philippines: 2026: The year the Lopez empire was redrawn</summary>
+  <div class="meta"><span class="badge">economy_and_business</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In the Philippines, 2026’s ownership shifts reshaped how the Lopez family shares its business empire: Ramon Ang acquired a stake in the private holding company, while a company representing one Lopez branch agreed to buy control of property developer Rockwell Land. The deals shift ownership and leave financing and public-shareholder interests at stake.</p>
+<p>In August, Ang acquired the 25.68% Lopez Inc. stake held by the family of the late Eugenio “Geny” Lopez Jr., through Crème Investment Corporation. The transaction was valued at an estimated P11.56 billion, taking the Geny branch out of the shared holding company and giving Ang indirect interests in its businesses, but not automatic management control.</p>
+<p>Three months later, Crème agreed to pay P15.92 billion for a 90.74% controlling stake in Rockwell Land. The agreement would give the Geny branch direct control of the developer, previously controlled through First Philippine Holdings (FPH). The deal had not closed in the period described, and its financing had not been fully disclosed. The agreed price exceeds the proceeds from the Lopez Inc. sale by about P4.36 billion, before any separate ABS-CBN investment or purchases of remaining Rockwell shares.</p>
+<p>The shifts followed a dispute over who could direct the conglomerate. Five of seven directors voted in February to remove Federico “Piki” Lopez as president and CEO; the majority withdrew that resolution in May, but the truce collapsed by June 9.</p></div>
+  <div class="source-list"><a href="https://www.rappler.com/business/year-lopez-family-empire-redrawn-2026" target="_blank" rel="noopener noreferrer" title="Rappler / 2026: The year the Lopez empire was redrawn">Rappler #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="technology_and_ai_society">
+  <h2>Technology And Ai Society</h2>
+  
+<details class="story" data-cluster-id="cluster-0065" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="bbc">
+  <summary>South Africa: South Africans turn to drones to help tackle sky-high crime rate</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">politics_and_power</span><span class="badge">anchor</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Private security company Fidelity Services Group is using remotely launched drones in Johannesburg to track suspected offenders and direct ground teams, as South Africa faces persistently high crime and a stretched police service. The system is expanding, but whether aerial surveillance makes people safer remains contested.</p>
+<p>Eight pilots operate drones from the company’s Johannesburg headquarters, launching aircraft from docking stations around the city. Thermal cameras can detect movement at night, while live images help pilots guide response teams. Sylvester Mbuyane, a pilot who has worked there for two years, recalls spotting illegal miners at a site covered by the company and alerting a team that disrupted the operation safely.</p>
+<p>The company’s drone division head, James Ramotlou, says remote docking allows faster launches than sending an operator to deploy a drone and enables around-the-clock use. He says the team has logged more than 200,000 flight hours and spotted about 100,000 suspects, many later apprehended. Independent figures on the technology’s effectiveness are difficult to obtain. Drones cannot physically detain suspects, and civil aviation rules do not permit the company’s aircraft to drop anything; the firm uses spotlights and speakers to deter people until ground staff arrive.</p>
+<p>The approach depends on armed response personnel, who handle high-risk calls including hijackings and cash-in-transit robberies. It can also misidentify situations: one Johannesburg patrol sent to investigate men flagged by a drone found friends socializing.</p>
+<p>The system is part of a wider, uneven shift toward private security. South Africa records about 60 murders, more than 100 rapes and 322 residential burglaries a day. Government data suggests just over 8% of residents use private security; typical home coverage costs 500–700 rand a month, beyond the means of most people. Security specialist Barbara Holtmann questions whether adding drones to widespread camera surveillance will prevent crime or lead to punishment, and argues for safer, more inclusive public spaces.</p>
+<p>Municipalities and police are likewise operating drones or preparing to do so: Nelson Mandela Bay has seven docking stations, Cape Town intends to lift annual flights to 3,000 by June 2027, and the South African Police Service plans to acquire another 17 units during the next three months.</p></div>
+  <div class="source-list"><a href="https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" title="BBC News / South Africans turn to drones to help tackle sky-high crime rate">BBC #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0174" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="rappler">
+  <summary>Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">An unidentified group was rapidly developing an iPhone exploit by combining two recently discovered iOS vulnerabilities, researchers at mobile security firm iVerify and browser security firm Report URI said. They reported that the group began live tests less than a day after working code appeared on X on December 27, and had changed it 433 times by Wednesday morning, including 40 revisions in one hour. The code was tested on real visitors to some websites, but researchers said the package was not yet fully functional.</p>
+<p>If completed, the exploit could be delivered through compromised websites without a download or click, and could steal web traffic data to help attackers access accounts without passwords or other authentication. iVerify estimated that up to 350 million iPhones—about a third of those in use worldwide—had not updated to iOS 27.3 and could be vulnerable. Austin Larsen, iVerify’s threat-intelligence head, said openly available large language models may help more hackers find vulnerabilities or analyze software patches, enabling attacks on devices that have not been updated.</p></div>
+  <div class="source-list"><a href="https://www.rappler.com/technology/hackers-race-weaponize-downpour-recently-discovered-ios-vulnerabilities" target="_blank" rel="noopener noreferrer" title="Rappler / Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say">Rappler #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0231" data-section="technology_and_ai_society" data-original-section="technology_and_ai_society" data-sources="yonhap">
+  <summary>South Korea: Personal info of SNU students, faculties, staff leaked in cyberattack</summary>
+  <div class="meta"><span class="badge">technology_and_ai_society</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Seoul National University in South Korea said personal information linked to student, faculty and staff email accounts was exposed on Dec. 30, after hackers attacked the company maintaining the system. The school said the exposed records included names, email addresses and majors, but not passwords. It said it blocked the attacker’s IP address and conducted a security inspection.</p>
+<p>The incident followed a Nov. 20 attack on SNU’s library homepage, which exposed affected students’ IDs, names, email addresses and birth dates. The education ministry had also sent an emergency cybersecurity advisory to about 380 universities nationwide, advising them to block access from foreign IP addresses.</p></div>
+  <div class="source-list"><a href="https://en.yna.co.kr/view/AEN20270101002500320" target="_blank" rel="noopener noreferrer" title="Yonhap News Agency / Personal info of SNU students, faculties, staff leaked in cyberattack">YNA #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="automotive">
+  <h2>Automobiles and electric vehicles</h2>
+  
+<details class="story" data-cluster-id="cluster-0232" data-section="automotive" data-original-section="automotive" data-sources="yonhap">
+  <summary>Volvo Car Korea says clients&#x27; personal data possibly leaked in hacking attack</summary>
+  <div class="meta"><span class="badge">automotive</span><span class="badge">technology_and_ai_society</span><span class="badge">material_harm</span><span class="badge">regional expansion</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">In South Korea, Volvo Car Korea is investigating a possible customer-data leak. The company said an unauthorized entity breached its dealer management system and suspects the leak occurred Wednesday. The information may include customers’ names, email addresses, phone numbers and birthdays. An investigation is underway to establish whether data was leaked and assess the extent of any damage. Volvo Car Korea apologized for alarming customers and said it would work to prevent a similar incident from happening again.</p></div>
+  <div class="source-list"><a href="https://en.yna.co.kr/view/AEN20270101003900315" target="_blank" rel="noopener noreferrer" title="Yonhap News Agency / Volvo Car Korea says clients&#x27; personal data possibly leaked in hacking attack">YNA #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0068" data-section="automotive" data-original-section="automotive" data-sources="carnewschina">
+  <summary>China’s 2027 auto rules take effect, covering door handles, one-pedal driving, L2 systems and taxes</summary>
+  <div class="meta"><span class="badge">automotive</span><span class="badge">politics_and_power</span><span class="badge">technology_and_ai_society</span><span class="badge">economy_and_business</span><span class="badge">curator_discovery</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">China’s automotive rules took effect on January 1, 2027, tightening requirements for door handles, driver assistance and braking, while changing vehicle taxes and manufacturer market access. Under standard GB 48001-2026, doors other than the tailgate must have mechanical interior and exterior releases that work without tools if power or electronics fail. New type-approval applications must meet most requirements now; full compliance, including minimum exterior handle space, is due in 2028 for new applications and 2029 for previously approved models.</p>
+<p>China’s first mandatory national standard for Level 2 driver-assistance systems requires monitoring for drivers’ hands-off-wheel or eyes-off-road behavior, escalating warnings and restrictions for repeated violations. New applications must comply from January 1; previously approved models reportedly have until 2028, with accident-data recording requirements delayed another year. Cars may no longer default to stopping completely when the accelerator is released, though one-pedal driving itself remains allowed.</p></div>
+  <div class="source-list"><a href="https://carnewschina.com/2027/01/01/chinas-2027-auto-rules-take-effect-covering-door-handles-one-pedal-driving-l2-systems-and-taxes" target="_blank" rel="noopener noreferrer" title="CarNewsChina / China’s 2027 auto rules take effect, covering door handles, one-pedal driving, L2 systems and taxes">CarNewsChina #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="science_cs_ai">
+  <h2>Science Cs Ai</h2>
+  
+<details class="story" data-cluster-id="cluster-0038" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers have introduced DreamOne, a method that lets robotic world-action models refine their performance on unfamiliar tasks by generating and judging imagined video demonstrations instead of collecting new task-specific action demonstrations or physically trying each task. The approach could make robot adaptation less dependent on fresh real-world data.</p>
+<p>The work, posted as an arXiv preprint on Dec. 31, 2026, targets a problem with world-action models: they can struggle when asked to manipulate unfamiliar objects or handle new task combinations. DreamOne starts with an initial observation and a task instruction, then generates possible videos of how the task might unfold. The researchers use the model’s video-understanding capability to assess whether each candidate appears to complete the task consistently with the instruction.</p>
+<p>For each unfamiliar task, the method samples two expanded versions of the instruction and generates 50 candidate videos. It selects those judged successful and uses them to fine-tune the model’s video-generation capability at test time. The authors say this requires neither additional action demonstrations nor physical interactions for the new task. The model retains its original action-training objective on its existing demonstration data, while the selected imagined videos provide new video-only supervision.</p>
+<p>In LIBERO simulation tests, DreamOne raised Cosmos3-Nano’s average success rate across out-of-distribution task suites from 5.0% before adaptation to 25.1% after one round and 38.3% after a second. Its in-distribution average was 94.7% before adaptation and 94.5% after the second round. A separate system pairing VPP2 with a video-understanding model improved its out-of-distribution average from 64.1% to 89.4% after one round. The researchers also report improved generalization in real-world Franka robot manipulation tests.</p>
+<p>These are results reported by the preprint’s authors, not peer-reviewed findings. The work’s central claim is that models can use their own judged video predictions to improve robot action performance on tasks they have not previously been shown, without gathering new physical demonstrations for those tasks.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.51192v1" target="_blank" rel="noopener noreferrer" title="arXiv / DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0037" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers affiliated with Nanjing University and SenseTime have introduced webProgramBench, a benchmark for testing whether coding agents can rebuild full web applications by exploring live examples rather than viewing their source code. In tests of five language models, none nearly completed any of the 40 applications, highlighting a gap between producing working fragments and reproducing whole systems.</p>
+<p>The benchmark is described in an arXiv preprint dated December 29, 2026, which has not been peer reviewed. The authors argue that existing evaluations often focus on repairing software, following detailed specifications or copying screenshots—tests that may miss whether an application’s underlying behavior works. Their benchmark instead asks agents to infer that behavior through interaction and build a deployable application from scratch.</p>
+<h3>Testing behavior across the whole application</h3>
+<p>For each task, an agent can explore a live reference website and receives a concise description plus contracts specifying endpoint and database structures. It does not receive the application’s source code. The agent must decide how to build the implementation; hidden, ordered tests then assess whether user actions produce the expected results across the interface, server exchanges and persistent database state.</p>
+<p>The researchers designed the tests to reject superficial replicas. A screen that looks right but fails to perform the corresponding service operation or store the resulting data will not pass a test that checks all three layers together. The benchmark contains 40 open-source websites spanning six application domains and 16 language categories. Their reference implementations total more than 18.5 million lines of code.</p>
+<p>To create test suites at that scale, the researchers used an automated pipeline to identify endpoint behaviors and dependencies, plan sequences that establish required application states, and generate executable tests. The pipeline then ran those tests against the reference applications and refined failures using execution results. The final suites include 14,302 validated tests and 526,229 assertions across the three layers. The benchmark’s source-retrieval safeguards block requests to identified repositories while allowing other internet access. The researchers say they will release environments for all 40 applications but keep 20 test suites private to reduce test leakage.</p>
+<h3>Models pass fragments, not complete applications</h3>
+<p>Across five models—GPT-6.1 Sol, GPT-6.3 Astra, Claude Opus 5, Gemini 4 Neon and DeepSeek V4.1 Flash 1214—none fully reconstructed an application or reached the benchmark’s 95% threshold on any of the 40. GPT-6.3 Astra performed best, with a 41.02% cross-layer test pass rate; that is a test-level result, not the share of applications it completed. Its assertion-level reward was 71.62%, reflecting partial correctness on individual checks.</p>
+<p>The gap between those measures is central to the authors’ interpretation: agents may get some interface, service or data assertions right while failing to make them work together in a complete tested workflow. Across the models, cross-layer test pass rates ranged from 19.23% to 41.02%, while assertion-level rewards ranged from 47.83% to 71.62%. Average test pass rates also declined with task difficulty, from 52.79% on easy applications to 22.40% on medium and 10.66% on hard ones.</p>
+<p>The results are an evaluation of these models under the paper’s task setup, not evidence that coding agents cannot build applications in other conditions. The authors’ contribution is a way to test a harder claim than whether an agent can create a plausible screen: whether it can discover and reproduce connected behavior across a real application.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.44359v2" target="_blank" rel="noopener noreferrer" title="arXiv / webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0032" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>MetaEnv: Learning to Build an Agent-Native World</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers at the University of Illinois Urbana-Champaign propose adapting digital interfaces for AI agents rather than expecting agents to work only through tools designed for people. Their MetaEnv framework aims to improve how a fixed language model completes tasks across different environments, while leaving the underlying applications unchanged.</p>
+<p>In a preprint posted on arXiv on Dec. 23, 2026, Zihao Li, Sirui Chen, Xuying Ning, Tianxin Wei, Xiyuan Yang and Jingrui He describe this approach as “agentic world optimization.” They argue that an agent’s success depends not just on its model, but also on how an environment presents information, accepts actions and returns feedback. A calendar task that a person can handle by dragging an appointment, for example, may require an agent to determine precise screen coordinates.</p>
+<p>MetaEnv builds an interface adapter for each target environment. It combines broad lessons distilled from previous adaptations—such as the value of clear feedback when an action’s result is ambiguous—with specific examples retrieved from environments judged similar to the target. It then uses local exploration to construct and revise the adapter. The adapter mediates the agent’s interaction with an existing interface; the language-model backbone and application stay fixed.</p>
+<p>The experience library is built from earlier environments where tasks and evaluators are available. It records environment characteristics, adaptation attempts, what happened during task execution and evaluator feedback. The framework therefore transfers both general observations about agents’ constraints and concrete, environment-specific experience, while still adjusting each adapter in context.</p>
+<p>The authors report tests across eight benchmarks using GPT-6 Luna. They say MetaEnv raised the average benchmark score by 15.3% compared with the strongest baseline, and describe its performance as state of the art across the evaluated benchmarks. These are results reported in the arXiv preprint, which has not been peer reviewed; the supplied account does not give benchmark-by-benchmark results.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.39189v1" target="_blank" rel="noopener noreferrer" title="arXiv / MetaEnv: Learning to Build an Agent-Native World">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0029" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A new language model framework aims to help researchers decide which parts of a method need testing and design controlled ablation experiments to test them. Its authors report higher benchmark scores than the base model, but the evaluation measures proposed designs, not the results of running those experiments.</p>
+<p>In a preprint dated Dec. 31, 2026, Cai Xu, Zheyuan Yang and Yilun Zhao, affiliated respectively with Zhejiang University, Tongji University and Yale University, describe Ab Forge. Ablation studies help assess whether individual components contribute to a method’s results. The framework tackles two steps: identifying what a paper’s claims leave insufficiently tested, then specifying a comparison that changes the target factor while holding other conditions steady.</p>
+<p>To create training examples, Ab Forge reconstructs experimental details—such as baselines and protocols—from full papers when ablation descriptions omit them. A generator drafts reasoning using only the task input; an auditor with access to the full paper and reference annotation critiques it, prompting revisions. The researchers applied the process to 80,327 papers, then trained Qwen-3-8B with supervised fine-tuning followed by reinforcement learning using task-specific rewards. The resulting model is called Ab Forge-8B.</p>
+<p>The team also introduced Ablation-Eval, a benchmark of 1,000 expert-annotated instances drawn from computer-science papers published or posted from 2020 to 2025 across 40 subfields. On a 200-instance evaluation subset, the authors report that Ab Forge-8B raised objective-identification scores from 45.8 to 59.2 and experiment-synthesis scores from 51.8 to 67.8. They say it outperformed the evaluated open-source models released before it, including larger models; the strongest comparator, DeepSeek-V3.2, scored 3.9 and 5.5 points lower on the respective tasks.</p>
+<p>The researchers also report gains over the base model on two external benchmarks: Ab Forge-8B scored 3.21 on AbGen, close to Qwen4-35B-A3B’s 3.23, and improved F1@5 on AblationBench from 0.30 to 0.38. Removing the audit loop reduced experiment-synthesis performance by 10.3 points, according to the preprint. The work is a preprint and has not been peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.49973v1" target="_blank" rel="noopener noreferrer" title="arXiv / ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0042" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers have introduced Reflex-RUA, a robot-control system that sends routine movements to a fast action policy and reserves a larger vision-language model for difficult steps. The design aims to cut the API costs and delays of robot tasks while retaining a way to recover from errors.</p>
+<p>Robot Use Agents use visual input and repeated planning to direct robots, but relying on a large model at every control step can be slow and expensive. Reflex-RUA instead combines a fast model, ReflexWAM, trained on 1.56 million fine-grained subtasks, with a slower branch that uses 3D-grounded waypoints for precision work, stalls or recovery. The system’s fast judge monitors execution and calls on the larger model when needed; an advisor helps phrase instructions in ways the action model can follow.</p>
+<p>The system also has two operating modes. Turbo lets the larger model choose between the fast and slow branches at each step, prioritizing accuracy. Flash defaults to the fast branch and switches when it detects errors, failures or stalls. The researchers say an offline process uses failure records to refine the system’s operating strategies and retrain its two lightweight wrapper models.</p>
+<p>On the RoboDojo benchmark, which tests five dimensions including precision, long-horizon tasks and open-vocabulary instruction following, the team reports that Turbo achieved 80.1% success and an 83.5 progress score. Its API cost was 86.9% lower than RoboProbe’s and 31.9% lower than HexaShell’s; runtime was 8.8% shorter than HexaShell’s. Flash recorded 71.5% success and a 77.6 progress score, with API cost 69.7% lower and runtime 31.6% shorter than HexaShell’s.</p>
+<p>These are benchmark results, not evidence of deployment or benefits already realized by robot users. The work is an arXiv preprint posted on December 30, 2026, and has not been peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.47935v1" target="_blank" rel="noopener noreferrer" title="arXiv / Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0025" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers have developed PAVE, a way to adapt image-encoding models to medical scans with less computation, plus a multi-modality version tested across benchmark tasks. The work targets a practical bottleneck for teams building systems to analyze MRI, CT, ultrasound and chest X-rays.</p>
+<p>In a preprint dated Dec. 30, 2026, Yiming Ma, Vicky Goh, Sebastien Ourselin and Michela Antonelli describe adapting DINOv3, a visual representation model, to medical images. PAVE replaces local image crops with two overlapping views: one masks patches so the model learns to predict them, while the other retains full image context and aligns patch predictions. Both use the same grid of targets from a teacher model. The researchers say this avoids processing masked patches in the student encoder while preserving full-context supervision.</p>
+<p>On frozen-feature tests across four single-modality benchmarks—MRI, CT, ultrasound and chest X-ray—the researchers report better results than DINOv3’s multi-crop training recipe. At 768-by-768 resolution, PAVE used 60% less peak GPU memory and reduced training time per step by 22%.</p>
+<p>The team also developed PAVE-MoE, which routes image patches through specialist components. Its routing shifts from relying on modality in earlier layers toward patch content in deeper ones. The researchers report that CT and MRI patches depicting the same anatomy developed similar routing patterns for eight of 11 abdominal structures, despite training with within-modality learning objectives alone.</p>
+<p>They trained one PAVE-MoE encoder jointly on 65 datasets. In frozen probing across eight benchmarks, it outperformed the DINOv3 recipe on seven, including all six segmentation tasks; the chest X-ray classification result was slightly lower and not statistically significant. The researchers also report that the single encoder surpassed four modality-specific PAVE encoders while using 47.5% fewer parameters in total. These are benchmark results on image representations, not clinical outcome tests. The work is a preprint and has not been peer reviewed.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.49350v1" target="_blank" rel="noopener noreferrer" title="arXiv / PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0035" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A research team has introduced a framework that combines open-weight vision-language models with generated 3D objects to turn indoor captures into editable scene programs. The intended payoff is more accurate environments for uses such as simulation and robot learning, though the reported evaluation is limited to reconstructed rooms.</p>
+<p>The preprint, dated December 30, 2026, presents ReconViaGen-Agent, developed by researchers affiliated with GenuX, The Chinese University of Hong Kong, Shenzhen, and Tsinghua University. Unlike systems that ask a vision-language model (VLM) to code every object, it assigns rigid, irregular objects to a 3D model and leaves the VLM to construct the room around them. The authors say the framework improves open-weight VLM performance without changing the models’ weights.</p>
+<p>The pipeline uses RGB-D views and object masks to generate complete meshes and estimate their positions. A geometric alignment step refines those positions against the captured views. The coding agent then imports the meshes and writes code for the rest of the scene—including room structure, articulated furniture, materials and lighting—using measurements and feedback that identifies which objects have the largest reconstruction errors.</p>
+<p>To support precise object placement, the team created ReconSceneNet, matching actual RGB-D data to full meshes and geometrically checked poses for 61,062 object instances spanning more than 1,000 indoor scenes. The authors describe reviewing ambiguous placements with geometric checks and, in some cases, offline GPT-assisted visual review. They note that for tracks with only two views, both views serve in fitting and verification.</p>
+<p>On 15 ScanNet++ rooms, the researchers compared the system with the same open-weight models operating without it, at matched call limits for each model. They report that ReconViaGen-Agent raised held-out image-rendering quality, measured by PSNR, by 2.40 dB for DeepSeek-V4.1-Flash 1214 and 3.13 dB for Mistral 5 Flash. The share of pixels with depth error within 5 cm rose by 16.30 and 25.22 percentage points, respectively. The paper also reports that DeepSeek with the framework approached results from GPT-6.3 Astra run with a stated $10 budget per room.</p>
+<p>These are results reported in a preprint that has not been peer reviewed, not evidence of deployment or improved outcomes in real-world robotics. The authors also report surface-accuracy results for ReconViaGen-Occ on SCANnotate++ and ADT Static; the supplied evaluation details do not establish broader performance beyond the tested settings.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.48539v1" target="_blank" rel="noopener noreferrer" title="arXiv / ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction">arXiv #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0034" data-section="science_cs_ai" data-original-section="science_cs_ai" data-sources="arxiv">
+  <summary>MatDuet: Agentic Procedural Material Extraction from Generative Video Models</summary>
+  <div class="meta"><span class="badge">science_cs_ai</span><span class="badge">science anchor</span><span class="badge">preprint_not_peer_reviewed</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">MatDuet converts a material image or text prompt into editable Blender shader code, aiming to give artists a reusable procedural asset rather than a fixed image or video. Its researchers report better similarity scores than the strongest comparison methods across several material datasets.</p>
+<p>Procedural materials are programs that generate surface appearance at different resolutions, but creating them requires both choosing a program’s structure and fitting its numerical settings. MatDuet tackles those tasks together. In its full pipeline, a frozen pretrained video model from VideoNeuMat generates an 81-frame sequence depicting one plausible material under prescribed lighting and camera movements. The system selects six frontal relightings and six oblique views. The relightings support numerical fitting; the oblique views give the program-writing agent additional visual cues about relief and view-dependent appearance.</p>
+<p>A coding agent writes an executable Blender material program and declares adjustable parameters, such as colors, pattern scale and roughness. A differentiable renderer fits those values to the six relighting images while keeping the program structure fixed. Blender then renders candidates for evaluation. Their images, scores and visual critiques feed back to the agent, which can revise the shader before another round of fitting. In this way, fitting errors can inform changes to the program itself, not just adjustments to its existing parameters. The final output is Blender source code whose structure and controls remain available for rendering and editing.</p>
+<p>Across synthetic materials, artist-authored Blender and Substance materials, and real photographs, the researchers report LPIPS reductions of 9.3–26.1% relative to the strongest baseline on each dataset. Their ablations examine input augmentation, agent-led search, differentiable refinement and test-time scaling. The paper identifies Claude Code with Opus 5 as the coding agent and says the code, data and additional results are available online. The work was posted to arXiv on December 30, 2026.</p></div>
+  <div class="source-list"><a href="https://arxiv.org/abs/2612.49288v1" target="_blank" rel="noopener noreferrer" title="arXiv / MatDuet: Agentic Procedural Material Extraction from Generative Video Models">arXiv #1</a></div>
+  
+</details>
+
+</section>
+
+
+<section class="report-section" data-section="science_general">
+  <h2>Science General</h2>
+  
+<details class="story" data-cluster-id="cluster-0152" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Inference for Delay Differential Equations Using Manifold-Constrained Gaussian Processes</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">A proposed method uses manifold-constrained Gaussian processes to estimate unknown parameters—including time delays—from noisy, sparse observations of systems modeled by delay differential equations (DDEs). Such equations represent systems in which components respond to feedback after a delay. The method places a Gaussian process model over the system’s trajectory in a Bayesian framework, constraining it to satisfy the DDE.</p>
+<p>To reduce computational demands, the approach uses linear interpolation to approximate delayed outputs and provides theoretical error bounds for the resulting derivative approximations. The paper illustrates the method with simulations based on Hutchinson’s equation and the lac operon system, plus an application to Ontario COVID-19 data. The supplied account reports these as demonstrations of the method; it gives no numerical performance results or evidence of clinical use.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.5705/ss.202024.0213" target="_blank" rel="noopener noreferrer" title="OpenAlex / Inference for Delay Differential Equations Using Manifold-Constrained Gaussian Processes">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0146" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Fast Cost-Constrained High Dimensional Regression</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Fast cost-constrained regression (FCR) addresses settings where covariates have acquisition costs and budgets are limited, requiring a trade-off between model accuracy and expenditure. The researchers develop algorithms for problems whose loss function satisfies a quadratic majorization condition and establish nonasymptotic error bounds for estimation and selection accuracy. They report applying FCR to numerical simulations and four National Health and Nutrition Examination Survey datasets, where it outperformed recent approaches on various performance measures while requiring fewer iterations and less runtime.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.5705/ss.202024.0331" target="_blank" rel="noopener noreferrer" title="OpenAlex / Fast Cost-Constrained High Dimensional Regression">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0150" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Empirical Risk Minimization for Losses without Variance</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The paper examines empirical risk minimization for heavy-tailed data whose variance is not finite but whose moment of order 1+ε exists, with ε between zero and one. Instead of choosing an optimizer using estimates from truncated observations, the approach selects an optimizer by minimizing estimated risk values, which are robustly estimated with Catoni’s method. The authors use Catoni-type influence functions and generalized generic chaining methods to derive upper bounds on excess risk.</p>
+<p>They also consider computational issues, theoretically examining robust gradient descent and empirical-risk-based optimization methods. In numerical studies, the authors report that optimization based on Catoni-style risk estimates performed better than other baselines. They say the comparisons suggest that estimating directly from truncated data may produce unsatisfactory results.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.5705/ss.202023.0329" target="_blank" rel="noopener noreferrer" title="OpenAlex / Empirical Risk Minimization for Losses without Variance">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0147" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Joint Mean and Correlation Regression Models for Multivariate Data</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">The study proposes a joint mean-and-correlation regression model for multivariate discrete and (semi-)continuous response data. It models each response’s mean against covariates and correlations between responses against similarity or distance measures, using joint estimating equations; an iterative procedure obtains estimates within the required constrained parameter space. When the number of responses can grow, the authors demonstrate consistency and asymptotic normality, with different convergence rates because mean-regression coefficients vary across responses. Simulations show finite-sample performance in point estimation and inference.</p>
+<p>The model was applied to count data for 38 Carabidae ground beetle species sampled throughout Scotland, alongside information on site conditions and species traits. Results show that environmental relationships with mean abundance differ among species; the study also identifies beetle total length as important in driving correlations between species. The record describes the paper as newly accepted by <em>Statistica Sinica</em>.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.5705/ss.202024.0109" target="_blank" rel="noopener noreferrer" title="OpenAlex / Joint Mean and Correlation Regression Models for Multivariate Data">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0153" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Discovery of resistance-resilient quinoline papain-like protease inhibitors through topology-constrained molecular generative design</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers used the topology-constrained molecular generative model Tree-Invent, alongside structure-guided optimization, to develop quinoline inhibitors of SARS-CoV-2 papain-like protease (PLpro). The work identifies compound 16 as a potential antiviral lead, not a treatment shown to benefit patients. It inhibited PLpro at 10.5 nM and showed antiviral activity against several variants, including Omicron BA.5 and XBB.1.</p>
+<p>Compound 16 retained activity against the drug-resistant PLpro E167K mutant, but was essentially inactive against Y268N. In a SARS-CoV-2-infected mouse model, oral dosing reduced viral levels in the lungs. These findings are preclinical; the evidence provided does not establish safety or efficacy in people.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.59717/j.xinn-drugdisc.2026.100053" target="_blank" rel="noopener noreferrer" title="OpenAlex / Discovery of resistance-resilient quinoline papain-like protease inhibitors through topology-constrained molecular generative design">OpenAlex #1</a></div>
+  
+</details>
+
+
+<details class="story" data-cluster-id="cluster-0148" data-section="science_general" data-original-section="science_general" data-sources="openalex">
+  <summary>Auxiliary Learning and its Statistical Understanding</summary>
+  <div class="meta"><span class="badge">science_general</span><span class="badge">science anchor</span><span class="badge">scholarly_metadata_record</span></div>
+  <div class="field-label">What happened</div>
+  <div class="story-body"><p class="standfirst">Researchers propose using related tasks to improve estimation in high-dimensional settings where sample sizes are limited. Starting with linear regression, they combine ordinary least-squares estimates from a primary task and several auxiliary tasks that share its covariates. They derive an optimal weighting scheme and study the resulting estimator’s statistical properties, then extend the approach to generalized linear regression.</p>
+<p>Numerical experiments are used to assess the theoretical results. A real-data example involving smart vending machines illustrates a connection to deep learning, but the evidence describes a research example, not a demonstrated deployment or benefit to users.</p></div>
+  <div class="source-list"><a href="https://doi.org/10.5705/ss.202024.0310" target="_blank" rel="noopener noreferrer" title="OpenAlex / Auxiliary Learning and its Statistical Understanding">OpenAlex #1</a></div>
+  
+</details>
+
+</section>
+
+    </section>
+  </main>
+  <script>
+    const sectionFilter = document.getElementById('sectionFilter');
+    const sourceFilter = document.getElementById('sourceFilter');
+    const textFilter = document.getElementById('textFilter');
+    const stories = Array.from(document.querySelectorAll('details.story'));
+    const sections = Array.from(document.querySelectorAll('section.report-section'));
+    function applyFilters() {
+      const section = sectionFilter.value;
+      const source = sourceFilter.value;
+      const text = textFilter.value.toLowerCase();
+      for (const story of stories) {
+        const sectionMatch = !section || story.dataset.section === section;
+        const sourceMatch = !source || story.dataset.sources.split(',').includes(source);
+        const textMatch = !text || story.textContent.toLowerCase().includes(text);
+        story.hidden = !(sectionMatch && sourceMatch && textMatch);
+      }
+      for (const reportSection of sections) {
+        for (const group of reportSection.querySelectorAll('.related-stories, .story-group')) {
+          group.hidden = !Array.from(group.querySelectorAll('details.story')).some(story => !story.hidden);
+        }
+        const visibleStories = Array.from(reportSection.querySelectorAll('details.story')).some(story => !story.hidden);
+        reportSection.hidden = !visibleStories;
+      }
+    }
+    sectionFilter.addEventListener('change', applyFilters);
+    sourceFilter.addEventListener('change', applyFilters);
+    textFilter.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
